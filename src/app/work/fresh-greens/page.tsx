@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { LeadMedia } from "@/components/lead-media";
 import { LeadVideo } from "@/components/lead-video";
 import { ReaderShell } from "@/components/myles-97/reader-shell";
-import { FreshGreensCaptureViewer } from "@/components/myles-97/project-sample-viewer";
 import { ProjectOpeningFacts } from "@/components/project-opening-facts";
 import { RecruiterCut } from "@/components/recruiter-cut";
 import { TransitionLink } from "@/components/transition-link";
@@ -179,15 +178,12 @@ export default async function FreshGreensPage() {
                   Driving from Chicago to rural Georgia, six minutes saved might
                   mean spending longer on an unfamiliar backroad after dark. My prototype called
                   one option “Safest route.” I couldn’t back that up. In the
-                  reconstruction, I changed the label to “Option 1” and kept the
+                  reconstruction, I changed the label to “Recommended” and kept the
                   road conditions on the card.
                 </p>
               </div>
               <ProjectEvidenceDisclosure summary="See the revised labels on three sample routes">
                 <RouteComparisonEvidence />
-              </ProjectEvidenceDisclosure>
-              <ProjectEvidenceDisclosure summary="See arrival light on the original app screens">
-                <FreshGreensCaptureViewer />
               </ProjectEvidenceDisclosure>
               <GreenBookPalette />
               <OnboardingGallery />
@@ -236,9 +232,9 @@ export default async function FreshGreensPage() {
                   Reports stay on the device first. With Supabase configured, they enter moderation.
                 </p>
                 <p>
-                  <span className="fg-prototype-limit-label">Current prototype limit:</span>{" "}<strong>One report creates a scored zone</strong>{" "}and can affect route ranking. I haven&apos;t added
-                  corroboration weighting, visible contributor provenance, or
-                  route-level trust tiers yet.
+                  <span className="fg-prototype-limit-label">Current prototype limit:</span>{" "}<strong>One driver’s report can change which route the app recommends.</strong>{" "}
+                  If two drivers independently report the same issue on the same block, the prototype doesn’t give that agreement extra weight.
+                  Drivers also can’t see who contributed a report or how much evidence supports the route as a whole.
                 </p>
               </div>
               <ReportRouteInfluenceEvidence />
@@ -276,8 +272,8 @@ export default async function FreshGreensPage() {
             <div className="project-section fg-section fg-scope">
               <div className="project-section-body">
                 <p>
-                  I used Figma to set the initial rules, then built them in code. A
-                  spacing problem became a shared theme rule.
+                  I used Figma for the first pass to work out how I wanted Fresh Greens to look.
+                  In code, I set the spacing in a shared theme once for every screen.
                 </p>
                 <p>
                   Search was the first thing to break. My own address was sitting in Recent, so a

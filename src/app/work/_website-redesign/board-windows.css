@@ -1,0 +1,52 @@
+.reader-mode .jw-board-spread {
+  margin: 0;
+  container-type: inline-size;
+}
+.jw-board-spread > ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.5vw, 24px);
+  margin: 0;
+  padding: clamp(12px, 1.8vw, 24px);
+  list-style: none;
+  background: #dbe2df;
+  border: 1px solid #acb9b8;
+}
+.jw-board-spread > ol > li { display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+.reader-mode .jw-board-spread h3 {
+  margin: 0 0 .65rem;
+  color: var(--jw-heading);
+  font: 600 clamp(16px, 1.24vw, 19px)/1.2 var(--m97-ui-font);
+  letter-spacing: -.02em;
+}
+.jw-board-spread .jw-window { display: flex; flex-direction: column; min-width: 0; box-shadow: 0 1px 2px rgb(26 51 59 / 10%); }
+.jw-board-spread .jw-window-content { display: grid; align-content: center; flex: 1; }
+.jw-board-spread .jw-window-context { font-weight: 650; }
+.jw-board-spread .jw-gap-chart { width: 100%; border-collapse: collapse; }
+.jw-gap-chart caption { text-align: left; font: 500 12px/1.4 Arial, sans-serif; color: #465669; margin-bottom: 5px; }
+.jw-gap-chart th, .jw-gap-chart td { border-top: 1px solid #dbe2e6; }
+.jw-gap-chart th { padding: 7px 10px 8px 0; text-align: left; font: 600 13px/1.3 Arial, sans-serif; }
+.jw-board-spread .jw-demand-track { display: block; max-width: none; margin-top: 5px; }
+.jw-gap-chart td { text-align: right; font: 600 16px/1.2 Arial, sans-serif; font-variant-numeric: tabular-nums; }
+.jw-board-spread .jw-requirements > div { grid-template-columns: minmax(56px,.36fr) minmax(0,1fr); }
+.reader-mode .jw-board-spread figcaption {
+  width: auto;
+  margin: .45rem 0 0;
+  color: var(--jw-muted);
+  text-align: start;
+  font: 400 13px/1.45 var(--m97-ui-font);
+}
+@container (max-width: 53rem) {
+  .jw-board-spread > ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jw-board-spread > ol > li:first-child { grid-column: 1 / -1; }
+  .jw-board-spread > ol > li:first-child .jw-window-content { padding-top: 0; }
+  .jw-gap-chart tbody { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .jw-gap-chart tr { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: stretch; }
+  .jw-gap-chart tr > td { display: flex; align-items: center; }
+}
+@container (max-width: 38rem) {
+  .jw-board-spread > ol { grid-template-columns: 1fr; gap: 20px; }
+  .jw-gap-chart tbody { display: table-row-group; }
+  .jw-gap-chart tr { display: table-row; }
+  .jw-gap-chart tr > td { display: table-cell; }
+}

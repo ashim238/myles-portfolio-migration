@@ -8,7 +8,7 @@ const routes = [
     duration: "10 hr 48 min",
     arrival: "Arrive 7:10 PM",
     distance: "708 mi",
-    descriptor: "Option 1",
+    descriptor: "Recommended",
     conditions: ["Low light", "Rough pavement"],
     daylight: "More daylight near departure",
     duskMidpoint: "52%",
@@ -111,7 +111,7 @@ export function RouteComparisonEvidence() {
       </div>
 
       <figcaption>
-        Rebuilt for this case study with sample route data and a revised label.
+        Sample route data. “Recommended” shows how the label would look in the app.
       </figcaption>
     </figure>
   );

@@ -86,9 +86,14 @@
   border-radius: 50%;
   opacity: 0;
 }
+.atlas-route-trace {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0;
+}
 @media (prefers-reduced-motion: no-preference) {
   .publication-cover[data-detail-active=true][data-reduced=false]:not([data-m97-motion=reduce] *) {
     .atlas-map::before { animation: atlas-locate 720ms ease-out; }
+    .atlas-route-trace { animation: atlas-trace 980ms ease-in-out; }
     .postcard-stamp { animation: postcard-seat-stamp 560ms cubic-bezier(.22,.7,.28,1); }
     .mail-clipping { animation: mail-slip-clipping 660ms cubic-bezier(.22,.7,.28,1); }
     .catalog-proof--academia { animation: catalog-rock-proof 600ms cubic-bezier(.22,.7,.28,1); }
@@ -96,6 +101,12 @@
     .jacket-switch rect { animation: jacket-switch-ink 780ms ease-in-out; }
     .jacket-switch circle { animation: jacket-switch-thumb 780ms cubic-bezier(.3,.15,.2,1); }
   }
+}
+@keyframes atlas-trace {
+  0% { stroke-dashoffset: 100; opacity: 0; }
+  12% { opacity: 1; }
+  78% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
 }
 @keyframes atlas-locate {
   from { scale: .92; opacity: 0; }

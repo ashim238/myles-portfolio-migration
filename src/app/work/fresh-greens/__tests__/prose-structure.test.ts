@@ -378,7 +378,7 @@ describe("Fresh Greens prose structure", () => {
     );
     expect(copy).toContain("The full score and its weights aren't exposed yet.");
     expect(copy).toContain(
-      "I used Figma to set the initial rules, then built them in code.",
+      "I used Figma for the first pass to work out how I wanted Fresh Greens to look.",
     );
     expect(copy).toContain("My own address was sitting in Recent");
     expect(copy).toContain("I added street addresses");
