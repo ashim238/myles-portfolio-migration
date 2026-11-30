@@ -49,13 +49,15 @@ describe("Myles 98 homepage layout", () => {
   it("keeps the welcome mark compact so identity copy remains dominant", () => {
     const welcome = block(".myles97-welcome");
     const mark = block(".myles97-welcome-mark");
-    const artwork = block(".myles97-welcome-mark img");
+    const artwork = block(".myles97-mdt");
 
     expect(welcome).toMatch(/grid-template-columns:\s*64px minmax\(0, 1fr\)/);
     expect(mark).toMatch(/width:\s*64px/);
     expect(mark).toMatch(/height:\s*64px/);
-    expect(artwork).toMatch(/width:\s*48px/);
-    expect(artwork).toMatch(/height:\s*48px/);
+    expect(artwork).toContain("/myles98-icons/mdt-striped.svg");
+    expect(artwork).toContain("contain no-repeat");
+    expect(artwork).toMatch(/background-color:\s*currentColor/);
+    expect(block(".myles97-start-mark")).toContain("/myles98-icons/mdt-striped-small.svg");
   });
 
   it("fits 16:9 program covers inside their fixed well without vertical crop", () => {

@@ -94,9 +94,9 @@ function documentWith(desktopMarkup: string) {
     </html>`;
 }
 
-function renderDesktopMarkup() {
+function renderDesktopMarkup(view: "Thumbnails" | "Details" = "Thumbnails") {
   const rendered = render(<DesktopHarness />);
-  fireEvent.click(within(rendered.container).getByRole("radio", { name: "Thumbnails" }));
+  fireEvent.click(within(rendered.container).getByRole("radio", { name: view }));
   const markup = rendered.container.innerHTML;
   rendered.unmount();
   return markup;
@@ -159,7 +159,27 @@ async function contentFit(page: Page, selector: string, childSelector: string) {
 }
 
 describe("Myles 98 desktop content fit", () => {
-  it("keeps the atlas lettering in frame and reveals its layers with reduced motion", async () => {
+  it.each(["Thumbnails", "Details"] as const)("keeps the Projects header and view controls above %s", async (view) => {
+    const page = await browserPage({ width: 1285, height: 961 }, renderDesktopMarkup(view));
+    try {
+      const folder = page.locator(".myles97-explorer");
+      const heading = await folder.locator(".work-folder-heading").boundingBox();
+      const toolbar = await folder.locator(".work-view-bar").boundingBox();
+      const list = await folder.getByRole("list", { name: "Portfolio projects" }).boundingBox();
+      if (!heading || !toolbar || !list) throw new Error("Missing project folder");
+      expect(heading.width).toBeCloseTo(list.width, 0);
+      expect(toolbar.width).toBeCloseTo(list.width, 0);
+      expect(toolbar.y).toBeGreaterThanOrEqual(heading.y + heading.height - 1);
+      expect(list.y).toBeGreaterThanOrEqual(toolbar.y + toolbar.height - 1);
+      const labels = await folder.getByRole("radiogroup", { name: "Project view" }).locator("label").all();
+      const tops = await Promise.all(labels.map(label => label.evaluate(el => el.getBoundingClientRect().top)));
+      expect(new Set(tops).size).toBe(1);
+    } finally {
+      await page.close();
+    }
+  });
+
+  it("keeps the atlas lettering in frame while only the location marker pulses", async () => {
     const page = await browserPage({ width: 1314, height: 1057 }, renderDesktopMarkup());
     const cover = page.locator('.publication-cover[data-project="fresh-greens"]');
     const jacket = await cover.boundingBox();
@@ -171,12 +191,17 @@ describe("Myles 98 desktop content fit", () => {
       expect(bounds.x + bounds.width).toBeLessThanOrEqual(jacket.x + jacket.width);
       expect(bounds.y + bounds.height).toBeLessThanOrEqual(jacket.y + jacket.height);
     }
-    expect(await cover.locator(".atlas-map").count()).toBe(1);
-    expect(await cover.locator(".assembly-part").count()).toBeGreaterThan(2);
+    const map = cover.locator(".atlas-map");
+    expect(await cover.locator(".assembly-sheet").count()).toBe(0);
+    await cover.evaluate(element => element.setAttribute("data-detail-active", "true"));
+    const pulse = () => map.evaluate(layer => getComputedStyle(layer, "::before").animationName);
+    expect(await pulse()).toBe("atlas-locate");
+    expect(await cover.locator(".edition-face").evaluate(layer => getComputedStyle(layer).opacity)).toBe("1");
+    await cover.evaluate(element => element.setAttribute("data-reduced", "true"));
+    expect(await pulse()).toBe("none");
+    await cover.evaluate(element => element.setAttribute("data-reduced", "false"));
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await cover.evaluate(element => { element.setAttribute("data-inspect", "true"); });
-    expect(await cover.locator(".edition-face").evaluate(layer => getComputedStyle(layer).opacity)).toBe("0");
-    expect(await cover.locator(".assembly-part").first().evaluate(layer => getComputedStyle(layer).transitionDuration)).toBe("0s");
+    expect(await pulse()).toBe("none");
     await page.close();
   });
 

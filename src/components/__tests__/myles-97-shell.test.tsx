@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Myles97Shell } from "@/components/myles-97/myles-97-shell";
+import { POCKET_97_QUERY } from "@/lib/myles-97/viewport";
 import { LOCAL_WORKSTATION_KEY } from "@/lib/myles-97/persistence";
 import type { ProgramDefinition } from "@/lib/myles-97/programs";
 
@@ -112,6 +113,40 @@ describe("Myles98 product shell", () => {
     expect(within(screen.getByRole("radiogroup", { name: "Project to preview" })).getAllByRole("radio")).toHaveLength(4);
   });
 
+  it("opens Pocket directly and restores Start after a deliberate visit to the still desk", async () => {
+    localStorage.clear();
+    const defaults = window.matchMedia("screen");
+    vi.stubGlobal("matchMedia", (media: string) => ({
+      ...defaults, media, matches: media === POCKET_97_QUERY,
+    }));
+    try {
+      const user = userEvent.setup();
+      const { container } = render(<Myles97Shell programs={programs} looseParts={looseParts} />);
+      const start = await screen.findByRole("button", { name: "Start" });
+      await waitFor(() => expect(JSON.parse(localStorage.getItem(LOCAL_WORKSTATION_KEY) ?? "{}").bootCompleted).toBe(true));
+      expect(container.querySelector(".desk-view")).toBeNull();
+
+      await user.click(start);
+      await user.click(screen.getByRole("button", { name: "Turn Off" }));
+      expect(container.querySelector(".desk-view")).toHaveAttribute("data-direction", "still");
+      await user.click(screen.getByRole("button", { name: "Turn On" }));
+      await waitFor(() => expect(start).toHaveFocus());
+      expect(container.querySelector(".desk-view")).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("plays a fresh document entrance for a returning visitor and focuses Start after Skip", async () => {
+    document.documentElement.dataset.m97ColdBoot = "pending";
+    const { container } = render(<Myles97Shell programs={programs} looseParts={looseParts} />);
+    const skip = await screen.findByRole("button", { name: /Skip boot/ });
+    expect(skip).toHaveFocus();
+    fireEvent.keyDown(skip, { key: "Escape" });
+
+    await waitFor(() => expect(container.querySelector('button[aria-controls="myles97-start-menu"]')).toHaveFocus());
+  });
+
   it("renders one source-based thumbnail for every project", () => {
     const { container } = render(
       <Myles97Shell programs={programs} looseParts={looseParts} />,
@@ -136,6 +171,22 @@ describe("Myles98 product shell", () => {
     expect(study).toHaveAttribute("href", "/work/fresh-greens");
     expect(study).toHaveFocus();
     expect(within(selectedWork).queryByRole("button", {name: /explore.*preview/i})).toBeNull();
+  });
+
+  it("returns to the same desktop after powering off and skipping the boot", async () => {
+    const user = userEvent.setup();
+    render(<Myles97Shell programs={programs} looseParts={looseParts} />);
+    const start = screen.getByRole("button", { name: "Start" });
+    const projects = screen.getByRole("region", { name: "Projects" });
+    await user.click(start);
+    await user.click(screen.getByRole("button", { name: "Turn Off" }));
+    const power = screen.getByRole("button", { name: "Turn On" });
+    expect(power).toHaveFocus();
+    expect(projects.closest("[inert]")).not.toBeNull();
+    await user.click(power);
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(start).toHaveFocus());
+    expect(screen.getByRole("region", { name: "Projects" })).toBe(projects);
   });
 
   it("opens Start, exposes program actions, and closes the transient menu with Escape", async () => {

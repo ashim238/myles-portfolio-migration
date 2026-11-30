@@ -135,7 +135,7 @@ describe("Myles 98 secondary programs", () => {
 
     expect(
       within(reminderWindow).getByRole("heading", {
-        name: "A couple of notes",
+        name: "Personal notes",
       }),
     ).toBeInTheDocument();
     const firstReminder = within(reminderWindow).getByRole("checkbox", {

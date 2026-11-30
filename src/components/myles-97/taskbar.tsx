@@ -73,9 +73,7 @@ export function Taskbar({
         aria-haspopup="dialog"
         onClick={onToggleStart}
       >
-        <span className="myles97-start-mark" aria-hidden="true">
-          <Myles97Icon name="start" size={24} variant="color" />
-        </span>
+        <span className="myles97-mdt myles97-start-mark" aria-hidden="true" />
         <strong>Start</strong>
       </button>
 

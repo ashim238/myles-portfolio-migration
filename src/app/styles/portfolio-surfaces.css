@@ -53,6 +53,10 @@
   max-width: 65ch;
 }
 
+.fg-section > .project-evidence-disclosure + .project-section-body {
+  margin-block-start: 2.4rem;
+}
+
 .fg-prototype-limit-label {
   margin-right: 0.32em;
 }

@@ -11,10 +11,10 @@ vi.mock("next/image", () => ({
 }));
 
 describe("Myles 98 taskbar", () => {
-  it("uses the native 24px portrait master for Start without changing its control contract", () => {
+  it("uses the small striped mark on the Start button", () => {
     const startButtonRef = createRef<HTMLButtonElement>();
     const onToggleStart = vi.fn();
-    const { container } = render(
+    render(
       <Taskbar
         programs={[]}
         openPrograms={[]}
@@ -30,17 +30,7 @@ describe("Myles 98 taskbar", () => {
     );
 
     const start = screen.getByRole("button", { name: "Start" });
-    const portrait = container.querySelector<SVGImageElement>(
-      ".myles97-start-mark image",
-    );
-
-    expect(portrait).toHaveAttribute(
-      "href",
-      "/myles98-sprites/start/start-24.svg",
-    );
-    expect(portrait).not.toHaveAttribute("href", "/logomark.svg");
-    expect(portrait).toHaveAttribute("width", "24");
-    expect(portrait).toHaveAttribute("height", "24");
+    expect(start.querySelector(".myles97-mdt.myles97-start-mark")).toHaveAttribute("aria-hidden", "true");
     expect(start).toHaveAttribute("aria-haspopup", "dialog");
     expect(start).toHaveAttribute("aria-expanded", "false");
 

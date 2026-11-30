@@ -59,10 +59,15 @@ describe("Myles 98 program registry", () => {
   it("opens a newly published Markdown study using its own evidence and skips drafts", () => {
     const proof = { src: "/projects/example/detail.webp", alt: "A selected route", width: 800, height: 500 };
     const study = { ...project("example", "Example"), sections: [{ title: "Decision", bodyHtml: "", images: [proof] }] };
-    const entries = buildProgramRegistry([study, { ...study, slug: "draft", status: "draft" }]);
+    const entries = buildProgramRegistry([
+      study,
+      { ...study, slug: "short-caption", cardSummary: "A short project description." },
+      { ...study, slug: "draft", status: "draft" },
+    ]);
     expect(entries.find(entry => entry.href === "/work/example")).toMatchObject({
-      id: "study-example", title: "Example", previewImage: proof,
+      id: "study-example", title: "Example", previewImage: proof, cardSummary: study.summary, role: study.role,
     });
+    expect(entries.find(entry => entry.id === "study-short-caption")?.cardSummary).toBe("A short project description.");
     expect(entries.some(entry => entry.href === "/work/draft")).toBe(false);
     expect(isProgramId("study-example")).toBe(true);
   });

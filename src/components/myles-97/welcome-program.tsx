@@ -1,5 +1,3 @@
-import { WelcomePortrait } from "./welcome-portrait";
-
 export type WelcomeProgramProps = {
   onSelectedWork: () => void;
   showsJulius?: boolean;
@@ -8,9 +6,7 @@ export type WelcomeProgramProps = {
 export function WelcomeProgram({ onSelectedWork, showsJulius }: WelcomeProgramProps) {
   return (
     <div className="myles97-welcome">
-      <div className="myles97-welcome-mark" aria-hidden="true">
-        <WelcomePortrait />
-      </div>
+      <span className="myles97-mdt myles97-welcome-mark" aria-hidden="true" />
       <div className="myles97-welcome-copy">
         <p className="myles97-eyebrow">Product designer</p>
         <h1>Myles Ashitey</h1>

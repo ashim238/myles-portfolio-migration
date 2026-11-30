@@ -613,6 +613,49 @@ describe("Task 5 responsive adaptation", () => {
     await readerPage.close();
   }, 60_000);
 
+  it.each([
+    { width: 375, height: 812 }, { width: 692, height: 961 },
+    { width: 820, height: 1180 }, { width: 1180, height: 510 },
+  ])("keeps the Pocket wordmark with the role and the name flush left at $width×$height", async (viewport) => {
+    const page = await browserPage(viewport, renderPocketMarkup());
+    const intro = page.locator(".pocket97-intro");
+    const [role, mark, name, statement] = await Promise.all(
+      [".pocket97-intro-byline", ".pocket97-intro-mark", "h1", ".pocket97-statement"]
+        .map((selector) => intro.locator(selector).boundingBox()),
+    );
+    if (!role || !mark || !name || !statement) throw new Error("Pocket masthead is incomplete");
+    expect(Math.abs(mark.y + mark.height / 2 - role.y - role.height / 2)).toBeLessThan(1);
+    expect(Math.abs(name.x - mark.x)).toBeLessThan(1);
+    expect(Math.abs(statement.x - mark.x)).toBeLessThan(1);
+    expect(name.y).toBeGreaterThanOrEqual(role.y + role.height);
+    await page.close();
+  });
+
+  it.each([
+    { width: 896, height: 961, stacked: false }, { width: 320, height: 568, stacked: true },
+  ])("aligns the Details actions to the right at $width px", async ({ width, height, stacked }) => {
+    const page = await hydratedBrowserPage("pocket", { width, height });
+    await page.locator(".work-view-bar label").filter({ hasText: "Details" }).click();
+    const rows = await page.locator(".work-project-link").evaluateAll((links) => links.map(link => {
+      const bounds = link.getBoundingClientRect();
+      const summary = link.querySelector(".myles97-program-summary")!.getBoundingClientRect();
+      const action = link.querySelector(".myles97-case-study-link")!.getBoundingClientRect();
+      return {
+        rightInset: bounds.right - action.right,
+        besideSummary: action.left >= summary.right && action.top < summary.bottom,
+        belowSummary: action.top >= summary.bottom,
+      };
+    }));
+    expect(rows).toHaveLength(programs.length);
+    for (const row of rows) {
+      expect(row.rightInset).toBeGreaterThanOrEqual(0);
+      expect(row.rightInset).toBeLessThan(12);
+      expect(stacked ? row.belowSummary : row.besideSummary).toBe(true);
+    }
+    await assertNoHorizontalOverflow(page);
+    await page.close();
+  });
+
   it.each(tabletViewports)(
     "keeps the production Pocket folio and fixed dock clear at $width×$height",
     async (viewport) => {
