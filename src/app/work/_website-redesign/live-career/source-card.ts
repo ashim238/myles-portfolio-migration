@@ -125,5 +125,3 @@ export const CARD = {
   BACK: box(BACK),          // the back caret's click area
   inner,
 };
-
-
