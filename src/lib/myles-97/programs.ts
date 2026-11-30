@@ -42,6 +42,7 @@ export type ProjectProgramBlueprint = {
 export type ProgramDefinition = ProjectProgramBlueprint & {
   title: string;
   summary: string;
+  role?: string;
   href: `/work/${string}`;
   coverImage?: string;
   coverAlt?: string;
@@ -149,7 +150,8 @@ export function buildProgramRegistry(
       title: project.title,
       appName: project.title,
       applicationType: project.tags[0] || "Case study",
-      cardSummary: project.role,
+      role: project.role,
+      cardSummary: project.cardSummary ?? project.summary,
       summary: project.summary,
       coverImage: project.coverImage,
       coverAlt: project.coverAlt,

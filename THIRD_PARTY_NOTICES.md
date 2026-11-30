@@ -35,3 +35,7 @@ The flattened TikTok cover at `public/projects/tiktok/cover-phone-mockup.jpg` co
 - License: [Pexels License](https://www.pexels.com/license/)
 - Attribution: Not required by the license
 - Local modifications: Cropped, resized, and placed the photograph inside the template's product slot. The source photograph is not redistributed separately.
+
+## Studio scene credits
+
+Each scene lists its visual references and artwork credits. [Light Table](public/desk-scene/light-table/credits.html) · [Road Case](public/desk-scene/credits.html) · [Darkroom](public/desk-scene/darkroom/credits.html)

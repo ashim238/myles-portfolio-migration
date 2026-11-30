@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { POCKET_97_QUERY } from "@/lib/myles-97/viewport";
 import { describe, expect, it } from "vitest";
 
 const baseStyles = readFileSync(
@@ -55,9 +56,8 @@ describe("portfolio hardening style contract", () => {
 
   it("switches Pocket 97 through the approved capability query with a safe server snapshot", () => {
     expect(pocketHook).toContain('useSyncExternalStore');
-    expect(pocketHook).toContain(
-      '"(max-width: 1024px), (pointer: coarse)"',
-    );
+    expect(POCKET_97_QUERY).toBe("(max-width: 1024px), (pointer: coarse)");
+    expect(pocketHook).toContain("window.matchMedia(POCKET_97_QUERY)");
     expect(pocketHook).toMatch(/function getServerSnapshot\(\)\s*\{\s*return false;/);
     expect(pocketHook).not.toContain("window.innerWidth");
     expect(pocketStyles).toContain(

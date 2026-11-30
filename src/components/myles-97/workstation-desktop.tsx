@@ -38,6 +38,7 @@ export type WorkstationDesktopProps = {
   looseParts: readonly LoosePartSummary[];
   state: WorkstationState;
   dispatch: Dispatch<WorkstationAction>;
+  onTurnOff?: () => void;
 };
 
 const defaultGeometry: Partial<Record<ProgramId, WindowGeometry>> = {
@@ -102,6 +103,7 @@ export function WorkstationDesktop({
   looseParts,
   state,
   dispatch,
+  onTurnOff,
 }: WorkstationDesktopProps) {
   const systemReduceMotion = usePrefersReducedMotion();
   const effectiveReduceMotion = Boolean(
@@ -399,6 +401,10 @@ export function WorkstationDesktop({
         onClose={closeStart}
         onOpenProgram={openProgram}
         onRequestReset={requestReset}
+        onTurnOff={onTurnOff && (() => {
+          setStartOpen(false);
+          onTurnOff();
+        })}
         reduceMotion={effectiveReduceMotion}
       />
       <Taskbar

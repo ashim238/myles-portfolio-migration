@@ -1,6 +1,6 @@
 "use client";
 
-import { CommandIcon } from "@/components/myles-97/command-icon";
+import { StartMenuFooter } from "@/components/myles-97/start-menu-footer";
 import { useEffect, useRef, type ReactNode, type RefObject } from "react";
 import { AnimatePresence, motion, useIsPresent } from "motion/react";
 import {
@@ -16,6 +16,7 @@ export type StartMenuProps = {
   onClose: () => void;
   onOpenProgram: (id: ProgramId) => void;
   onRequestReset: () => void;
+  onTurnOff?: () => void;
   reduceMotion?: boolean;
 };
 
@@ -60,6 +61,7 @@ export function StartMenu({
   onClose,
   onOpenProgram,
   onRequestReset,
+  onTurnOff,
   reduceMotion = false,
 }: StartMenuProps) {
   const menuRef = useRef<HTMLDivElement>(null);
@@ -141,11 +143,7 @@ export function StartMenu({
           <Myles97Icon name="reset-desktop" size={24} variant="color" aria-hidden="true" />
           <span>Reset Desktop…</span>
         </button>
-        <div className="myles97-start-menu-separator" aria-hidden="true" />
-        <button type="button" onClick={onClose} aria-label="Close Start">
-          <CommandIcon name="close" />
-          <span>Close</span>
-        </button>
+        <StartMenuFooter onTurnOff={onTurnOff} onClose={onClose} closeLabel="Close Start" />
       </div>
         </AnimatedStartMenu>
       ) : null}

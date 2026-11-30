@@ -1,17 +1,8 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
-import { TeardownDrawing, layerDescription } from "./teardown-drawing";
+import type { ReactNode } from "react";
 import { JuliusCoverFace } from "./julius-cover-art";
 import type { ArtworkProjectId } from "@/lib/myles-97/programs";
-
-const descriptions: Record<ArtworkProjectId, string> = {
-  "julius-design-system": "A Julius specimen sheet showing navigation, a dropdown, dialog actions, inputs, selection controls, and progress states.",
-  "fresh-greens": "Fresh Greens road atlas with the five-minute daylight route to Weeksville Heritage Center.",
-  understandingfafsa: "FAFSA & Financial Aid 101 newsletter on perforated printer paper.",
-  navi: "Prospect Park postcard with a Brooklyn park photograph and a pond postage stamp.",
-  tiktok: "Fashion catalog proof sheet with the original three template designs.",
-};
 
 function AtlasCover() {
   return <>
@@ -58,8 +49,19 @@ function CatalogCover() {
   </>;
 }
 
+function SystemCover() {
+  // Register this switch to the Selection specimen in system-cover.svg.
+  return <>
+    <JuliusCoverFace project="julius-design-system" />
+    <svg className="jacket-switch" viewBox="0 0 1280 720" aria-hidden="true" focusable="false">
+      <rect x="583" y="544" width="73" height="37" rx="18.5" fill="#26364b" />
+      <circle cx="636" cy="562.5" r="13.7" fill="#f5f5ef" />
+    </svg>
+  </>;
+}
+
 const covers = {
-  "julius-design-system": () => <JuliusCoverFace project="julius-design-system" />,
+  "julius-design-system": SystemCover,
   "fresh-greens": AtlasCover,
   understandingfafsa: NewsletterCover,
   navi: PostcardCover,
@@ -70,69 +72,18 @@ type CoverProps = {
   project: ArtworkProjectId;
   reduced?: boolean;
   inspect?: boolean;
-  interactive?: boolean;
+  children?: ReactNode;
   assemblyOnly?: boolean;
+  detailActive?: boolean;
 };
 
-export function ProductThumbnail({ project, reduced = false, inspect = false, interactive = false, assemblyOnly = false }: CoverProps) {
+export function ProductThumbnail({ project, reduced = false, inspect = false, children, assemblyOnly = false, detailActive }: CoverProps) {
   const Cover = covers[project];
   return (
     <span className="product-thumbnail publication-cover" data-project={project}
-      data-reduced={reduced} data-inspect={inspect} aria-hidden="true">
-      {interactive && <TeardownDrawing project={project} />}
+      data-reduced={reduced} data-inspect={inspect} data-detail-active={detailActive} aria-hidden="true">
+      {children}
       {!assemblyOnly && <span className="edition-face"><Cover /></span>}
     </span>
-  );
-}
-
-export function InspectableThumbnail({ project, title, reduced, assemblyOnly = false }: {
-  project: ArtworkProjectId; title: string; reduced: boolean; assemblyOnly?: boolean;
-}) {
-  const [open, setOpen] = useState(false);
-  const [keyboard, setKeyboard] = useState(false);
-  const pointerDown = useRef(false);
-  const pointerType = useRef("");
-  const descriptionId = useId();
-  const action = open ? "Reassemble" : "View layers";
-
-  return (
-    <button type="button" className="myles97-program-cover cover-inspector"
-      aria-label={`${action} — ${title}`} aria-describedby={descriptionId} aria-pressed={open}
-      onPointerEnter={event => {
-        if (event.pointerType === "touch" || !window.matchMedia("(any-hover: hover)").matches) return;
-        setKeyboard(false);
-        setOpen(true);
-      }}
-      onPointerLeave={event => {
-        if (event.pointerType !== "touch" && !event.currentTarget.matches(":focus-visible")) setOpen(false);
-      }}
-      onPointerDown={event => { pointerDown.current = true; pointerType.current = event.pointerType; setKeyboard(false); }}
-      onPointerUp={() => { pointerDown.current = false; }}
-      onPointerCancel={() => { pointerDown.current = false; setOpen(false); }}
-      onFocus={event => {
-        if (!pointerDown.current && event.currentTarget.matches(":focus-visible")) {
-          setKeyboard(true);
-          setOpen(true);
-        }
-      }}
-      onBlur={() => { pointerDown.current = false; setOpen(false); }}
-      onKeyDown={event => {
-        if (event.key === "Escape" && open) {
-          event.stopPropagation();
-          setKeyboard(true);
-          setOpen(false);
-        }
-      }}
-      onClick={event => {
-        if (event.detail > 0 && pointerType.current !== "touch" && window.matchMedia("(any-hover: hover)").matches) return;
-        setKeyboard(event.detail === 0);
-        setOpen(value => !value);
-      }}>
-      <ProductThumbnail project={project} reduced={reduced || keyboard} inspect={open} interactive assemblyOnly={assemblyOnly} />
-      <span className="cover-touch-hint" aria-hidden="true">{action}</span>
-      <span id={descriptionId} className="sr-only">
-        {open || assemblyOnly ? layerDescription(project) : descriptions[project]}
-      </span>
-    </button>
   );
 }

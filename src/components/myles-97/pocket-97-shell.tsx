@@ -1,7 +1,6 @@
 "use client";
 
 import { CommandIcon } from "@/components/myles-97/command-icon";
-import { WelcomePortrait } from "./welcome-portrait";
 import { useEffect, useRef, useState, type Dispatch } from "react";
 import { DisplayProperties } from "@/components/myles-97/display-properties";
 import {
@@ -16,6 +15,7 @@ import {
   SecondaryProgram,
   type SecondaryProgramId,
 } from "@/components/myles-97/secondary-programs";
+import { StartMenuFooter } from "@/components/myles-97/start-menu-footer";
 import { SelectedWorkExplorer } from "@/components/myles-97/selected-work-explorer";
 import type {
   ProgramDefinition,
@@ -32,6 +32,7 @@ export type Pocket97ShellProps = {
   looseParts: readonly LoosePartSummary[];
   state: WorkstationState;
   dispatch: Dispatch<WorkstationAction>;
+  onTurnOff?: () => void;
 };
 
 const secondaryTitles: Record<SecondaryProgramId, string> = {
@@ -49,6 +50,7 @@ export function Pocket97Shell({
   looseParts,
   state,
   dispatch,
+  onTurnOff,
 }: Pocket97ShellProps) {
   const [activeProgram, setActiveProgram] = useState<ProgramId | null>(null);
   const [startOpen, setStartOpen] = useState(false);
@@ -186,21 +188,19 @@ export function Pocket97Shell({
         ) : (
           <div className="pocket97-home">
             <header className="pocket97-intro">
-              <div className="pocket97-intro-mark" aria-hidden="true">
-                <WelcomePortrait />
-              </div>
-              <div>
-                <p className="myles97-eyebrow">Product designer</p>
-                <h1>Myles Ashitey</h1>
-                <p className="pocket97-statement">
-                  Design, code, and everything in between.
-                </p>
-                <p className="pocket97-context">
-                  {programs.some(program => program.id === "study-julius-design-system")
-                    ? "Previously TikTok and UMG. Recent work at Julius."
-                    : "Previously TikTok and UMG. Latest project: Fresh Greens."}
-                </p>
-              </div>
+              <p className="pocket97-intro-byline myles97-eyebrow">
+                <span className="myles97-mdt pocket97-intro-mark" aria-hidden="true" />
+                Product designer
+              </p>
+              <h1>Myles Ashitey</h1>
+              <p className="pocket97-statement">
+                Design, code, and everything in between.
+              </p>
+              <p className="pocket97-context">
+                {programs.some(program => program.id === "study-julius-design-system")
+                  ? "Previously TikTok and UMG. Recent work at Julius."
+                  : "Previously TikTok and UMG. Latest project: Fresh Greens."}
+              </p>
             </header>
 
             <section id="selected-work" className="pocket97-work" aria-label="Projects">
@@ -262,17 +262,17 @@ export function Pocket97Shell({
             <Myles97Icon name="mail" size={24} variant="color" aria-hidden="true" />
             E-mail
           </a>
-          <button
-            type="button"
-            className="pocket97-sheet-dismiss"
-            aria-label="Close Pocket 98 Start"
-            onClick={() => {
+          <StartMenuFooter
+            onTurnOff={onTurnOff && (() => {
+              setStartOpen(false);
+              onTurnOff();
+            })}
+            onClose={() => {
               sheetReturnFocusRef.current = startButtonRef.current;
               setStartOpen(false);
             }}
-          >
-            Close
-          </button>
+            closeLabel="Close Pocket 98 Start"
+          />
         </div>
       ) : null}
 
@@ -336,7 +336,7 @@ export function Pocket97Shell({
             setStartOpen((open) => !open);
           }}
         >
-          <Myles97Icon name="start" size={24} variant="color" />
+          <span className="myles97-mdt myles97-start-mark" aria-hidden="true" />
           <span>Start</span>
         </button>
         <button ref={workButtonRef} type="button" aria-current={!activeProgram ? "location" : undefined} onClick={returnHome}>

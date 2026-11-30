@@ -2,7 +2,9 @@
 
 import { useSyncExternalStore } from "react";
 
-export const POCKET_97_QUERY = "(max-width: 1024px), (pointer: coarse)";
+import { POCKET_97_QUERY } from "@/lib/myles-97/viewport";
+
+export { POCKET_97_QUERY };
 
 function getMediaQuery() {
   return window.matchMedia(POCKET_97_QUERY);

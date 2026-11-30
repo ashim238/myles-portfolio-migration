@@ -6,7 +6,7 @@ import { arrivalLightSamples, projectSamples, type ArtSample } from "@/lib/myles
 import type { ArtworkProjectId } from "@/lib/myles-97/programs";
 import { useLightbox } from "@/components/lightbox-provider";
 import { ArtworkCrop } from "@/components/artwork-crop";
-import { InspectableThumbnail } from "./product-thumbnail";
+import { InspectableThumbnail } from "./inspectable-thumbnail";
 import { CommandIcon } from "./command-icon";
 
 export function ProjectSampleViewer({ project, title, reduced }: { project: ArtworkProjectId; title: string; reduced: boolean }) {

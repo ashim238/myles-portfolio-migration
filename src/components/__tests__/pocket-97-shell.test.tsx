@@ -150,13 +150,11 @@ describe("Pocket 98", () => {
       dock.querySelectorAll<SVGImageElement>("image[data-m98-icon-master]"),
     );
 
-    const startMark = within(dock).getByRole("button", { name: "Start" }).querySelector("image");
-    expect(startMark).toHaveAttribute("href", "/myles98-sprites/start/start-24.svg");
-    expect(startMark).toHaveAttribute("width", "24");
-    expect(startMark).toHaveAttribute("height", "24");
-    expect(dockMasters).toHaveLength(4);
+    const startMark = within(dock).getByRole("button", { name: "Start" }).querySelector(".myles97-mdt.myles97-start-mark");
+    expect(startMark).toHaveAttribute("aria-hidden", "true");
+    expect(document.querySelector(".pocket97-intro-mark.myles97-mdt")).toHaveAttribute("aria-hidden", "true");
+    expect(dockMasters).toHaveLength(3);
     expect(dockMasters.map((master) => master.getAttribute("href"))).toEqual([
-      "/myles98-sprites/start/start-24.svg",
       "/myles98-sprites/selected-work/selected-work-24.svg",
       "/myles98-sprites/loose-parts/loose-parts-24.svg",
       "/myles98-sprites/open-apps/open-apps-24.svg",

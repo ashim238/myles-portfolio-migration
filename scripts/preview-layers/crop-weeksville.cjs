@@ -24,8 +24,16 @@ async function cropArtwork() {
     .resize(149, 120).png().toBuffer();
   const finish = await sharp(path.join(projects, "fresh-greens/pocket-map/destination-home.svg"), { density: 192 })
     .resize(216, 216).png().toBuffer();
+  // The captured gray alternate stops at the preceding intersection. Carry
+  // its last block along the street centerline until it meets the north-south
+  // leg behind the finish pin. The shared approach stays orange.
+  const alternateBlock = Buffer.from(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="171" height="20" viewBox="0 0 171 20">' +
+    '<path d="M0 3.6 L169 16.1" fill="none" stroke="#babab6" stroke-width="5.9"/></svg>',
+  );
   const map = await sharp(capture).composite([
     { input: path.join(source, "weeksville-map-under-pins.png"), left: 773, top: 663 },
+    { input: alternateBlock, left: 741, top: 777 },
     { input: road, left: 584, top: 975 },
     { input: finish, left: 801, top: 703 },
   ]).png().toBuffer();

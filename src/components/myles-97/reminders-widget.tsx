@@ -135,9 +135,7 @@ export function RemindersProgram() {
   return (
     <article className="myles97-reminders-program">
       <header>
-        <p className="myles97-eyebrow">Personal notes</p>
-        <h2>A couple of notes</h2>
-        <p>The small stuff I keep meaning to get back to.</p>
+        <h2>Personal notes</h2>
       </header>
 
       <ol>

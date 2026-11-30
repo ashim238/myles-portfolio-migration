@@ -91,18 +91,27 @@ describe("Projects evaluation paths", () => {
     expect(option).toBeChecked();
   });
 
-  it("uses the project title as the card identity and keeps the app name as preview context", () => {
+  it("identifies thumbnails by project title and shows their filename in Details", () => {
     render(<SelectedWorkExplorer programs={programs} />);
 
     fireEvent.click(screen.getByRole("radio", { name: "Thumbnails" }));
     const tiktokCard = screen.getByRole("listitem", { name: "TikTok DSA" });
     expect(within(tiktokCard).getByText("TikTok DSA")).toBeInTheDocument();
-    expect(within(tiktokCard).getByText("TikTok Catalog.studio")).toBeInTheDocument();
     expect(within(tiktokCard).getByText("Catalog-template studio")).toBeInTheDocument();
     expect(within(tiktokCard).queryByText("Shipped")).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("radio", { name: "Details" }));
+    expect(within(screen.getByRole("listitem", { name: "TikTok DSA" })).getByText("TikTok Catalog.studio")).toBeInTheDocument();
   });
 
-  it.each(["understandingfafsa", "navi", "tiktok"] as const)("reveals the %s teardown on hover while keeping its first click a link", (id) => {
+  it("shows the selected Julius cover without a separate artwork inspector", () => {
+    const program = { ...programs[0], id: "study-julius-design-system" as const, title: "Julius Design System" };
+    const { container } = render(<SelectedWorkExplorer programs={[program]} />);
+    expect(container.querySelector('.publication-cover[data-project="julius-design-system"]')).toBeInTheDocument();
+    expect(container.querySelector("details")).toBeNull();
+  });
+
+  it.each(["understandingfafsa", "navi", "tiktok"] as const)("activates the %s cover detail on hover while keeping its first click a link", (id) => {
     const media = vi.spyOn(window, "matchMedia").mockImplementation(query =>
       ({ matches: query === "(any-hover: hover)", addEventListener: vi.fn(), removeEventListener: vi.fn() }) as unknown as MediaQueryList);
     try {
@@ -112,11 +121,11 @@ describe("Projects evaluation paths", () => {
       const art = link.querySelector(".myles97-program-cover")!;
       const cover = art.querySelector(".product-thumbnail");
       fireEvent.pointerEnter(art, { pointerType: "touch" });
-      expect(cover).toHaveAttribute("data-inspect", "false");
+      expect(cover).toHaveAttribute("data-detail-active", "false");
       fireEvent.pointerEnter(art, { pointerType: "mouse" });
-      expect(cover).toHaveAttribute("data-inspect", "true");
+      expect(cover).toHaveAttribute("data-detail-active", "true");
       fireEvent.pointerLeave(art, { pointerType: "mouse" });
-      expect(cover).toHaveAttribute("data-inspect", "false");
+      expect(cover).toHaveAttribute("data-detail-active", "false");
       expect(link).toHaveAttribute("href", program.href);
     } finally {
       media.mockRestore();

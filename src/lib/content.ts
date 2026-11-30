@@ -54,6 +54,7 @@ export type Project = {
   slug: string;
   title: string;
   summary: string;
+  cardSummary?: string;
   role: string;
   timeframe: string;
   status: ProjectStatus;
@@ -162,6 +163,7 @@ async function parseProjectFrontmatter(
     slug: String(data.slug ?? ""),
     title: String(data.title ?? ""),
     summary: String(data.summary ?? ""),
+    cardSummary: typeof data.cardSummary === "string" ? data.cardSummary.trim() || undefined : undefined,
     role: String(data.role ?? ""),
     timeframe: String(data.timeframe ?? ""),
     status,

@@ -36,33 +36,77 @@ describe("Myles 98 BootSequence", () => {
     const onComplete = vi.fn();
     render(<BootSequence eligible onComplete={onComplete} />);
 
-    expect(screen.getByText("MDT BIOS v0.98")).toBeInTheDocument();
-    expect(screen.getByText("Loading selected work...")).toBeInTheDocument();
+    expect(screen.getByRole("dialog", { name: "Starting Myles 98" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Skip boot/ }));
 
     expect(onComplete).toHaveBeenCalledTimes(1);
-    expect(screen.queryByText("Loading selected work...")).toBeNull();
+    expect(screen.queryByRole("dialog")).toBeNull();
 
     act(() => vi.advanceTimersByTime(MYLES97_BOOT_MAX_MS + 100));
     expect(onComplete).toHaveBeenCalledTimes(1);
   });
 
-  it("finishes at or before the 1.5 second ceiling", () => {
+  it("finishes the Light Table camera move automatically", () => {
     const onComplete = vi.fn();
     render(<BootSequence eligible onComplete={onComplete} />);
 
-    act(() => vi.advanceTimersByTime(MYLES97_BOOT_MAX_MS));
-    expect(MYLES97_BOOT_MAX_MS).toBeLessThanOrEqual(1500);
+    act(() => vi.advanceTimersByTime(MYLES97_BOOT_MAX_MS - 1));
+    expect(onComplete).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(1));
     expect(onComplete).toHaveBeenCalledTimes(1);
   });
 
-  it("uses the MDT mark as the boot identity", () => {
-    const { container } = render(
+  it("resumes the desktop if history restores an entrance in progress", () => {
+    const onComplete = vi.fn();
+    render(<BootSequence eligible onComplete={onComplete} />);
+    fireEvent(window, new PageTransitionEvent("pageshow", { persisted: true }));
+    expect(onComplete).toHaveBeenCalledWith("automatic");
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("waits for the scene to decode and releases a stalled image", () => {
+    const original = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "decode");
+    Object.defineProperty(HTMLImageElement.prototype, "decode", {
+      configurable: true, value: () => new Promise<void>(() => undefined),
+    });
+    try {
+      const onComplete = vi.fn();
+      const { container } = render(<BootSequence eligible onComplete={onComplete} />);
+      expect(container.querySelector(".desk-view")).toHaveAttribute("data-direction", "still");
+      expect(screen.getByRole("button", { name: /Skip boot/ })).toBeEnabled();
+      act(() => vi.runAllTimers());
+      expect(onComplete).toHaveBeenCalledWith("automatic");
+      expect(screen.queryByRole("dialog")).toBeNull();
+    } finally {
+      if (original) Object.defineProperty(HTMLImageElement.prototype, "decode", original);
+      else Reflect.deleteProperty(HTMLImageElement.prototype, "decode");
+    }
+  });
+
+  it("opens on the proofing terminal and limits the ink registration to that scene", () => {
+    const onComplete = vi.fn();
+    const { container, rerender } = render(<BootSequence eligible onComplete={onComplete} />);
+
+    expect(container.querySelector(".desk-view")).toHaveAttribute("data-scene", "light-table");
+    expect(container.querySelector(".desk-registration")).toBeInTheDocument();
+
+    rerender(<BootSequence eligible sceneId="road-case" onComplete={onComplete} />);
+    expect(container.querySelector(".desk-view")).toHaveAttribute("data-scene", "road-case");
+    expect(container.querySelector(".desk-registration")).toBeNull();
+  });
+
+  it("keeps the registered MDT on the glass while its caption appears", () => {
+    const { container, rerender } = render(
       <BootSequence eligible onComplete={vi.fn()} />,
     );
 
-    expect(container.querySelector(".myles97-boot-mark")).toHaveTextContent("MDT");
+    expect(container.querySelector<HTMLElement>(".desk-view")?.style.getPropertyValue("--desk-signal")).toContain("/light-table/signal.webp");
+    expect(container.querySelector(".myles97-boot-mark")).toBeNull();
     expect(screen.getByText("Myles Designs Things")).toBeInTheDocument();
+
+    rerender(<BootSequence eligible sceneId="darkroom" onComplete={vi.fn()} />);
+    expect(container.querySelector(".myles97-boot-mark")).toHaveTextContent("MDT");
+    expect(screen.getByText("MDT BIOS v0.98")).toBeInTheDocument();
   });
 
   it("keeps Tab predictable and exposes Escape as the keyboard exit", () => {
@@ -123,7 +167,7 @@ describe("Myles 98 BootSequence", () => {
 
     render(<BootSequence eligible onComplete={onComplete} />);
 
-    expect(screen.queryByText("Loading selected work...")).toBeNull();
+    expect(screen.queryByRole("dialog")).toBeNull();
     expect(onComplete).toHaveBeenCalledTimes(1);
   });
 
@@ -133,7 +177,7 @@ describe("Myles 98 BootSequence", () => {
       <BootSequence eligible reduceMotion onComplete={onComplete} />,
     );
 
-    expect(screen.queryByText("Loading selected work...")).toBeNull();
+    expect(screen.queryByRole("dialog")).toBeNull();
     expect(onComplete).toHaveBeenCalledTimes(1);
   });
 });

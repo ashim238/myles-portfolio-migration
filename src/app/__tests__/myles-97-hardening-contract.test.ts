@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { resolve } from "node:path";
+import { POCKET_97_QUERY } from "@/lib/myles-97/viewport";
 import { describe, expect, it } from "vitest";
 
 const root = process.cwd();
@@ -55,11 +56,11 @@ describe("Myles 98 hardening contract", () => {
     expect(notices).toContain("The source PSD is not redistributed.");
   });
 
-  it("keeps boot presentation below the 1.5 second ceiling", () => {
+  it("bounds the automatic studio entrance and respects reduced motion", () => {
     const boot = read("src/components/myles-97/boot-sequence.tsx");
     const match = boot.match(/MYLES97_BOOT_MAX_MS\s*=\s*(\d+)/);
     expect(match).not.toBeNull();
-    expect(Number(match?.[1])).toBeLessThanOrEqual(1500);
+    expect(Number(match?.[1])).toBeLessThanOrEqual(3000);
     expect(boot).toContain("prefers-reduced-motion: reduce");
   });
 
@@ -129,7 +130,8 @@ describe("Myles 98 hardening contract", () => {
 
     expect(pocket).toContain("overflow-x: hidden");
     expect(pocket).toContain(`@media ${query}`);
-    expect(pocketHook).toContain(`\"${query}\"`);
+    expect(POCKET_97_QUERY).toBe(query);
+    expect(pocketHook).toContain("window.matchMedia(POCKET_97_QUERY)");
     expect(pocket).toContain('data-m97-shell="workstation"');
     expect(pocket).not.toMatch(/overflow-x:\s*(?:auto|scroll)/);
   });

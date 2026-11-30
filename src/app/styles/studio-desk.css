@@ -1,0 +1,263 @@
+/* The image and the identity share the camera projection from the Blender scene. */
+html[data-m97-cold-boot="pending"] .myles97-shell[data-m97-initializing]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--first-desk-color, #1d2524) var(--first-desk) center / cover no-repeat;
+}
+.desk-off, .myles97-boot:has(.desk-view) { position: fixed; inset: 0; z-index: 200; overflow: hidden; background: transparent; }
+.desk-view { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.desk-film {
+  position: absolute; top: 50%; left: 50%; width: max(100vw, 160dvh);
+  aspect-ratio: 8 / 5; transform: translate(-50%, -50%);
+  --pivot: var(--wide-pivot); --left: var(--wide-left); --top: var(--wide-top);
+  --width: var(--wide-width); --height: var(--wide-height); --slope: var(--wide-slope); --lean: var(--wide-lean); --shift-x: var(--wide-shift-x); --shift-y: var(--wide-shift-y); --zoom: var(--wide-zoom);
+}
+.desk-camera { position: absolute; inset: 0; transform-origin: var(--pivot); --glass-fill: translate(var(--shift-x),var(--shift-y)) scale(var(--zoom)) matrix(1,calc(0 - var(--slope)),calc(0 - var(--lean)),1,0,0); background: #1d2524; }
+.desk-camera picture, .desk-camera img { display: block; width: 100%; height: 100%; }
+.desk-glass { position: absolute; left: var(--left); top: var(--top); width: var(--width); height: var(--height); transform-origin: 0 0; transform: matrix(1,var(--slope),var(--lean),1,0,0); container-type: inline-size; }
+.desk-view[data-direction="in"] .desk-camera { animation: studio-power-on var(--studio-boot-duration, 1450ms) both; }
+.desk-view[data-direction="out"] .desk-camera { animation: studio-power-off 860ms both; }
+@keyframes studio-power-on {
+  0%, 40% { transform: translate(0,0) scale(1) matrix(1,0,0,1,0,0); opacity: 1; }
+  85% { transform: var(--glass-fill); opacity: 1; }
+  100% { transform: var(--glass-fill); opacity: 0; }
+}
+@keyframes studio-power-off {
+  0% { transform: var(--glass-fill); opacity: 0; }
+  15% { transform: var(--glass-fill); opacity: 1; }
+  100% { transform: translate(0,0) scale(1) matrix(1,0,0,1,0,0); opacity: 1; }
+}
+.desk-camera { animation-timing-function: cubic-bezier(.55,0,.35,1) !important; }
+.desk-view[data-direction="in"] .desk-glass::before { content: ""; position: absolute; inset: 0; border-radius: 4% / 5%; background: radial-gradient(ellipse at center, #7c542c42, #593b2630 65%, transparent 90%); }
+.desk-glass .myles97-boot-panel { position: absolute; inset: 0; width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4cqw; color: #ffefcb; }
+.desk-glass .myles97-boot-mark { font-size: 23cqw; color: var(--boot-ink); text-shadow: 0 0 .55cqw var(--boot-glow); background: repeating-linear-gradient(to bottom,var(--boot-ink) 0 7%,transparent 7% 11%); background-clip: text; -webkit-text-fill-color: transparent; }
+.desk-glass .myles97-boot-identity { gap: 2.4cqw; opacity: 1; animation: none; }
+.desk-glass .myles97-boot-name { font: bold 4cqw/1.25 'Courier New',monospace; color: var(--boot-ink); }
+.desk-glass .myles97-boot-progress { width: 37%; height: 2.3cqw; padding: .25cqw; border: .25cqw solid var(--boot-fill); }
+.desk-glass .myles97-boot-progress-segment { background: var(--boot-fill); animation-fill-mode: both; }
+.desk-glass .myles97-boot-post, .desk-glass .myles97-boot-loading { position: absolute; left: 9%; top: 8%; font: 2.1cqw/1.2 monospace; color: var(--boot-fill); min-height: 0; }
+.desk-glass .myles97-boot-loading { top: auto; bottom: 8%; }
+.desk-switch, .myles97-boot:has(.desk-view) .myles97-boot-skip { position: absolute; bottom: max(24px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); display: inline-flex; justify-content: center; align-items: center; gap: .65em; min-height: 44px; padding: .65em 1.2em; margin: 0; border: 1px solid #dbe6d7; border-radius: 4px; background: #26302e; color: #f5f3e6; box-shadow: 0 3px 10px #0018154a; font: 600 .92rem/1.25 var(--m97-ui-font); cursor: pointer; }
+.desk-switch span { color: #e4b47b; }
+.desk-switch:focus-visible, .myles97-boot-skip:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+@media (max-aspect-ratio: 5/4) {
+  .desk-film { width: max(100vw, 50dvh); aspect-ratio: 1 / 2; --pivot: var(--pocket-pivot); --left: var(--pocket-left); --top: var(--pocket-top); --width: var(--pocket-width); --height: var(--pocket-height); --slope: var(--pocket-slope); --lean: var(--pocket-lean); --shift-x: var(--pocket-shift-x); --shift-y: var(--pocket-shift-y); --zoom: var(--pocket-zoom); }
+}
+@media (prefers-reduced-motion: reduce) { .desk-view[data-direction] .desk-camera { animation: none; } }
+[data-m97-motion="reduce"] .desk-view .desk-camera { animation: none; }
+@media (forced-colors: none) {
+  [data-m97-contrast="default"] :is(.myles97-desktop,.pocket97-shell) { background: #17656a url('/desk-scene/wallpaper.webp') center / cover; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .myles97-shell[data-m97-motion="full"]:not([data-studio="light-table"]):has(.desk-view[data-direction="in"]) > .desk-contents {
+    animation: studio-desktop-arrives 1450ms ease-out both;
+  }
+}
+@keyframes studio-desktop-arrives {
+  0%, 66% { transform: scale(.91); }
+  85%, 100% { transform: none; }
+}
+
+html:has(.desk-off, .myles97-boot) { overflow: hidden; overscroll-behavior: none; }
+
+.desk-credits { position: absolute; bottom: max(24px, env(safe-area-inset-bottom)); right: 12px; display: grid; min-height: 44px; align-items: center; padding-inline: .75em; border-radius: 4px; background: #202926; color: #f5f3e6; font: .8rem/1.2 var(--m97-ui-font); }
+.desk-credits:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+
+
+.desk-view { --boot-ink: #ffe9bc; --boot-glow: #bd8048; --boot-fill: #f1c794; }
+.desk-view[data-scene="light-table"] { --boot-ink: #e7fcff; --boot-glow: #74b7ed; --boot-fill: #a8e2ff; }
+.desk-view[data-scene="darkroom"] { --boot-ink: #e9e6f4; --boot-glow: #ae92b7; --boot-fill: #e1c8dc; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-m97-motion="full"] .desk-view[data-direction="in"] .desk-glass::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    border-radius: 4% / 5%; background: var(--desk-signal) center / 100% 100% no-repeat;
+    animation: studio-line-art 400ms linear both;
+  }
+  [data-m97-motion="full"] .desk-view[data-direction="in"] .myles97-boot-panel {
+    animation: studio-type-appears 460ms linear both;
+  }
+}
+@keyframes studio-line-art {
+  0% { opacity: 0; }
+  15%, 78% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+@keyframes studio-type-appears {
+  0%, 87% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.desk-controls { display: contents; }
+[data-studio="light-table"] .desk-controls .desk-switch,
+[data-studio="light-table"] .myles97-boot:has(.desk-view) .myles97-boot-skip {
+  border: 1px solid #132d73;
+  background: #213e85;
+  color: #fffdf3;
+  box-shadow: inset 0 1px 0 #6f84b7;
+}
+[data-studio="light-table"] .desk-switch span { color: #dfedff; }
+[data-studio="light-table"] :is(.desk-credits, .desk-ambient-toggle) {
+  position: absolute;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px; border: 0; border-radius: 3px;
+  color: #29383c;
+  background: transparent;
+  cursor: pointer;
+}
+[data-studio="light-table"] .desk-credits {
+  right: max(16px, env(safe-area-inset-right)); gap: 4px; padding: 0 4px;
+  font: 500 12px/1.25 var(--m97-ui-font); text-decoration: underline; text-underline-offset: 3px;
+}
+.desk-ambient-toggle { left: max(16px, env(safe-area-inset-left)); }
+[data-studio="light-table"] :is(.desk-switch, .desk-credits, .desk-ambient-toggle, .myles97-boot-skip):focus-visible {
+  outline: 2px solid #1c3980;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fffdf3;
+}
+@media (hover: hover) {
+  [data-studio="light-table"] .desk-switch:hover,
+  [data-studio="light-table"] .myles97-boot:has(.desk-view) .myles97-boot-skip:hover { background: #142d6a; }
+  [data-studio="light-table"] :is(.desk-credits,.desk-ambient-toggle):hover { color: #10295a; background: #f7f6f0aa; }
+}
+
+/* The static sits inside the camera's projected glass and fades before the bezel. */
+.desk-off[data-ambient-paused] { --desk-ambient-play: paused; }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  [data-m97-motion="full"] .desk-phosphor {
+    position: absolute; inset: -4%;
+    overflow: hidden; border-radius: 7% / 10%; pointer-events: none;
+    mask-image: radial-gradient(ellipse farthest-side, #000 37%, #000d 72%, transparent 100%);
+  }
+  .desk-phosphor::before, .desk-phosphor::after {
+    content: ""; position: absolute; pointer-events: none;
+  }
+  .desk-phosphor::before {
+    inset: -32px;
+    background: url("/desk-scene/light-table/phosphor.svg") repeat;
+    opacity: .23;
+    animation: desk-signal-grain 1.33s steps(1, end) infinite;
+    animation-play-state: var(--desk-ambient-play, running);
+  }
+  .desk-phosphor::after {
+    inset: 0; opacity: .12;
+    background: linear-gradient(transparent 35%, #a7c7d8 52%, transparent 65%);
+    animation: desk-retrace 9.3s linear infinite;
+    animation-play-state: var(--desk-ambient-play, running);
+  }
+}
+@keyframes desk-signal-grain {
+  0%, 100% { transform: translate(0, 0); }
+  14% { transform: translate(16px, -9px); }
+  29% { transform: translate(-7px, 18px); }
+  44% { transform: translate(19px, 4px); }
+  59% { transform: translate(-12px, -8px); }
+  73% { transform: translate(8px, 14px); }
+  87% { transform: translate(-16px, 6px); }
+}
+@keyframes desk-retrace {
+  0%, 46% { transform: translateY(-100%); }
+  87%, 100% { transform: translateY(100%); }
+}
+
+.desk-view[data-scene="light-table"] .desk-camera { background: #cecac1; }
+.desk-view[data-scene="light-table"][data-direction="in"] .desk-glass::before {
+  background: radial-gradient(ellipse at 44% 32%, #133c75ed, #112e59ed 70%, #0a2145cc);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-m97-motion="full"] .desk-view[data-scene="light-table"][data-direction="in"] {
+    .desk-camera { animation-name: light-table-enter, light-table-desktop-reveal; }
+    .desk-glass::before { animation: light-table-ignite 290ms 620ms ease-out both; }
+    .desk-glass::after { z-index: 0; animation: light-table-proof 360ms 690ms linear both; }
+    .myles97-boot-panel { z-index: 2; animation: light-table-caption 190ms 980ms ease-out both; }
+    .myles97-boot-identity { position: absolute; top: 68%; width: 100%; }
+    .myles97-boot-progress { position: absolute; top: 80%; }
+    .desk-registration {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .desk-registration::before, .desk-registration::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      mask: url("/desk-scene/light-table/registration.webp") center / 100% 100% no-repeat;
+      animation: light-table-register 360ms 690ms cubic-bezier(.24,.65,.22,1) both;
+      mix-blend-mode: screen;
+    }
+    .desk-registration::before { --ink-x: -1.65%; --ink-y: .55%; background: #00a5b7; }
+    .desk-registration::after { --ink-x: 1.65%; --ink-y: -.55%; background: #ed512e; }
+  }
+}
+@keyframes light-table-ignite {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes light-table-register {
+  0% { opacity: 0; transform: translate(var(--ink-x),var(--ink-y)); }
+  16% { opacity: 1; transform: translate(var(--ink-x),var(--ink-y)); }
+  77% { opacity: .85; transform: none; }
+  100% { opacity: 0; transform: none; visibility: hidden; }
+}
+@keyframes light-table-proof {
+  0%, 35% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes light-table-caption {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes light-table-enter {
+  0%, 42% { transform: none; }
+  100% { transform: var(--glass-fill); }
+}
+@keyframes light-table-desktop-reveal {
+  0%, 85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* A portrait viewport fits the landscape wordmark across its short side. */
+@media (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 5/4) {
+  [data-m97-motion="full"] .myles97-boot:has(.desk-view[data-scene="light-table"][data-direction="in"]) {
+    background: #101f48;
+    animation: light-table-phone-reveal var(--studio-boot-duration) ease-in-out both;
+  }
+  [data-m97-motion="full"] .desk-view[data-scene="light-table"][data-direction="in"] .desk-camera {
+    --visible-film-width: tan(atan2(100vw, max(100vw, 50dvh)));
+    --zoom: calc(1.14 * var(--pocket-width-zoom) * var(--visible-film-width));
+    animation-name: light-table-phone-push, light-table-phone-dissolve;
+  }
+}
+@keyframes light-table-phone-push {
+  0%, 43% { transform: none; }
+  100% { transform: var(--glass-fill); }
+}
+@keyframes light-table-phone-dissolve {
+  0%, 74% { opacity: 1; }
+  89%, 100% { opacity: 0; }
+}
+@keyframes light-table-phone-reveal {
+  0%, 82% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* The physical cap labels the footer's native button, keeping a single Tab stop. */
+.desk-power-target {
+  position: absolute;
+  top: var(--wide-power-y);
+  left: var(--wide-power-x);
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+@media (max-aspect-ratio: 5/4) {
+  .desk-power-target { top: var(--pocket-power-y); left: var(--pocket-power-x); }
+}
