@@ -29,9 +29,15 @@ export async function SizedExhibit({ exhibit, priority = false }: { exhibit: Exh
   return <JuliusExhibit exhibit={exhibit} priority={priority} dimensions={Object.fromEntries(entries)} />;
 }
 
+function StudyProse({ text }: { text: string }) {
+  return text.split(/\*\*([^*]+)\*\*/g).map((part, index) =>
+    index % 2 === 1 ? <strong key={index}>{part}</strong> : part
+  );
+}
+
 function Copy({ paragraphs }: { paragraphs: string[] }) {
   if (!paragraphs.length) return null;
-  return <div className="project-section-body">{paragraphs.map((p) => <p key={p}>{p}</p>)}</div>;
+  return <div className="project-section-body">{paragraphs.map((p) => <p key={p}><StudyProse text={p} /></p>)}</div>;
 }
 
 export async function JuliusReader({ study }: { study: JuliusStudy }) {
@@ -43,7 +49,7 @@ export async function JuliusReader({ study }: { study: JuliusStudy }) {
         <header className="hero project-hero">
           <p className="julius-dateline">Julius Education <span aria-hidden="true">/</span> {study.timeframe}</p>
           <h1 id="project-title" className="project-hero-title">{study.title}</h1>
-          <p className="project-hero-lede">{study.summary}</p>
+          <p className="project-hero-lede"><StudyProse text={study.summary} /></p>
           {study.background && <p className="project-hero-lede">{study.background}</p>}
         </header>
         <div className="project-cover julius-cover" data-project-enter-cover>

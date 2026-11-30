@@ -20,7 +20,7 @@ export function LibraryInventory() {
   return (
     <section className="julius-inventory" aria-labelledby="component-inventory">
       <h2 id="component-inventory">Auditing the product suite</h2>
-      <p>I looked through 17 product and prototype repos to see where teams used our components and where they’d made their own. Some repos were different versions of the same product, so I grouped those together. That gave me nine product families to compare.</p>
+      <p>I looked through <strong>17 product and prototype repos</strong> to see where teams used our components and where they’d made their own. Some repos were different versions of the same product, so I grouped those together. That gave me <strong>nine product families</strong> to compare.</p>
       <div className="julius-audit-sheet">
         <table>
           <caption className="sr-only">Three findings from the component audit across nine product families</caption>

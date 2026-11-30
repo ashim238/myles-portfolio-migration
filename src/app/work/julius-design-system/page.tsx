@@ -6,7 +6,7 @@ import { systemStudy } from "./study";
 
 export const metadata = createRouteMetadata({
   title: systemStudy.title,
-  description: systemStudy.summary,
+  description: systemStudy.summary.replaceAll("**", ""),
   path: "/work/julius-design-system",
   image: "/projects/preview-art/julius/system-cover.webp",
   type: "article",

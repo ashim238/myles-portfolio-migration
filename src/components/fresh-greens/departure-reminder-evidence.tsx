@@ -1,3 +1,5 @@
+import { Myles97Icon } from "@/components/myles-97/icons";
+
 export function DepartureReminderEvidence() {
   return (
     <figure
@@ -9,10 +11,9 @@ export function DepartureReminderEvidence() {
       data-evidence-chapter="fg-design"
     >
       <div className="fg-reminder-copy">
-        <p className="fg-reminder-kicker">Portfolio reconstruction</p>
-        <h3 id="fg-reminder-title">A daylight departure reminder.</h3>
+        <h3 id="fg-reminder-title">A reminder to leave before dark</h3>
         <p>
-          Daylight came up in all six interviews. I built the reminder around that pattern.
+          Concerns about daylight came up in all six interviews. I built a reminder drivers could set for when they wanted to leave.
         </p>
       </div>
 
@@ -25,13 +26,13 @@ export function DepartureReminderEvidence() {
         >
           <ol className="fg-reminder-state-strip" role="list">
             <li className="fg-reminder-state fg-reminder-state--schedule">
-              <span className="fg-reminder-state-label">1. Pick a time</span>
+              <span className="fg-reminder-state-label">1. Set a departure time</span>
               <strong>Leave before the light fades</strong>
               <span className="fg-reminder-schedule-action">Schedule</span>
             </li>
 
             <li className="fg-reminder-state fg-reminder-state--permission">
-              <span className="fg-reminder-state-label">2. Ask in context</span>
+              <span className="fg-reminder-state-label">2. Choose whether to allow alerts</span>
               <strong>Allow notifications?</strong>
               <span className="fg-reminder-permission-actions">
                 <span>Not now</span>
@@ -40,16 +41,14 @@ export function DepartureReminderEvidence() {
             </li>
 
             <li className="fg-reminder-state fg-reminder-state--notification">
-              <span className="fg-reminder-state-label">3. Remind</span>
+              <span className="fg-reminder-state-label">3. Get the reminder</span>
               <div
                 className="fg-reminder-notification"
                 role="group"
                 aria-label="Reconstruction of the implemented Fresh Greens departure notification"
               >
                 <div className="fg-reminder-notification-head">
-                  <span className="fg-reminder-app-mark" aria-hidden="true">
-                    FG
-                  </span>
+                  <Myles97Icon name="fresh-greens" variant="color" size={24} />
                   <span>Fresh Greens</span>
                   <span>now</span>
                 </div>
@@ -61,15 +60,9 @@ export function DepartureReminderEvidence() {
         </div>
       </div>
 
-      <div className="fg-reminder-permission">
-        <strong>Notification access comes after Schedule.</strong>
-        <p>Asking up front felt deceptive.</p>
-      </div>
-
       <figcaption>
-        Portfolio reconstruction of the implemented Schedule, permission, and
-        notification states. The reminder is built in the prototype. It
-        hasn&apos;t shown that people leave then or that a trip is safer.
+        I waited until someone tapped Schedule to ask for permission, so they’d know what the alert was for.
+        These screens recreate the prototype. I didn’t measure whether the reminder changed when people left or how safely they traveled.
       </figcaption>
     </figure>
   );

@@ -459,16 +459,6 @@
   font-size: 0.72rem;
 }
 
-.fg-page .fg-reminder-app-mark {
-  display: grid;
-  width: 1.55rem;
-  height: 1.55rem;
-  place-items: center;
-  border-radius: var(--rounded-sm);
-  background: #3d6447;
-  color: #ffffff;
-  font: 700 0.57rem/1 var(--font-mono), ui-monospace, monospace;
-}
 
 .fg-page .fg-reminder-notification > strong {
   display: block;
@@ -551,10 +541,6 @@
     box-shadow: none;
   }
 
-  .fg-page .fg-reminder-app-mark {
-    background: Highlight;
-    color: HighlightText;
-  }
 }
 
 .fg-route-comparison-evidence,

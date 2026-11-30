@@ -22,8 +22,15 @@ async function cropArtwork() {
   // leg while the finish stays at its captured coordinate.
   const road = await sharp(path.join(source, "enroute-hazard-road.svg"), { density: 192 })
     .resize(149, 120).png().toBuffer();
-  const finish = await sharp(path.join(projects, "fresh-greens/pocket-map/destination-home.svg"), { density: 192 })
-    .resize(216, 216).png().toBuffer();
+  // The native symbol has a detached dot below its tip. On the printed map
+  // the tip itself marks the endpoint at (913, 810).
+  const { readFile } = await import("node:fs/promises");
+  const symbol = await readFile(path.join(projects, "fresh-greens/pocket-map/destination-home.svg"), "utf8");
+  const pinOnly = symbol.replace(/<circle cx="48" cy="92"[^>]*\/>/, "");
+  const finish = await sharp(Buffer.from(pinOnly), { density: 192 })
+    .resize(156, 156).png().toBuffer();
+  // Retouch the seam where the source patch meets the captured location dot.
+  const approach = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="26" height="36"><path d="M14 0 L12 36" stroke="#ffb547" stroke-width="14" fill="none"/></svg>');
   // The captured gray alternate stops at the preceding intersection. Carry
   // its last block along the street centerline until it meets the north-south
   // leg behind the finish pin. The shared approach stays orange.
@@ -35,7 +42,8 @@ async function cropArtwork() {
     { input: path.join(source, "weeksville-map-under-pins.png"), left: 773, top: 663 },
     { input: alternateBlock, left: 741, top: 777 },
     { input: road, left: 584, top: 975 },
-    { input: finish, left: 801, top: 703 },
+    { input: approach, left: 895, top: 892 },
+    { input: finish, left: 835, top: 678 },
   ]).png().toBuffer();
 
   for (const [target, left, top, width, height] of crops) {

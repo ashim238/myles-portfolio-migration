@@ -145,8 +145,8 @@ describe("Fresh Greens rendered narrative ownership", () => {
     expect(
       within(trust).getByText("Current prototype limit:"),
     ).toHaveClass("fg-prototype-limit-label");
-    expect(trust).toHaveTextContent(/one report creates a scored zone/i);
-    expect(trust).toHaveTextContent("corroboration weighting");
+    expect(trust).toHaveTextContent(/one driver’s report can change which route/i);
+    expect(trust).toHaveTextContent("independently report the same issue");
     expect(
       within(chapter(container, "fg-scope")).getByText("Built now"),
     ).toBeInTheDocument();
@@ -236,7 +236,7 @@ describe("Fresh Greens rendered narrative ownership", () => {
     expect(trust).toHaveTextContent("The full score and its weights aren't exposed yet");
     expect(trust).toHaveTextContent("With Supabase configured");
     expect(scope).toHaveTextContent(
-      "I used Figma to set the initial rules, then built them in code",
+      "I used Figma for the first pass to work out how I wanted Fresh Greens to look",
     );
     expect(scope).toHaveTextContent(/my own address was sitting in Recent/i);
     expect(scope).toHaveTextContent("I added street addresses");
@@ -276,9 +276,9 @@ describe("Fresh Greens rendered narrative ownership", () => {
     expect(trust).not.toHaveTextContent(
       "A single account is never hidden or treated as proof",
     );
-    expect(trust).toHaveTextContent(/one report creates a scored zone/i);
+    expect(trust).toHaveTextContent(/one driver’s report can change which route/i);
     expect(trust).toHaveTextContent(
-      "I haven't added corroboration weighting, visible contributor provenance, or route-level trust tiers yet",
+      "Drivers also can’t see who contributed a report or how much evidence supports the route as a whole",
     );
     expect(within(trust).getByTestId("report-route-influence")).toBeInTheDocument();
   });

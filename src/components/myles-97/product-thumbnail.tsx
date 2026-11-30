@@ -6,7 +6,11 @@ import type { ArtworkProjectId } from "@/lib/myles-97/programs";
 
 function AtlasCover() {
   return <>
-    <span className="atlas-map" />
+    <span className="atlas-map">
+      <svg className="atlas-route-trace" viewBox="0 0 390 390" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M97 286 L100 241 L304 255 L315 93" pathLength="100" fill="none" stroke="#fff4bc" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
     <span className="atlas-spine" />
     <span className="atlas-title">Fresh<br />Greens</span>
     <span className="atlas-ticket"><b>5 min</b><span>Weeksville<br />Heritage Center</span></span>

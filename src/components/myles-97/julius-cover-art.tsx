@@ -6,6 +6,11 @@ import type { JuliusArtworkId } from "@/lib/myles-97/programs";
 import "./julius-cover-art.css";
 
 const artwork = {
+  "julius-website": {
+    file: "website-cover",
+    description: "Julius labor market atlas with a verified path from Electrical Apprentice to Journey Electrician.",
+    inks: ["base", "ribbon", "letter", "stack"],
+  },
   "julius-design-system": {
     file: "system-cover",
     description: "A Julius specimen sheet showing navigation, a dropdown, dialog actions, inputs, selection controls, and progress states.",
@@ -14,7 +19,7 @@ const artwork = {
 } as const;
 
 export function JuliusCoverFace({ project, animated = false }: {
-  project: JuliusArtworkId;
+  project: JuliusArtworkId | "julius-website";
   animated?: boolean;
 }) {
   const element = useRef<HTMLSpanElement>(null);
@@ -55,6 +60,12 @@ export function JuliusCoverFace({ project, animated = false }: {
       {animated && (
         <svg className="julius-jacket-inks" viewBox="0 0 1280 720" aria-hidden="true" focusable="false">
           {art.inks.map(ink => <use key={ink} data-ink={ink} href={source + ".svg#" + ink} />)}
+          {project === "julius-website" && (
+            <g data-ink="plate">
+              <use href={source + ".svg#plate"} />
+              <use data-ink="route" href={source + ".svg#route"} />
+            </g>
+          )}
         </svg>
       )}
     </span>

@@ -20,7 +20,18 @@
   max-width: none;
 }
 .julius-jacket-inks { pointer-events: none; }
+/* The atlas lifts onto the paper, then the verified segment draws to the
+   second role. The two rows of component plates settle into their printed columns. */
 @media (prefers-reduced-motion: no-preference) {
+  .julius-jacket[data-entered=true] [data-ink="ribbon"] {
+    animation: julius-ink-field 1150ms cubic-bezier(.2,.7,.3,1) backwards;
+  }
+  .julius-jacket[data-jacket="julius-website"][data-entered=true] [data-ink="plate"] {
+    animation: julius-print-settle 920ms cubic-bezier(.18,.72,.28,1) backwards;
+  }
+  .julius-jacket[data-entered=true] [data-ink="route"] {
+    animation: julius-print-route 700ms cubic-bezier(.35,.45,.3,1) 660ms backwards;
+  }
   .julius-jacket[data-jacket="julius-design-system"][data-entered=true] use:not([data-ink="base"],[data-ink="letter"]) {
     animation: julius-register-specimen 760ms cubic-bezier(.18,.72,.28,1) var(--registration-delay, 0ms) backwards;
   }
@@ -29,6 +40,18 @@
   .julius-jacket [data-ink="fields"] { --registration-delay: 170ms; }
   .julius-jacket [data-ink="selection"] { --registration-delay: 255ms; }
   .julius-jacket [data-ink="status"] { --registration-delay: 340ms; }
+}
+@keyframes julius-ink-field {
+  from { opacity: .36; transform: translate(-18px,8px); }
+  to { opacity: 1; transform: translate(0,0); }
+}
+@keyframes julius-print-settle {
+  from { transform: translate(13px,-16px); }
+  to { transform: translate(0,0); }
+}
+@keyframes julius-print-route {
+  from { clip-path: inset(0 100% 0 0) fill-box; }
+  to { clip-path: inset(0 0 0 0) fill-box; }
 }
 @keyframes julius-register-specimen {
   from { opacity: .20; transform: translate(-12px,16px); }

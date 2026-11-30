@@ -31,30 +31,30 @@ describe("Fresh Greens departure reminder evidence", () => {
 
     expect(
       screen.getByRole("heading", {
-        name: "A daylight departure reminder.",
+        name: "A reminder to leave before dark",
       }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/daylight came up in all six interviews/i),
+      screen.getByText(/Concerns about daylight came up in all six interviews\./),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/built the reminder around that pattern/i),
+      screen.getByText(/a reminder drivers could set/i),
     ).toBeInTheDocument();
     expect(screen.getByText("Time to head out")).toBeInTheDocument();
     expect(
       screen.getByText("Leaving now gives you more daylight."),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("Notification access comes after Schedule."),
+      screen.getByText(/until someone tapped Schedule to ask for permission/i),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/asking up front felt deceptive/i),
+      screen.getByText(/know what the alert was for/i),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/portfolio reconstruction of the implemented schedule/i),
+      screen.getByText(/screens recreate the prototype/i),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/hasn't shown that people leave then/i),
+      screen.getByText(/didn’t measure whether the reminder changed/i),
     ).toBeInTheDocument();
   });
 

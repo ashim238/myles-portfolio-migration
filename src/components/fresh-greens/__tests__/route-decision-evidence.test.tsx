@@ -11,7 +11,7 @@ describe("RouteComparisonEvidence", () => {
 
     expect(screen.getByText("1 of 3")).toBeInTheDocument();
     expect(
-      screen.getByText("Option 1"),
+      screen.getByText("Recommended"),
     ).toBeInTheDocument();
     expect(screen.getByText("Low light")).toBeInTheDocument();
     expect(screen.getByText("Rough pavement")).toBeInTheDocument();

@@ -1,0 +1,236 @@
+/* These prints share the portfolio's paper, type and narrow binding. The screens
+   inside them keep their original Julius colors. */
+.reader-mode .jw-comparison {
+  --proof-paper: #f6f3e9;
+  --proof-board: #dbe2df;
+  --proof-ink: #203b48;
+  --proof-line: #acb9b8;
+  margin: clamp(1.5rem, 3.4vw, 3rem) 0;
+  min-width: 0;
+}
+.reader-mode .jw-comparison h3 {
+  margin: 0 0 .8rem;
+  color: var(--m97-reader-ink);
+  font: 550 clamp(1.15rem, 1.6vw, 1.46rem)/1.2 var(--m97-reader-font);
+  letter-spacing: -.025em;
+}
+.jw-comparison-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: .55rem 1.25rem;
+  flex-wrap: wrap;
+  margin-bottom: .8rem;
+}
+.reader-mode .jw-comparison-head h3 { margin: 0; }
+.jw-proof-toggle, .jw-sector-strip { margin: 0; padding: 0; border: 0; min-width: 0; }
+.jw-proof-toggle { display: inline-flex; border: 1px solid var(--m97-reader-line); }
+.jw-proof-toggle label, .jw-sector-strip label { cursor: pointer; position: relative; }
+.jw-comparison input[type=radio] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  inset: 50% auto auto 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  opacity: 0;
+}
+.jw-proof-toggle label span {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 .85rem;
+  color: var(--m97-reader-ink);
+  font: 550 .85rem/1.25 var(--m97-ui-font);
+}
+.jw-proof-toggle label + label { border-inline-start: 1px solid var(--m97-reader-line); }
+.jw-proof-toggle input:checked + span { background: var(--proof-ink); color: white; }
+.jw-proof-toggle label:has(:focus-visible), .jw-sector-strip label:has(:focus-visible),
+.reader-mode .jw-print-image:focus-visible {
+  outline: 3px solid var(--m98-paper-focus, var(--m97-active));
+  outline-offset: 3px;
+  z-index: 1;
+}
+.jw-proof-spread, .jw-sector-board, .jw-action-print {
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid var(--proof-line);
+  border-inline-start: 5px solid var(--proof-ink);
+  padding: clamp(.65rem, 1.65vw, 1.3rem);
+  background: var(--proof-board);
+  box-shadow: 2px 3px 0 rgb(25 48 54 / 13%);
+}
+.jw-proof-spread {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.65rem, 1.4vw, 1.2rem);
+}
+.jw-proof-spread .jw-home-print, .jw-sector-board .jw-sector-print {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(5px, .65vw, 9px);
+  background: var(--proof-paper);
+  color: var(--proof-ink);
+  border: 1px solid rgb(53 78 81 / 20%);
+  box-shadow: 1px 2px 1px rgb(26 51 59 / 15%);
+}
+.reader-mode button.jw-print-image {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: #101b2f;
+  color: #132a39;
+  box-shadow: none;
+  position: relative;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+button.jw-print-image picture, button.jw-print-image img { display: block; width: 100%; height: 100%; }
+button.jw-print-image img { object-fit: contain; }
+.jw-home-print .jw-print-image { aspect-ratio: 4 / 3; }
+.jw-print-zoom {
+  position: absolute; inset: auto .4rem .4rem auto;
+  display: grid; place-items: center;
+  width: 1.55rem; height: 1.55rem;
+  color: #172d3a; background: #f6f3e9; border: 1px solid #91a2a6;
+}
+.jw-print-image:hover .jw-print-zoom, .jw-print-image:focus-visible .jw-print-zoom { background: white; }
+.jw-comparison figcaption {
+  font: 450 .875rem/1.5 var(--m97-ui-font);
+  text-align: start;
+}
+.jw-home-print figcaption { display: grid; gap: .16rem; padding: .7rem .3rem .35rem; }
+.jw-home-print figcaption strong { font-weight: 650; }
+.jw-sector-board {
+  display: grid;
+  grid-template-columns: minmax(5.9rem, .23fr) minmax(0, 1fr);
+  gap: clamp(.65rem, 1.5vw, 1.2rem);
+  align-items: start;
+}
+.jw-sector-strip { display: grid; gap: clamp(.4rem, 1vw, .8rem); }
+.jw-sector-strip label {
+  display: grid;
+  text-align: start;
+  scroll-margin-top: 10rem;
+  padding: 5px;
+  border: 1px solid transparent;
+  color: var(--proof-ink);
+}
+.jw-sector-strip label:has(:checked) {
+  background: var(--proof-paper);
+  border-color: var(--proof-ink);
+  box-shadow: 1px 2px 0 rgb(26 51 59 / 20%);
+}
+.jw-sector-strip label:hover { border-color: var(--proof-line); }
+.jw-sector-strip label:has(:checked):hover { border-color: var(--proof-ink); }
+.jw-sector-thumb { display: block; aspect-ratio: 2.55; border: 1px solid var(--proof-line); overflow: hidden; }
+.jw-sector-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.jw-sector-label { display: grid; gap: .05rem; padding: .27rem .12rem .11rem; }
+.jw-sector-label strong { font: 650 .85rem/1.24 var(--m97-ui-font); }
+.jw-sector-label small { font: 450 .72rem/1.28 var(--m97-ui-font); }
+.jw-sector-print .jw-print-image { aspect-ratio: 1.48; }
+.jw-sector-print figcaption { padding: .7rem .25rem .3rem; }
+.jw-sector-print[data-design=Galaxy] .jw-print-image { aspect-ratio: 2200 / 1520; }
+.jw-galaxy-detail-note { display: none; }
+.jw-action-proof { scroll-margin-top: 10rem; }
+.jw-action-print { margin: 0; }
+.jw-action-viewer[open] {
+  box-sizing: border-box;
+  display: block;
+  position: relative;
+  inset: auto;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  color: var(--proof-ink);
+  background: var(--proof-paper);
+  border: 1px solid var(--proof-line);
+}
+.jw-action-viewer:modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(90rem, 96vw);
+  height: fit-content;
+  max-height: 96dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.jw-action-viewer::backdrop { background: rgb(10 21 35 / 88%); }
+.jw-action-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .4rem .65rem;
+  background: var(--proof-paper);
+}
+.jw-action-viewer:modal .jw-action-tools { position: sticky; inset-block-start: 0; z-index: 1; }
+.jw-action-tools .jw-proof-toggle label span { min-width: 4.5rem; justify-items: center; }
+.reader-mode .jw-viewer-size {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 .45rem;
+  gap: .45rem;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  color: var(--proof-ink);
+  font: 550 .85rem/1.2 var(--m97-ui-font);
+  cursor: pointer;
+}
+.jw-viewer-size:hover { text-decoration: underline; }
+.jw-viewer-size:focus-visible { outline: 3px solid var(--m98-paper-focus, var(--m97-active)); }
+.jw-action-viewer iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  border: 0;
+  background: #10192c;
+}
+.jw-action-print figcaption { color: var(--proof-ink); max-width: 76ch; padding-top: .8rem; }
+.jw-action-print figcaption small, .jw-galaxy-detail-note { font: 450 .78rem/1.45 var(--m97-ui-font); }
+.jw-action-print figcaption small { display: block; margin-top: .3rem; }
+@media (max-width: 680px) {
+  .jw-sector-board { grid-template-columns: 1fr; }
+  .jw-sector-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .2rem; }
+  .jw-sector-label small { font-size: .7rem; }
+  .jw-action-tools { padding: .28rem .35rem; }
+}
+@media (max-width: 600px) {
+  .jw-proof-spread { grid-template-columns: 1fr; gap: .7rem; }
+  .jw-home-print figcaption { padding: .55rem .25rem .25rem; }
+  .jw-sector-print .jw-print-image { height: clamp(16rem, 86vw, 24rem); aspect-ratio: auto; }
+  .jw-sector-print[data-design=Galaxy] .jw-print-image { aspect-ratio: 724 / 798; height: auto; }
+  .jw-galaxy-detail-note { display: block; margin-top: .3rem; }
+  .jw-action-viewer iframe { aspect-ratio: 3 / 4; }
+}
+@media (forced-colors: active) {
+  .jw-proof-toggle input:checked + span, .jw-sector-strip label:has(:checked) { outline: 2px solid Highlight; outline-offset: -3px; }
+}
+
+.jw-home-proof .jw-home-print figcaption { padding: .45rem .35rem .75rem; }
+.jw-combined-home { margin-block-start: clamp(2rem, 5vw, 4rem); }
+.jw-combined-home > h3 { margin: 0 0 .85rem; }
+.jw-home-sequence {
+  overflow: hidden;
+  background: #0f182b;
+  border: 1px solid #25334a;
+}
+.reader-mode .jw-home-sequence > figure { margin: 0; }
+.reader-mode .jw-home-sequence figcaption {
+  max-width: none;
+  margin: 0;
+  padding: .7rem 1rem;
+  background: #192a43;
+  color: #eff4fb;
+  font: 400 .95rem/1.45 var(--m97-ui-font);
+}
