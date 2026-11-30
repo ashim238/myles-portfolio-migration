@@ -94,11 +94,16 @@
   .publication-cover[data-detail-active=true][data-reduced=false]:not([data-m97-motion=reduce] *) {
     .atlas-map::before { animation: atlas-locate 720ms ease-out; }
     .atlas-route-trace { animation: atlas-trace 980ms ease-in-out; }
+    .postcard-stamp::after, .postcard-edge::after { animation: postcard-ink 740ms ease-out; }
     .postcard-stamp { animation: postcard-seat-stamp 560ms cubic-bezier(.22,.7,.28,1); }
     .mail-clipping { animation: mail-slip-clipping 660ms cubic-bezier(.22,.7,.28,1); }
-    .catalog-proof--academia { animation: catalog-rock-proof 600ms cubic-bezier(.22,.7,.28,1); }
+    .mail-edition-back { animation: mail-fan 740ms ease-in-out; }
+    .catalog-proof { animation: catalog-print 520ms ease-out; }
+    .catalog-proof--dopamine { animation-delay: 125ms; }
+    .catalog-proof--eboy { animation-delay: 250ms; }
+    .jacket-progress-fill { transform-box: fill-box; transform-origin: left; animation: jacket-fill 780ms ease-in-out; }
     .jacket-switch { animation: jacket-show-switch 780ms step-end; }
-    .jacket-switch rect { animation: jacket-switch-ink 780ms ease-in-out; }
+    .jacket-switch > rect { animation: jacket-switch-ink 780ms ease-in-out; }
     .jacket-switch circle { animation: jacket-switch-thumb 780ms cubic-bezier(.3,.15,.2,1); }
   }
 }
@@ -115,16 +120,28 @@
 }
 @keyframes postcard-seat-stamp {
   0%, 100% { transform: rotate(3deg); }
-  38% { transform: translate(-.42cqw,-.48cqw) rotate(-1deg); }
+  38% { transform: translate(-.8cqw,-1.35cqw) rotate(-7deg); }
   75% { transform: translate(.06cqw,.05cqw) rotate(3.6deg); }
 }
 @keyframes mail-slip-clipping {
   0%, 100% { transform: rotate(6deg); }
-  44% { transform: translate(-.22cqw,-1.2cqw) rotate(4.5deg); }
+  44%, 58% { transform: translate(-2.4cqw,-4cqw) rotate(1deg); }
 }
-@keyframes catalog-rock-proof {
-  0%, 100% { transform: none; }
-  42% { transform: translateY(-.42cqw) rotate(-1.65deg); }
+@keyframes postcard-ink {
+  0%, 45% { opacity: 0; }
+  65% { opacity: 1; }
+}
+@keyframes mail-fan {
+  45% { transform: rotate(4.5deg) translateX(1cqw); }
+}
+@keyframes catalog-print {
+  0%, 100% { transform: none; filter: none; }
+  30% { transform: translateY(-.65cqw); filter: grayscale(1) contrast(.78); }
+}
+@keyframes jacket-fill {
+  0%, 100% { transform: scaleX(1); }
+  35% { transform: scaleX(.12); }
+  82% { transform: scaleX(1); }
 }
 @keyframes jacket-show-switch {
   from { visibility: visible; }

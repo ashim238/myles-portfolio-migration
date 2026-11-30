@@ -60,6 +60,10 @@ function SystemCover() {
     <svg className="jacket-switch" viewBox="0 0 1280 720" aria-hidden="true" focusable="false">
       <rect x="583" y="544" width="73" height="37" rx="18.5" fill="#26364b" />
       <circle cx="636" cy="562.5" r="13.7" fill="#f5f5ef" />
+      <g className="jacket-progress">
+        <rect x="859" y="579" width="360" height="10" rx="5" fill="#d9dfdf" />
+        <rect className="jacket-progress-fill" x="859" y="579" width="230.4" height="10" rx="5" fill="#385fc8" />
+      </g>
     </svg>
   </>;
 }
