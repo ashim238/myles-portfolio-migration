@@ -42,8 +42,13 @@
   font: 400 max(10px, 3.02cqw)/1.38 "FG Franklin", Arial, sans-serif;
   box-shadow: 0 -1px 9px #0002;
 }
-.sheet { display: flex; flex-direction: column; height: 38%; padding-bottom: 5cqw; }
+.sheet { display: flex; flex-direction: column; height: 38%; min-height: 38%; max-height: 85%; padding-bottom: 5cqw; }
 .sheet[data-expanded="true"] { height: 85%; }
+@media (prefers-reduced-motion: no-preference) {
+  :global(.reader-mode[data-reader-motion="full"]) .sheet {
+    transition: height var(--duration-reader-settle) var(--ease-project-enter);
+  }
+}
 .phone .handle { display: grid; flex: none; width: 100%; height: 13cqw; place-items: center; background: transparent; touch-action: none; }
 .handle > span { width: 7.5cqw; height: max(2px,.95cqw); background: #b9bbba; border-radius: 200px; }
 .scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #babeba transparent; }

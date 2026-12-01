@@ -1,6 +1,7 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { CapturedHomeSheet } from "../captured-home-sheet";
 import { EarlyProductWalkthrough } from "../early-product-walkthrough";
 
 afterEach(() => vi.unstubAllGlobals());
@@ -41,6 +42,25 @@ describe("Fresh Greens route comparison", () => {
       expect(screen.getByRole("status")).toHaveTextContent("Route " + (index + 1));
       expect(screen.getByRole("img").getAttribute("src")).toContain("ios-route-" + (index + 1));
     }
+  });
+
+  it("tracks the recommendation handle and returns to its starting state on cancel", async () => {
+    const user = userEvent.setup();
+    render(<CapturedHomeSheet onCompareWeeksville={vi.fn()} />);
+    const handle = screen.getByRole("button", { name: "Expand recommendations" });
+    const sheet = handle.parentElement!;
+    const pointer = { pointerId: 2, isPrimary: true, button: 0 };
+
+    fireEvent.pointerDown(handle, { ...pointer, clientY: 140 });
+    fireEvent.pointerMove(handle, { ...pointer, clientY: 80 });
+    expect(sheet.style.height).toBe("60px");
+    fireEvent.pointerCancel(handle, pointer);
+    expect(sheet.style.height).toBe("");
+    expect(handle).toHaveAttribute("aria-expanded", "false");
+
+    handle.focus();
+    await user.keyboard("{Enter}");
+    expect(handle).toHaveAttribute("aria-expanded", "true");
   });
 
   it("connects a recommendation category, business details and the sample destination", async () => {

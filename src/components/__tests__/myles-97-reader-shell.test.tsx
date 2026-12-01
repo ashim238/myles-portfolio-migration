@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ReaderShell } from "@/components/myles-97/reader-shell";
+import { LOCAL_WORKSTATION_KEY } from "@/lib/myles-97/persistence";
 import {
   PROJECT_RETURN_REQUEST,
   saveProjectReturnSnapshot,
@@ -24,6 +25,68 @@ const snapshot: ProjectReturnSnapshot = {
 describe("ReaderShell", () => {
   beforeEach(() => {
     sessionStorage.clear();
+  });
+
+  afterEach(() => {
+    localStorage.removeItem(LOCAL_WORKSTATION_KEY);
+    window.history.replaceState(null, "", window.location.pathname);
+    vi.unstubAllGlobals();
+  });
+
+  it("arms the chapter sequence only on a fresh viewport entry and leaves chapter links stable", () => {
+    let intersect: (target: Element, isIntersecting: boolean) => void;
+    const observe = vi.fn();
+    const unobserve = vi.fn();
+    vi.stubGlobal("IntersectionObserver", class {
+      observe = observe;
+      unobserve = unobserve;
+      disconnect() {}
+      constructor(callback: IntersectionObserverCallback) {
+        intersect = (target, isIntersecting) => callback(
+          [{ target, isIntersecting } as IntersectionObserverEntry],
+          this as unknown as IntersectionObserver,
+        );
+      }
+    });
+    const { container } = render(
+      <ReaderShell slug="navi" title="Navi">
+        {["visible", "scroll", "linked", "focused", "heading"].map(id =>
+          <article key={id} id={id} className="project-chapter" tabIndex={-1}>
+            <header className="chapter-opening"><h2 id={`${id}-title`}>{id}</h2></header>
+          </article>
+        )}
+      </ReaderShell>,
+    );
+    const [visible, scroll, linked, focused, heading] = container.querySelectorAll(".chapter-opening");
+    expect(observe).toHaveBeenCalledTimes(5);
+    intersect!(visible, true);
+    expect(visible).not.toHaveAttribute("data-reader-arrival");
+    intersect!(scroll, false);
+    intersect!(scroll, true);
+    expect(scroll).toHaveAttribute("data-reader-arrival", "chapter");
+    expect(unobserve).toHaveBeenCalledWith(scroll);
+
+    window.history.replaceState(null, "", "#linked");
+    intersect!(linked, false);
+    intersect!(linked, true);
+    expect(linked).not.toHaveAttribute("data-reader-arrival");
+    focused.parentElement!.focus();
+    intersect!(focused, false);
+    intersect!(focused, true);
+    expect(focused).not.toHaveAttribute("data-reader-arrival");
+    window.history.replaceState(null, "", "#heading-title");
+    intersect!(heading, false);
+    intersect!(heading, true);
+    expect(heading).not.toHaveAttribute("data-reader-arrival");
+  });
+
+  it("shares the desktop motion preference with exhibits even without an observer", () => {
+    localStorage.setItem(LOCAL_WORKSTATION_KEY, JSON.stringify({ version: 1, displayPreferences: { reduceMotion: true } }));
+    render(<ReaderShell slug="navi" title="Navi"><h1>Navi</h1></ReaderShell>);
+    expect(screen.getByRole("main")).toHaveAttribute("data-reader-motion", "reduce");
+    localStorage.removeItem(LOCAL_WORKSTATION_KEY);
+    window.dispatchEvent(new StorageEvent("storage", { key: LOCAL_WORKSTATION_KEY }));
+    expect(screen.getByRole("main")).toHaveAttribute("data-reader-motion", "full");
   });
 
   it("renders project app chrome around one semantic case-study main", () => {

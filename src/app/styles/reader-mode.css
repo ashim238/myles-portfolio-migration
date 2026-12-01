@@ -111,6 +111,51 @@
   padding-block-start: 0;
 }
 
+/* The folio rule draws first, the title settles onto its baseline, and the
+   smaller caption movement carries that rhythm through the evidence. */
+.reader-mode {
+  --duration-reader-feedback: 180ms;
+  --duration-reader-settle: 320ms;
+  --reader-motion-beat: 60ms;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .reader-mode.reader-mode .case-book .chapter-opening[data-reader-arrival="chapter"] {
+    border-top-color: transparent;
+  }
+
+  .chapter-opening[data-reader-arrival="chapter"]::before {
+    content: "";
+    position: absolute;
+    inset: -2px 0 auto;
+    height: 2px;
+    background: var(--folio-cloth, var(--m98-document-accent));
+    transform-origin: left center;
+    animation: reader-rule-draw var(--duration-project-enter) var(--ease-project-enter);
+    pointer-events: none;
+  }
+
+  .chapter-opening[data-reader-arrival="chapter"] .project-chapter-title {
+    --reader-travel: .75rem;
+    animation: reader-settle var(--duration-reader-settle) var(--ease-project-enter) var(--reader-motion-beat) backwards;
+  }
+
+  [data-reader-arrival="evidence"] {
+    --reader-travel: .35rem;
+    animation: reader-settle var(--duration-reader-settle) var(--ease-project-enter);
+  }
+}
+
+@keyframes reader-rule-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes reader-settle {
+  from { translate: 0 var(--reader-travel); }
+  to { translate: 0 0; }
+}
+
 .reader-mode.reader-mode .project-topbar {
   display: none;
 }

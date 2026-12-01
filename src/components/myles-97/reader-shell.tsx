@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { ReaderHeader } from "@/components/myles-97/reader-header";
+import { ReaderMotion } from "@/components/myles-97/reader-motion";
 
 type ReaderShellProps = {
   slug: string;
@@ -28,6 +29,7 @@ export function ReaderShell({
         data-reader-mode={slug}
       >
         {children}
+        <ReaderMotion slug={slug} />
       </main>
     </>
   );
