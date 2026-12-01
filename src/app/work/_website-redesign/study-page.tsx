@@ -1,7 +1,7 @@
 import { ProjectWorkJump } from "@/components/project-work-jump";
 import { getPublishedProjects } from "@/lib/content";
 import type { ReactNode } from "react";
-import Image from "next/image";
+import { JuliusCoverFace } from "@/components/myles-97/julius-cover-art";
 import Link from "next/link";
 import { ReaderShell } from "@/components/myles-97/reader-shell";
 import { ProjectOpeningFacts } from "@/components/project-opening-facts";
@@ -54,7 +54,7 @@ export default async function JuliusWebsitePage() {
         </div>
         <p className="jw-opening-lede" id="project-context">People knew Julius for Career Map, which shows where a job can lead. I designed and built a website to show buyers what else Julius could tell them from job postings. On the homepage, I followed one job, pipefitter, all the way to the employers hiring in Wake County, North Carolina.</p>
       </div>
-      <div className="jw-cover-art"><Image unoptimized loading="eager" src="/projects/julius-website/combined.webp" alt="The combined Julius homepage opens with a field of dots beside the headline about jobs, skills, and career paths." width={1200} height={612} style={{ display: "block", width: "100%", height: "auto" }} /></div>
+      <div className="jw-cover-art" data-project-enter-cover><JuliusCoverFace project="julius-website" animated /></div>
       <ProjectOpeningFacts
         role="Product design intern. I took the site from rough wireframes to high-fidelity designs for the homepage, product pages, and audience pages, and built it in React with Claude Code."
         team="I reviewed the wireframes with Alexis Li, our senior designer, before showing them to the VPs."

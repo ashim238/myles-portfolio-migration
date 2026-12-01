@@ -19,16 +19,20 @@ exports[`only reviewed copies of the Julius Website exhibits are served 1`] = `
     "file": "board-windows/transfer.html",
   },
   {
-    "digest": "a1868aa341c8ea86e6abab94146d7205b96e956db737c1d6eac036484213a24d",
+    "digest": "fc612b79507a5d7a291968d63a97eebcd1eef81ffffcfaf8fdba5524665672e6",
     "file": "board-windows/wb-catalog.html",
   },
   {
-    "digest": "993452f01b05cb7bc93ffdcfe42829457147497b4765d6c568227fd3801dd899",
+    "digest": "943038f67f321024ba9f1217ee35f056c2fcc8049a6f636fdc683940ca1b1595",
     "file": "board-windows/wb-gaps.html",
   },
   {
-    "digest": "9e46b09e053ca3645965576fff41b0813d3bb920f911f7eef053e36c4157ed22",
+    "digest": "c4d0cda42c68d352dd53c011f5447419268bb03e548260df5974de3b26fde6d9",
     "file": "board-windows/wb-role.html",
+  },
+  {
+    "digest": "28d6e3114e08b0bc8fae076752a22a653f60232a11d3e9e22fcff85f754b351c",
+    "file": "board-windows/workforce-windows.css",
   },
   {
     "digest": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345",
@@ -94,5 +98,12 @@ exports[`only reviewed copies of the Julius Website exhibits are served 1`] = `
     "digest": "bc935606565a63218e01d0fed69c9c0750ee172a1b9f99dd33ee4746b80780e7",
     "file": "solution-rows.webp",
   },
+]
+`;
+
+exports[`the shared Career Map cover uses the reviewed print and motion artwork 1`] = `
+[
+  "473fbbf1428da4048e637b58dc64afaa650d37e4ae1237b5b54423d394403849",
+  "15cdc33000251d4f99f3bffaa3b30d2a6093f7de1b4adab575a645e1cabcdeb1",
 ]
 `;
