@@ -21,3 +21,11 @@ test("only reviewed copies of the Julius Website exhibits are served", () => {
   }));
   expect(manifest).toMatchSnapshot();
 });
+
+test("the shared Career Map cover uses the reviewed print and motion artwork", () => {
+  const cover = join(process.cwd(), "public/projects/preview-art/julius/website-cover");
+  const digests = ["webp", "svg"].map(extension =>
+    createHash("sha256").update(readFileSync(cover + "." + extension)).digest("hex")
+  );
+  expect(digests).toMatchSnapshot();
+});
