@@ -111,6 +111,75 @@
   padding-block-start: 0;
 }
 
+/* Shared editorial timing. The first render is complete, including when JS
+   is unavailable. Each cue plays only for a new visit or a fresh scroll entry. */
+.reader-mode {
+  --duration-reader-feedback: 180ms;
+  --duration-reader-settle: 320ms;
+  --duration-reader-arrival: 520ms;
+  --reader-motion-beat: 70ms;
+  --reader-title-travel: clamp(18px, 2vw, 26px);
+}
+
+/* The reader owns its opening typography. Embedded artwork keeps its own timing. */
+.reader-mode :is(.project-hero-title, .project-hero-lede, .fg-eyebrow, .nv-eyebrow, .uf-eyebrow) {
+  animation: none;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .reader-mode[data-reader-motion="full"] :is([data-reader-cue], [data-reader-arrival]) {
+    --reader-travel: .4rem;
+    --reader-start-ink: .84;
+  }
+
+  .reader-mode[data-reader-motion="full"] :is([data-reader-cue="chapter"], [data-reader-arrival="chapter"], [data-reader-arrival="opening"]) {
+    --reader-travel: var(--reader-title-travel);
+    --reader-start-ink: .72;
+  }
+
+  .reader-mode[data-reader-motion="full"] [data-reader-cue] {
+    opacity: var(--reader-start-ink);
+    translate: 0 var(--reader-travel);
+  }
+
+  .reader-mode[data-reader-motion="full"] [data-reader-arrival] {
+    animation: reader-arrive var(--duration-reader-settle) var(--ease-project-enter) backwards;
+  }
+
+  .reader-mode[data-reader-motion="full"] :is([data-reader-arrival="opening"], [data-reader-arrival="chapter"]) {
+    animation-duration: var(--duration-reader-arrival);
+  }
+
+  .reader-mode[data-reader-motion="full"] [data-reader-follow] {
+    animation-delay: var(--reader-motion-beat);
+  }
+
+  .reader-mode.reader-mode[data-reader-motion="full"] .case-book .chapter-opening:has(> :is([data-reader-cue="chapter"], [data-reader-arrival="chapter"])) {
+    border-top-color: color-mix(in srgb, var(--folio-cloth, var(--m98-document-accent)) 35%, transparent);
+  }
+
+  .reader-mode[data-reader-motion="full"] .chapter-opening:has(> [data-reader-arrival="chapter"])::before {
+    content: "";
+    position: absolute;
+    inset: -2px 0 auto;
+    height: 2px;
+    background: var(--folio-cloth, var(--m98-document-accent));
+    transform-origin: left center;
+    animation: reader-rule-draw var(--duration-reader-arrival) var(--ease-project-enter);
+    pointer-events: none;
+  }
+}
+
+@keyframes reader-rule-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes reader-arrive {
+  from { opacity: var(--reader-start-ink); translate: 0 var(--reader-travel); }
+  to { opacity: 1; translate: 0 0; }
+}
+
 .reader-mode.reader-mode .project-topbar {
   display: none;
 }

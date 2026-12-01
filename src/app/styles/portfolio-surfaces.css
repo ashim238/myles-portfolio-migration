@@ -2291,6 +2291,7 @@
 }
 
 .tt-template-proof {
+  align-self: start;
   width: min(100%, 360px);
   margin-inline: auto;
 }
@@ -2344,15 +2345,34 @@
 
 .tt-template-selected-image {
   position: relative;
+  isolation: isolate;
+  aspect-ratio: 9 / 16;
   width: 100%;
   overflow: hidden;
   border-radius: 2px;
 }
 
 .tt-template-selected-image > img {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
+  --tt-art-opacity: 0;
+  opacity: var(--tt-art-opacity);
+}
+
+.tt-template-selected-image > img[data-displayed="true"] { --tt-art-opacity: 1; }
+.tt-template-selected-image[aria-busy="true"] .tt-template-region-overlay { visibility: hidden; }
+
+.tt-template-unavailable {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: .5rem;
+  padding: 1rem;
+  text-align: center;
+  background: var(--m97-paper);
 }
 
 .tt-template-region-overlay {
@@ -2733,9 +2753,22 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .reader-mode[data-reader-motion="full"] .tt-template-selected-image { --tt-art-handoff: var(--duration-reader-feedback); }
+  .reader-mode[data-reader-motion="full"] .tt-template-selected-image > img {
+    mix-blend-mode: plus-lighter;
+  }
+}
+.reader-mode[data-reader-motion="reduce"] .tt-template-selected-image > img { opacity: var(--tt-art-opacity) !important; }
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .tt-template-selected-image > img { opacity: var(--tt-art-opacity) !important; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .tt-template-selected {
-    animation: tt-template-reveal 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  .reader-mode[data-reader-motion="full"] .tt-template-region-overlay {
+    transition-property: left, top, width, height;
+    transition-duration: var(--duration-reader-feedback);
+    transition-timing-function: var(--ease-project-enter);
   }
 
   .tt-preview-final::after {
@@ -2773,17 +2806,6 @@
 @keyframes tt-artifact-sweep {
   from { transform: translateY(-76%); }
   to { transform: translateY(76%); }
-}
-
-@keyframes tt-template-reveal {
-  from {
-    opacity: 0.72;
-    transform: translate3d(0, 10px, 0) scale(0.992);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

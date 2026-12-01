@@ -34,7 +34,7 @@ function Chapter({ index, lead, children }: { index: number; lead: string; child
         <span className="project-chapter-count">{index + 1} of {chapters.length}</span>
       </p>
       <h2 tabIndex={-1} id={chapter.id} className="project-chapter-title">{chapter.title}</h2>
-      <p className="jw-chapter-lead">{lead}</p>
+      <p className="jw-chapter-lead" data-reader-lead>{lead}</p>
     </header>
     {children}
   </article>;
@@ -52,7 +52,7 @@ export default async function JuliusWebsitePage() {
           <p className="jw-eyebrow">Julius Education <span> / </span> August to November 2026</p>
           <h1 id="project-title" className="project-hero-title">{websiteMeta.title}</h1>
         </div>
-        <p className="jw-opening-lede" id="project-context">People knew Julius for Career Map, which shows where a job can lead. I designed and built a website to show buyers what else Julius could tell them from job postings. On the homepage, I followed one job, pipefitter, all the way to the employers hiring in Wake County, North Carolina.</p>
+        <p data-reader-opening-lead className="jw-opening-lede" id="project-context">People knew Julius for Career Map, which shows where a job can lead. I designed and built a website to show buyers what else Julius could tell them from job postings. On the homepage, I followed one job, pipefitter, all the way to the employers hiring in Wake County, North Carolina.</p>
       </div>
       <div className="jw-cover-art" data-project-enter-cover><JuliusCoverFace project="julius-website" animated /></div>
       <ProjectOpeningFacts

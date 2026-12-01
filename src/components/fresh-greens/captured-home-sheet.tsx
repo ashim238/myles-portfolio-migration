@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { categories, nearbyRows, type PlaceCard } from "./home-sheet-listings";
 import styles from "./captured-home-sheet.module.css";
 
@@ -28,7 +28,9 @@ export function CapturedHomeSheet({ onCompareWeeksville, initialSearch = false }
   const searchInput = useRef<HTMLInputElement>(null);
   const selectedTrigger = useRef<HTMLButtonElement | null>(null);
   const detailBack = useRef<HTMLButtonElement>(null);
-  const startY = useRef(0);
+  const sheet = useRef<HTMLDivElement>(null);
+  const gesture = useRef<{ id: number; y: number; height: number } | null>(null);
+  const [dragHeight, setDragHeight] = useState<number | null>(null);
   const draggedHandle = useRef(false);
   const rows = useRef(new Map<string, HTMLElement>());
 
@@ -74,6 +76,39 @@ export function CapturedHomeSheet({ onCompareWeeksville, initialSearch = false }
     if (scroller.current) scroller.current.scrollTop = 0;
   }
 
+  function beginDrag(event: PointerEvent<HTMLButtonElement>) {
+    if (!event.isPrimary || event.button !== 0 || !sheet.current) return;
+    gesture.current = { id: event.pointerId, y: event.clientY, height: sheet.current.getBoundingClientRect().height };
+    draggedHandle.current = false;
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+  }
+
+  function moveDrag(event: PointerEvent<HTMLButtonElement>) {
+    const start = gesture.current;
+    if (!start || start.id !== event.pointerId) return;
+    const distance = start.y - event.clientY;
+    if (!draggedHandle.current && Math.abs(distance) < 5) return;
+    draggedHandle.current = true;
+    setDragHeight(Math.max(0, start.height + distance));
+  }
+
+  function finishDrag(event: PointerEvent<HTMLButtonElement>) {
+    const start = gesture.current;
+    if (!start || start.id !== event.pointerId) return;
+    gesture.current = null;
+    setDragHeight(null);
+    if (event.type !== "pointerup") {
+      draggedHandle.current = false;
+      return;
+    }
+    const distance = start.y - event.clientY;
+    if (Math.abs(distance) > 18) {
+      draggedHandle.current = true;
+      if (distance > 0) setExpanded(true);
+      else collapse();
+    }
+  }
+
   function closeSearch() {
     setSearching(false);
     setQuery("");
@@ -93,18 +128,18 @@ export function CapturedHomeSheet({ onCompareWeeksville, initialSearch = false }
         setSearching(true);
         requestAnimationFrame(() => searchInput.current?.focus({ preventScroll: true }));
       }} />
-      <div hidden={searching || !!selected} className={styles.sheet} data-expanded={expanded}>
+      <div ref={sheet} hidden={searching || !!selected} className={styles.sheet} data-expanded={expanded}
+        style={dragHeight === null ? undefined : { height: dragHeight, transition: "none" }}>
         <button type="button" className={styles.handle} aria-label={expanded ? "Collapse recommendations" : "Expand recommendations"} aria-expanded={expanded}
-          onClick={() => { if (!draggedHandle.current) { if (expanded) collapse(); else setExpanded(true); } draggedHandle.current = false; }}
-          onPointerDown={event => { startY.current = event.clientY; draggedHandle.current = false; event.currentTarget.setPointerCapture?.(event.pointerId); }}
-          onPointerUp={event => {
-            const dy = event.clientY - startY.current;
-            if (Math.abs(dy) > 18) {
-              draggedHandle.current = true;
-              if (dy < 0) setExpanded(true);
-              else collapse();
+          onClick={event => {
+            if (event.detail === 0 || !draggedHandle.current) {
+              if (expanded) collapse();
+              else setExpanded(true);
             }
-          }}><span /></button>
+            draggedHandle.current = false;
+          }}
+          onPointerDown={beginDrag} onPointerMove={moveDrag}
+          onPointerUp={finishDrag} onPointerCancel={finishDrag} onLostPointerCapture={finishDrag}><span /></button>
         <div ref={scroller} className={styles.scroll} onScroll={updateChip}>
           <div className={styles.meta}>
             <span>Your Local Recs</span>
@@ -121,7 +156,7 @@ export function CapturedHomeSheet({ onCompareWeeksville, initialSearch = false }
           <button type="button" className={styles.trusted} aria-expanded={expanded && trustedOpen} onClick={() => { if (expanded) setTrustedOpen(!trustedOpen); else {setTrustedOpen(true); setExpanded(true);} }}>
             <Glyph name={trustedIcon} />Trusted by your community<span aria-hidden="true">{expanded && !trustedOpen ? "▾" : "▴"}</span>
           </button>
-          {expanded && <>
+          {(expanded || dragHeight !== null) && <>
             {trustedOpen && <div className={styles.empty}>
               <Glyph name={trustedIcon} /><strong>Be the first community signal</strong><span>{emptyMessage}</span>
             </div>}
