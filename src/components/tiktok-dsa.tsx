@@ -44,7 +44,9 @@ export function TikTokTemplateSystem() {
     previousArtwork.current = art.displayed;
     const layers = Array.from(frame.querySelectorAll<HTMLImageElement>(":scope > img"));
     const styles = getComputedStyle(frame);
-    const duration = parseFloat(styles.getPropertyValue("--tt-art-handoff"));
+    const cssTime = styles.getPropertyValue("--tt-art-handoff").trim();
+    // CSS may serialize in seconds. Web Animations expects milliseconds.
+    const duration = parseFloat(cssTime) * (cssTime.endsWith("ms") ? 1 : 1000);
     if (!duration || !frame.animate) return;
 
     // A third choice can interrupt two half-visible sheets. Sample the whole

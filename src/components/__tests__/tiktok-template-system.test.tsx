@@ -1,7 +1,7 @@
 import { existsSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import * as tiktokComponents from "@/components/tiktok-dsa";
 import { TikTokTemplateSystem } from "@/components/tiktok-dsa";
 import { TIKTOK_TEMPLATES } from "@/lib/tiktok-data";
@@ -99,6 +99,21 @@ describe("TikTokTemplateSystem", () => {
         name: "Selected template: #LightAcademia",
       }),
     ).toBeInTheDocument();
+  });
+
+  it.each(["180ms", ".18s"])("plays the artwork handoff for 180ms when CSS supplies %s", async value => {
+    const { container } = render(<TikTokTemplateSystem />);
+    const stage = container.querySelector<HTMLElement>(".tt-template-selected-image")!;
+    stage.style.setProperty("--tt-art-handoff", value);
+    const animate = vi.fn();
+    stage.animate = animate;
+    fireEvent.click(screen.getByRole("button", { name: /View #e-Boy/ }));
+    stage.querySelectorAll("img").forEach(layer => {
+      layer.getAnimations = () => [];
+      layer.animate = animate;
+    });
+    await act(async () => { fireEvent.load(within(stage).getByRole("img", { name: /e-Boy.*static/ })); });
+    expect(animate).toHaveBeenCalledWith(expect.any(Array), expect.objectContaining({ duration: 180 }));
   });
 
   it("keeps the controls still and hands off to the latest loaded artwork", async () => {
