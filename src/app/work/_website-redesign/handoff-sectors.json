@@ -1,0 +1,134 @@
+[
+  {
+    "group": "AI Infrastructure",
+    "name": "Broadband",
+    "jobs": [
+      "Fiber Splicer",
+      "Broadband Installer",
+      "Tower Technician",
+      "Make-Ready Engineer"
+    ],
+    "description": "Network build-out, splicing and installation roles."
+  },
+  {
+    "group": "Energy",
+    "name": "Nuclear",
+    "jobs": [
+      "Reactor Operator",
+      "Radiation Protection Technician",
+      "Health Physicist",
+      "Nuclear Maintenance Mechanic"
+    ],
+    "description": "Plant operations, radiation protection and maintenance."
+  },
+  {
+    "group": "Energy",
+    "name": "Onshore and Offshore Wind",
+    "jobs": [
+      "Wind Turbine Technician",
+      "Marine Coordinator",
+      "Blade Repair Technician",
+      "Crane Operator"
+    ],
+    "description": "Turbine construction, operation and service, on land and at sea."
+  },
+  {
+    "group": "Energy",
+    "name": "Solar",
+    "jobs": [
+      "Solar PV Installer",
+      "PV Designer",
+      "PV System Inspector",
+      "Site Assessor"
+    ],
+    "description": "Installation, design and operations for solar power."
+  },
+  {
+    "group": "Energy",
+    "name": "Utilities",
+    "jobs": [
+      "Transmission System Operator",
+      "Meter Reader",
+      "Substation Technician",
+      "Power Plant Operator"
+    ],
+    "description": "Generation, distribution and field service roles."
+  },
+  {
+    "group": "Advanced Manufacturing",
+    "name": "Advanced Manufacturing",
+    "jobs": [
+      "Precision Machinist",
+      "Millwright",
+      "Industrial Electrician",
+      "Quality Inspector"
+    ],
+    "description": "Automated production, machining and the technicians who keep it running."
+  },
+  {
+    "group": "Advanced Manufacturing",
+    "name": "Battery Storage",
+    "jobs": [
+      "Battery Technician",
+      "Electrode Coating Operator",
+      "Battery Test Technician",
+      "Production Supervisor"
+    ],
+    "description": "Cell production, pack assembly and energy storage roles."
+  },
+  {
+    "group": "Advanced Manufacturing",
+    "name": "Electric Vehicles",
+    "jobs": [
+      "EV Service Technician",
+      "Assembly Associate",
+      "Charging Station Installer",
+      "Battery Systems Engineer"
+    ],
+    "description": "Vehicle assembly, charging and EV service roles."
+  },
+  {
+    "group": "Semiconductors",
+    "name": "Semiconductors",
+    "jobs": [
+      "Photolithography Technician",
+      "Ion Implant Technician",
+      "Cleanroom Operator",
+      "Process Integration Engineer"
+    ],
+    "description": "Fab operations, process engineering and equipment roles."
+  },
+  {
+    "group": "Healthcare and Life Sciences",
+    "name": "Healthcare",
+    "jobs": [
+      "Registered Nurse",
+      "Medical Assistant",
+      "Certified Nursing Assistant",
+      "Surgical Technologist"
+    ],
+    "description": "Care settings, clinical and support roles, and the training that feeds them."
+  },
+  {
+    "group": "Healthcare and Life Sciences",
+    "name": "Biotechnology",
+    "jobs": [
+      "Cell Culture Technician",
+      "Quality Control Analyst",
+      "Biomanufacturing Specialist",
+      "Biostatistician"
+    ],
+    "description": "Lab, research and production roles, from technician to scientist."
+  },
+  {
+    "group": "Infrastructure and Skilled Trades",
+    "name": "Sustainable Construction",
+    "jobs": [
+      "Energy Auditor",
+      "Weatherization Installer",
+      "Heat Pump Installer",
+      "Building Inspector"
+    ],
+    "description": "Efficient building, retrofit and inspection roles."
+  }
+]

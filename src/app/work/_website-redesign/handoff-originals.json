@@ -1,0 +1,53 @@
+{
+  "products": {
+    "career-navigation": {
+      "heading": "Give people a clearer view of their career options.",
+      "modules": [
+        {
+          "file": "transfer",
+          "name": "Skills Transfer"
+        },
+        {
+          "file": "course",
+          "name": "Course Content"
+        }
+      ]
+    },
+    "workforce-planning": {
+      "heading": "Make workforce planning more specific than a list of in-demand jobs.",
+      "modules": [
+        {
+          "file": "hiring",
+          "name": "Who’s Hiring"
+        }
+      ]
+    }
+  },
+  "solutions": [
+    {
+      "title": "State and regional workforce strategy",
+      "line": "Understand changing industries, workforce needs and education priorities across a state or region.",
+      "available": false
+    },
+    {
+      "title": "Higher education and community colleges",
+      "line": "Connect program decisions and employer partnerships with relevant occupations, skills and training pathways.",
+      "available": false
+    },
+    {
+      "title": "Workforce boards and local workforce systems",
+      "line": "Identify local jobs and talent gaps, guide employer engagement and help participants navigate opportunities.",
+      "available": true
+    },
+    {
+      "title": "Industry associations and employers",
+      "line": "Define specialized roles, show career progression and support the talent needs of an industry.",
+      "available": false
+    },
+    {
+      "title": "Philanthropy and strategic initiatives",
+      "line": "Focus workforce investments and equip partnerships with a shared understanding of jobs, pathways and training needs.",
+      "available": false
+    }
+  ]
+}

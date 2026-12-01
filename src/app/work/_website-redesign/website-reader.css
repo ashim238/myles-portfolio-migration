@@ -182,5 +182,3 @@
 .jw-demand-track i{height:100%;display:block;background:#308561;}
 .jw-demand-list li>p{margin:0;font-size:11px;color:#455465;}
 @media(max-width:600px){.jw-demand-example{grid-template-columns:1fr;gap:0;}}
-
-.jw-chapter .jul-home-cover { margin-block-end: clamp(26px, 4vw, 52px); }

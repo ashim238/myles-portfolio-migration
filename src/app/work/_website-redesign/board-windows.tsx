@@ -1,56 +1,50 @@
-/* Excerpts from the November Workforce Boards page: wb-gaps, wb-role, and
-   wb-catalog in the archived windows-gen.mjs. The occupations are separate examples. */
-import type { ReactNode } from "react";
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
 import "./board-windows.css";
 
-function Window({ name, subject, children }: { name: string; subject: string; children: ReactNode }) {
-  return (
-    <div className="jw-window">
-      <div className="jw-window-bar"><span aria-hidden="true">● ● ●</span>{name}</div>
-      <p className="jw-window-context">{subject}</p>
-      <div className="jw-window-content">{children}</div>
-    </div>
-  );
+const tools = [
+  { tab: "Local hiring", name: "Supply and Demand Analyzer", file: "wb-gaps", line: "The screen pairs a local hiring need with a place to train. Here, the example follows someone looking for a pipefitting apprenticeship." },
+  { tab: "Career guidance", name: "Career Map", file: "wb-role", line: "For someone starting as an Electrical Apprentice, a counselor can see the education, training, and skills the role calls for." },
+  { tab: "Training options", name: "Training Catalog", file: "wb-catalog", line: "A counselor can compare a pre-apprenticeship with a safety course and see who offers each one." },
+];
+
+export function OriginalWindow({file, name}: {file: string; name: string}) {
+  const frame = useRef<HTMLIFrameElement>(null);
+  const [height, setHeight] = useState(320);
+  useEffect(() => {
+    const element = frame.current;
+    if (!element) return;
+    let observer: ResizeObserver | undefined;
+    function measureFrame() {
+      const body = element?.contentDocument?.body;
+      if (!body?.querySelector(".win")) return;
+      observer?.disconnect();
+      const resize = () => setHeight(Math.ceil(body.getBoundingClientRect().height));
+      resize();
+      observer = new ResizeObserver(resize);
+      observer.observe(body);
+    }
+    element.addEventListener("load", measureFrame);
+    measureFrame();
+    return () => { observer?.disconnect(); element.removeEventListener("load", measureFrame); };
+  }, []);
+  return <iframe ref={frame} title={name} height={height} src={'/projects/julius-website/board-windows/'+file+'.html'}/>;
 }
 
 export function BoardWindows() {
-  return (
-    <figure className="jw-board-spread">
-      <ol aria-label="Three product views from the Workforce Boards page">
-        <li>
-          <h3>Local hiring</h3>
-          <Window name="Supply and Demand Analyzer" subject="No local training program">
-            <table className="jw-gap-chart">
-              <caption>Job postings per year</caption>
-              <tbody>
-                <tr><th scope="row">Pipefitter<span aria-hidden="true" className="jw-demand-track"><i style={{ width: "82.7%" }} /></span></th><td>430</td></tr>
-                <tr><th scope="row">Wind Turbine Technician<span aria-hidden="true" className="jw-demand-track"><i style={{ width: "40.4%" }} /></span></th><td>210</td></tr>
-              </tbody>
-            </table>
-          </Window>
-        </li>
-        <li>
-          <h3>Career guidance</h3>
-          <Window name="Career Map" subject="Electrical Apprentice">
-            <dl className="jw-requirements">
-              <div><dt>Level</dt><dd>Entry level</dd></div>
-              <div><dt>Education</dt><dd>High school diploma or GED</dd></div>
-              <div><dt>Training</dt><dd>Apprenticeship and on-the-job</dd></div>
-              <div><dt>Skills</dt><dd><ul>{["Safety codes", "Wiring", "Conduit bending"].map(skill => <li key={skill}>{skill}</li>)}</ul></dd></div>
-            </dl>
-          </Window>
-        </li>
-        <li>
-          <h3>Training options</h3>
-          <Window name="Training Catalog" subject="Programs for Electrical Apprentice">
-            <table className="jw-catalog"><thead><tr><th scope="col">Program and provider</th><th scope="col">Length</th></tr></thead>
-              <tbody><tr><td><b>Electrical Pre-Apprenticeship</b><span>Riverton Trades Center</span></td><td>6 weeks</td></tr>
-              <tr><td><b>OSHA 30 Construction Safety</b><span>Northline Safety Training</span></td><td>4 days</td></tr></tbody>
-            </table>
-          </Window>
-        </li>
-      </ol>
-      <figcaption>Sample data from the Riverton County prototype.</figcaption>
-    </figure>
-  );
+  const [active, setActive] = useState(0);
+  const id = useId();
+  const tool = tools[active];
+  return <figure className="jw-board-spread jw-comparison">
+    <fieldset className="jw-proof-toggle"><legend className="sr-only">Workforce board product illustrations</legend>
+      {tools.map((item, i) => <label key={item.file}><input type="radio" name={id} checked={active===i}
+        onChange={()=>setActive(i)} aria-controls={id}/><span><strong>{item.tab}</strong><small>{item.name}</small></span></label>)}
+    </fieldset>
+    <div className="jw-board-stage" id={id}>
+      <div><h3>{tool.tab}</h3><p>{tool.line}</p></div>
+      <OriginalWindow key={tool.file} file={tool.file} name={tool.name}/>
+    </div>
+    <figcaption>Edited Workforce Boards illustrations. Employer and training details are illustrative.</figcaption>
+  </figure>;
 }
