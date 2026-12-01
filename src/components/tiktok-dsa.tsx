@@ -5,6 +5,7 @@ import { ArtworkCrop, type CropBounds } from "@/components/artwork-crop";
 import { ExpandableImage } from "@/components/expandable-image";
 import {
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   useSyncExternalStore,
@@ -23,15 +24,66 @@ const TEMPLATE_REGIONS = [
 ] as const;
 
 type TemplateRegion = TikTokTemplateRegion;
+type TemplateKey = TikTokTemplate["key"];
 
 export function TikTokTemplateSystem() {
-  const [selectedKey, setSelectedKey] = useState<
-    (typeof TIKTOK_TEMPLATES)[number]["key"]
-  >(TIKTOK_TEMPLATES[0].key);
+  const [art, setArt] = useState<{
+    requested: TemplateKey;
+    displayed: TemplateKey;
+    resolved: TemplateKey[];
+    failed: TemplateKey[];
+  }>({ requested: TIKTOK_TEMPLATES[0].key, displayed: TIKTOK_TEMPLATES[0].key, resolved: [], failed: [] });
+
+  const stage = useRef<HTMLDivElement>(null);
+  const previousArtwork = useRef(art.displayed);
+
+  useLayoutEffect(() => {
+    const frame = stage.current;
+    if (!frame || previousArtwork.current === art.displayed) return;
+    const previous = previousArtwork.current;
+    previousArtwork.current = art.displayed;
+    const layers = Array.from(frame.querySelectorAll<HTMLImageElement>(":scope > img"));
+    const styles = getComputedStyle(frame);
+    const duration = parseFloat(styles.getPropertyValue("--tt-art-handoff"));
+    if (!duration || !frame.animate) return;
+
+    // A third choice can interrupt two half-visible sheets. Sample the whole
+    // mix before retargeting so their opacities still add up to one each frame.
+    const handoff = layers.map(layer => {
+      const running = layer.getAnimations();
+      const from = running.length ? Number(getComputedStyle(layer).opacity) : Number(layer.dataset.art === previous);
+      return { layer, running, from, to: Number(layer.dataset.art === art.displayed) };
+    });
+    const easing = styles.getPropertyValue("--ease-project-enter").trim();
+    for (const { layer, running, from, to } of handoff) {
+      running.forEach(animation => animation.cancel());
+      if (from !== to) layer.animate([{ opacity: from }, { opacity: to }], { duration, easing });
+    }
+  }, [art.displayed]);
+
+  function chooseTemplate(key: TemplateKey) {
+    setArt(current => current.requested === key ? current : {
+      ...current,
+      requested: key,
+      displayed: current.resolved.includes(key) ? key : current.displayed,
+    });
+  }
+
+  function finishLoading(key: TemplateKey, failed = false) {
+    setArt(current => {
+      if (current.resolved.includes(key) && current.failed.includes(key) === failed) return current;
+      return {
+        ...current,
+        resolved: current.resolved.includes(key) ? current.resolved : [...current.resolved, key],
+        failed: failed ? [...current.failed, key] : current.failed.filter(item => item !== key),
+        displayed: current.requested === key ? key : current.displayed,
+      };
+    });
+  }
   const [selectedRegion, setSelectedRegion] =
     useState<TemplateRegion>("catalog");
   const selected: TikTokTemplate =
-    TIKTOK_TEMPLATES.find((template) => template.key === selectedKey) ??
+    TIKTOK_TEMPLATES.find((template) => template.key === art.requested) ??
     TIKTOK_TEMPLATES[0];
   const availableRegions = TEMPLATE_REGIONS.filter(
     ({ key }) =>
@@ -74,7 +126,7 @@ export function TikTokTemplateSystem() {
                 : ""
             }`}
             aria-pressed={selected.key === template.key}
-            onClick={() => setSelectedKey(template.key)}
+            onClick={() => chooseTemplate(template.key)}
           >
             <span className="tt-template-choice-image" aria-hidden="true">
               <Image
@@ -98,7 +150,6 @@ export function TikTokTemplateSystem() {
       </div>
 
       <figure
-        key={selected.key}
         className="tt-template-selected"
         data-template={selected.key}
         aria-label={`Selected template: ${selected.name}`}
@@ -121,17 +172,34 @@ export function TikTokTemplateSystem() {
           ) : (
             <div className="tt-template-region-heading">{region.label}</div>
           )}
-          <div className="tt-template-selected-image">
-            <Image
-              src={selected.fullTemplate}
-              alt={`${selected.name} static Dynamic Showcase Ad template`}
-              width={1080}
-              height={1920}
-              sizes="(max-width: 720px) clamp(10rem, 25svh, 17rem), 22.5rem"
-              loading="lazy"
-              fetchPriority="low"
-            />
-            {regionOverlay ? (
+          <div ref={stage} className="tt-template-selected-image" aria-busy={art.requested !== art.displayed}>
+            {TIKTOK_TEMPLATES.map(template => {
+              const requested = template.key === art.requested;
+              const displayed = template.key === art.displayed;
+              if (!requested && !displayed && !art.resolved.includes(template.key)) return null;
+              return (
+                <Image
+                  key={template.key}
+                  src={template.fullTemplate}
+                  alt={requested ? template.name + " static Dynamic Showcase Ad template" : ""}
+                  aria-hidden={!requested || art.failed.includes(template.key)}
+                  data-art={template.key}
+                  data-displayed={displayed}
+                  width={1080}
+                  height={1920}
+                  sizes="(max-width: 720px) clamp(10rem, 25svh, 17rem), 22.5rem"
+                  loading="lazy"
+                  onLoad={() => finishLoading(template.key)}
+                  onError={() => finishLoading(template.key, true)}
+                />
+              );
+            })}
+            {art.failed.includes(selected.key) ? (
+              <div className="tt-template-unavailable">
+                <p>The {selected.name} preview couldn’t load.</p>
+                <a href={selected.fullTemplateSource}>Open original artwork</a>
+              </div>
+            ) : regionOverlay ? (
               <span
                 className="tt-template-region-overlay"
                 data-template-region={`${selected.key}-${activeRegion}`}

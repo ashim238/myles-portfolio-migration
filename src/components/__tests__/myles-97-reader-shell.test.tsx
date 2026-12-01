@@ -43,7 +43,7 @@ describe("ReaderShell", () => {
       disconnect() {}
       constructor(callback: IntersectionObserverCallback) {
         intersect = (target, isIntersecting) => callback(
-          [{ target, isIntersecting } as IntersectionObserverEntry],
+          [{ target, isIntersecting, boundingClientRect: { top: isIntersecting ? 100 : window.innerHeight + 1 } } as IntersectionObserverEntry],
           this as unknown as IntersectionObserver,
         );
       }
@@ -67,7 +67,9 @@ describe("ReaderShell", () => {
     main.focus();
     expect(document.activeElement).toBe(main);
     intersect!(scroll, false);
+    expect(scroll).toHaveAttribute("data-reader-cue", "chapter");
     intersect!(scroll, true);
+    expect(scroll).not.toHaveAttribute("data-reader-cue");
     expect(scroll).toHaveAttribute("data-reader-arrival", "chapter");
     expect(unobserve).toHaveBeenCalledWith(scroll);
 
@@ -75,6 +77,7 @@ describe("ReaderShell", () => {
     intersect!(linked, false);
     intersect!(linked, true);
     expect(linked).not.toHaveAttribute("data-reader-arrival");
+    expect(linked).not.toHaveAttribute("data-reader-cue");
     focused.closest("article")!.focus();
     intersect!(focused, false);
     intersect!(focused, true);
@@ -83,6 +86,45 @@ describe("ReaderShell", () => {
     intersect!(heading, false);
     intersect!(heading, true);
     expect(heading).not.toHaveAttribute("data-reader-arrival");
+  });
+
+  it("pairs only an on-screen lead with its heading and leaves a distant lead on its own beat", () => {
+    let notify!: (node: Element, onScreen: boolean) => void;
+    vi.stubGlobal("IntersectionObserver", class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+      constructor(callback: IntersectionObserverCallback) {
+        notify = (target, isIntersecting) => callback([{
+          target, isIntersecting, boundingClientRect: { top: isIntersecting ? 200 : innerHeight + 50 },
+        } as IntersectionObserverEntry], this as unknown as IntersectionObserver);
+      }
+    });
+    const { container } = render(<ReaderShell slug="navi" title="Navi">
+      {["nearby", "distant"].map(id => <article key={id} className="project-chapter">
+        <header className="chapter-opening"><h2>{id}</h2></header>
+        <div className="project-section-body"><p>{id} lead</p></div>
+      </article>)}
+    </ReaderShell>);
+    for (const chapter of container.querySelectorAll("article")) {
+      const heading = chapter.querySelector("h2")!;
+      const lead = chapter.querySelector("p")!;
+      const nearby = heading.textContent === "nearby";
+      const top = nearby ? innerHeight - 60 : innerHeight + 500;
+      vi.spyOn(lead, "getBoundingClientRect").mockReturnValue(new DOMRect(0, top, 120, 48));
+      notify(heading, false);
+      notify(lead, false);
+      notify(heading, true);
+      if (nearby) {
+        expect(lead).toHaveAttribute("data-reader-follow");
+        expect(lead).toHaveAttribute("data-reader-arrival", "lead");
+      } else {
+        expect(lead).toHaveAttribute("data-reader-cue", "lead");
+        notify(lead, true);
+        expect(lead).toHaveAttribute("data-reader-arrival", "lead");
+        expect(lead).not.toHaveAttribute("data-reader-follow");
+      }
+    }
   });
 
   it("lets the opening title and its lead arrive together after the project window opens", () => {

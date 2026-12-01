@@ -127,32 +127,38 @@
 }
 
 @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .reader-mode[data-reader-motion="full"] :is([data-reader-cue], [data-reader-arrival]) {
+    --reader-travel: .4rem;
+    --reader-start-ink: .84;
+  }
+
+  .reader-mode[data-reader-motion="full"] :is([data-reader-cue="chapter"], [data-reader-arrival="chapter"], [data-reader-arrival="opening"]) {
+    --reader-travel: var(--reader-title-travel);
+    --reader-start-ink: .72;
+  }
+
+  .reader-mode[data-reader-motion="full"] [data-reader-cue] {
+    opacity: var(--reader-start-ink);
+    translate: 0 var(--reader-travel);
+  }
+
   .reader-mode[data-reader-motion="full"] [data-reader-arrival] {
-    --reader-travel: .65rem;
-    --reader-start-ink: .78;
     animation: reader-arrive var(--duration-reader-settle) var(--ease-project-enter) backwards;
   }
 
   .reader-mode[data-reader-motion="full"] :is([data-reader-arrival="opening"], [data-reader-arrival="chapter"]) {
-    --reader-travel: var(--reader-title-travel);
-    --reader-start-ink: .62;
     animation-duration: var(--duration-reader-arrival);
   }
 
-  .reader-mode[data-reader-motion="full"] [data-reader-arrival="lead"] {
+  .reader-mode[data-reader-motion="full"] [data-reader-follow] {
     animation-delay: var(--reader-motion-beat);
   }
 
-  .reader-mode[data-reader-motion="full"] [data-reader-arrival="evidence"] {
-    --reader-travel: .3rem;
-    --reader-start-ink: .86;
+  .reader-mode.reader-mode[data-reader-motion="full"] .case-book .chapter-opening:has(> :is([data-reader-cue="chapter"], [data-reader-arrival="chapter"])) {
+    border-top-color: color-mix(in srgb, var(--folio-cloth, var(--m98-document-accent)) 35%, transparent);
   }
 
-  .reader-mode.reader-mode .case-book .chapter-opening:has(> [data-reader-arrival="chapter"]) {
-    border-top-color: transparent;
-  }
-
-  .chapter-opening:has(> [data-reader-arrival="chapter"])::before {
+  .reader-mode[data-reader-motion="full"] .chapter-opening:has(> [data-reader-arrival="chapter"])::before {
     content: "";
     position: absolute;
     inset: -2px 0 auto;

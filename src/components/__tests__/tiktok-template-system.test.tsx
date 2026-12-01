@@ -1,6 +1,6 @@
 import { existsSync, statSync } from "node:fs";
 import { resolve } from "node:path";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import * as tiktokComponents from "@/components/tiktok-dsa";
 import { TikTokTemplateSystem } from "@/components/tiktok-dsa";
@@ -99,6 +99,45 @@ describe("TikTokTemplateSystem", () => {
         name: "Selected template: #LightAcademia",
       }),
     ).toBeInTheDocument();
+  });
+
+  it("keeps the controls still and hands off to the latest loaded artwork", async () => {
+    const { container } = render(<TikTokTemplateSystem />);
+    const figure = container.querySelector(".tt-template-selected");
+    const stage = container.querySelector<HTMLElement>(".tt-template-selected-image")!;
+    const first = within(stage).getByRole("img", { name: /DopamineDressing/ });
+    const choose = (name: RegExp) => fireEvent.click(screen.getByRole("button", { name }));
+    expect(stage.querySelectorAll("img")).toHaveLength(1);
+    await act(async () => { fireEvent.load(first); });
+
+    choose(/View #e-Boy/);
+    const skipped = screen.getByRole("img", { name: /e-Boy.*static/ });
+    choose(/View #LightAcademia/);
+    const latest = screen.getByRole("img", { name: /LightAcademia.*static/ });
+    const title = screen.getByRole("button", { name: "Title" });
+    title.focus();
+    expect(first).toHaveAttribute("data-displayed", "true");
+    expect(stage).toHaveAttribute("aria-busy", "true");
+    fireEvent.load(skipped);
+    fireEvent.load(latest);
+
+    await waitFor(() => expect(latest).toHaveAttribute("data-displayed", "true"));
+    expect(first).toHaveAttribute("data-displayed", "false");
+    expect(title).toHaveFocus();
+    expect(stage).toHaveAttribute("aria-busy", "false");
+    expect(screen.getByRole("figure", { name: /Selected template: #LightAcademia/ })).toBe(figure);
+    expect(stage.querySelectorAll("img")).toHaveLength(2);
+  });
+
+  it("offers the selected original artwork if its preview fails", () => {
+    const { container } = render(<TikTokTemplateSystem />);
+    fireEvent.click(screen.getByRole("button", { name: /View #e-Boy/ }));
+    fireEvent.error(screen.getByRole("img", { name: /e-Boy.*static/ }));
+    expect(container.querySelector(".tt-template-selected-image")).toHaveAttribute("aria-busy", "false");
+    expect(screen.getByRole("link", { name: "Open original artwork" })).toHaveAttribute("href", "/projects/tiktok/system/eboy.svg");
+    expect(container.querySelector(".tt-template-region-overlay")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /View #LightAcademia/ }));
+    expect(screen.queryByRole("link", { name: "Open original artwork" })).toBeNull();
   });
 
   it("shows only source-supported regions for each template", () => {

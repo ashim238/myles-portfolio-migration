@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { LOCAL_WORKSTATION_KEY, loadPersistedWorkstation } from "@/lib/myles-97/persistence";
 import { PROJECT_ENTER_COMPLETE } from "@/lib/project-enter";
 
-type Arrival = "opening" | "chapter" | "subheading" | "lead" | "evidence";
+type Arrival = "opening" | "chapter" | "subheading" | "lead";
 
 function editorialCues(reader: HTMLElement) {
   const cues = new Map<HTMLElement, Arrival>();
@@ -16,11 +16,6 @@ function editorialCues(reader: HTMLElement) {
     const lead = section.querySelector<HTMLElement>(":scope > .project-section-body > p, :scope > .chapter-opening > [data-reader-lead]");
     if (heading) cues.set(heading, "subheading");
     if (lead) cues.set(lead, "lead");
-  }
-  for (const caption of reader.querySelectorAll<HTMLElement>(".reader-evidence-summary, .project-chapter figure > figcaption:last-child")) {
-    // A nested demo owns its own tabs, controls, and changing captions.
-    if (!caption.closest("details, dialog, [role='tabpanel'], .project-proof-target, figure figure") &&
-        !caption.querySelector("a, button, input, select, video")) cues.set(caption, "evidence");
   }
   return cues;
 }
@@ -44,18 +39,30 @@ export function ReaderMotion({ slug }: { slug: string }) {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const cues = editorialCues(reader);
     const displayed = new Set<HTMLElement>();
-    function play(node: HTMLElement, kind: Arrival) {
+    let observer: IntersectionObserver | undefined;
+    function play(node: HTMLElement, kind: Arrival, followsHeading = false) {
+      if (followsHeading) node.dataset.readerFollow = "";
       node.dataset.readerArrival = kind;
       displayed.add(node);
     }
     function clear() {
-      displayed.forEach(node => node.removeAttribute("data-reader-arrival"));
+      for (const node of displayed) {
+        delete node.dataset.readerArrival;
+        delete node.dataset.readerFollow;
+      }
+      for (const node of cues.keys()) delete node.dataset.readerCue;
       displayed.clear();
     }
     const syncPreference = () => {
       const reduce = motion.matches || loadPersistedWorkstation().displayPreferences.reduceMotion;
-      reader.dataset.readerMotion = reduce ? "reduce" : "full";
+      const preference = reduce ? "reduce" : "full";
+      if (reader.dataset.readerMotion === preference) return;
+      reader.dataset.readerMotion = preference;
       if (reduce) clear();
+      else if (observer) {
+        observer.disconnect();
+        for (const node of cues.keys()) observer.observe(node);
+      }
     };
     syncPreference();
     const onStorage = (event: StorageEvent) => {
@@ -69,7 +76,7 @@ export function ReaderMotion({ slug }: { slug: string }) {
       const title = reader.querySelector<HTMLElement>("h1.project-hero-title");
       const lead = reader.querySelector<HTMLElement>(".project-hero-lede, [data-reader-opening-lead]");
       if (title) play(title, "opening");
-      if (lead && lead.getBoundingClientRect().top < window.innerHeight) play(lead, "lead");
+      if (lead && lead.getBoundingClientRect().top < window.innerHeight) play(lead, "lead", Boolean(title));
     }
     if (document.documentElement.classList.contains("project-enter-lock")) {
       window.addEventListener(PROJECT_ENTER_COMPLETE, startOpening, { once: true });
@@ -77,25 +84,41 @@ export function ReaderMotion({ slug }: { slug: string }) {
       startOpening();
     }
 
-    const wasOutside = new WeakSet<Element>();
-    // Watch the actual type, not the top edge of a taller header. Give it a
-    // reading line inside the viewport so its movement is on screen.
-    const onEntry: IntersectionObserverCallback = (entries, io) => {
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) {
-          wasOutside.add(target);
+    function consume(node: HTMLElement) {
+      observer?.unobserve(node);
+      cues.delete(node);
+      delete node.dataset.readerCue;
+    }
+
+    // Set the starting pose below the screen. Applying it at the reading line
+    // would make already-visible type jump backwards before its entrance.
+    const onEntry: IntersectionObserverCallback = entries => {
+      for (const entry of entries) {
+        const node = entry.target as HTMLElement;
+        const kind = cues.get(node);
+        if (!kind) continue;
+        if (!entry.isIntersecting) {
+          if (reader.dataset.readerMotion === "full" && entry.boundingClientRect.top >= window.innerHeight) {
+            node.dataset.readerCue = kind;
+          }
           continue;
         }
-        io.unobserve(target);
-        const node = target as HTMLElement;
-        const kind = cues.get(node);
-        cues.delete(node);
-        if (!kind || !wasOutside.has(node) || reader.dataset.readerMotion !== "full" ||
-          document.hidden || atNavigationTarget(node)) continue;
+
+        const prepared = Boolean(node.dataset.readerCue);
+        consume(node);
+        if (!prepared || document.hidden || reader.dataset.readerMotion !== "full" || atNavigationTarget(node)) continue;
         play(node, kind);
+
+        if (kind !== "chapter" && kind !== "subheading") continue;
+        const section = node.closest(".project-section, .project-chapter");
+        const lead = section?.querySelector<HTMLElement>("[data-reader-lead], .project-section-body > p");
+        if (lead?.dataset.readerCue !== "lead" || atNavigationTarget(lead)) continue;
+        const bounds = lead.getBoundingClientRect();
+        if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) continue;
+        consume(lead);
+        play(lead, "lead", true);
       }
     };
-    let observer: IntersectionObserver | undefined;
     let inset = 0;
     const updateReadingLine = () => {
       const next = Math.round(Math.min(window.innerHeight * .26, 240));
