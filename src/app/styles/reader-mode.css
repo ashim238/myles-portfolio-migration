@@ -111,38 +111,56 @@
   padding-block-start: 0;
 }
 
-/* The folio rule draws first, the title settles onto its baseline, and the
-   smaller caption movement carries that rhythm through the evidence. */
+/* Shared editorial timing. The first render is complete, including when JS
+   is unavailable. Each cue plays only for a new visit or a fresh scroll entry. */
 .reader-mode {
   --duration-reader-feedback: 180ms;
   --duration-reader-settle: 320ms;
-  --reader-motion-beat: 60ms;
+  --duration-reader-arrival: 520ms;
+  --reader-motion-beat: 70ms;
+  --reader-title-travel: clamp(18px, 2vw, 26px);
+}
+
+/* The reader owns its opening typography. Embedded artwork keeps its own timing. */
+.reader-mode :is(.project-hero-title, .project-hero-lede, .fg-eyebrow, .nv-eyebrow, .uf-eyebrow) {
+  animation: none;
 }
 
 @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .reader-mode.reader-mode .case-book .chapter-opening[data-reader-arrival="chapter"] {
+  .reader-mode[data-reader-motion="full"] [data-reader-arrival] {
+    --reader-travel: .65rem;
+    --reader-start-ink: .78;
+    animation: reader-arrive var(--duration-reader-settle) var(--ease-project-enter) backwards;
+  }
+
+  .reader-mode[data-reader-motion="full"] :is([data-reader-arrival="opening"], [data-reader-arrival="chapter"]) {
+    --reader-travel: var(--reader-title-travel);
+    --reader-start-ink: .62;
+    animation-duration: var(--duration-reader-arrival);
+  }
+
+  .reader-mode[data-reader-motion="full"] [data-reader-arrival="lead"] {
+    animation-delay: var(--reader-motion-beat);
+  }
+
+  .reader-mode[data-reader-motion="full"] [data-reader-arrival="evidence"] {
+    --reader-travel: .3rem;
+    --reader-start-ink: .86;
+  }
+
+  .reader-mode.reader-mode .case-book .chapter-opening:has(> [data-reader-arrival="chapter"]) {
     border-top-color: transparent;
   }
 
-  .chapter-opening[data-reader-arrival="chapter"]::before {
+  .chapter-opening:has(> [data-reader-arrival="chapter"])::before {
     content: "";
     position: absolute;
     inset: -2px 0 auto;
     height: 2px;
     background: var(--folio-cloth, var(--m98-document-accent));
     transform-origin: left center;
-    animation: reader-rule-draw var(--duration-project-enter) var(--ease-project-enter);
+    animation: reader-rule-draw var(--duration-reader-arrival) var(--ease-project-enter);
     pointer-events: none;
-  }
-
-  .chapter-opening[data-reader-arrival="chapter"] .project-chapter-title {
-    --reader-travel: .75rem;
-    animation: reader-settle var(--duration-reader-settle) var(--ease-project-enter) var(--reader-motion-beat) backwards;
-  }
-
-  [data-reader-arrival="evidence"] {
-    --reader-travel: .35rem;
-    animation: reader-settle var(--duration-reader-settle) var(--ease-project-enter);
   }
 }
 
@@ -151,9 +169,9 @@
   to { transform: scaleX(1); }
 }
 
-@keyframes reader-settle {
-  from { translate: 0 var(--reader-travel); }
-  to { translate: 0 0; }
+@keyframes reader-arrive {
+  from { opacity: var(--reader-start-ink); translate: 0 var(--reader-travel); }
+  to { opacity: 1; translate: 0 0; }
 }
 
 .reader-mode.reader-mode .project-topbar {

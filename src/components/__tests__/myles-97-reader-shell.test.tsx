@@ -57,10 +57,15 @@ describe("ReaderShell", () => {
         )}
       </ReaderShell>,
     );
-    const [visible, scroll, linked, focused, heading] = container.querySelectorAll(".chapter-opening");
+    const [visible, scroll, linked, focused, heading] = container.querySelectorAll(".chapter-opening h2");
     expect(observe).toHaveBeenCalledTimes(5);
     intersect!(visible, true);
     expect(visible).not.toHaveAttribute("data-reader-arrival");
+    // Entering from the Projects window gives the reader itself keyboard focus.
+    const main = screen.getByRole("main");
+    main.tabIndex = -1;
+    main.focus();
+    expect(document.activeElement).toBe(main);
     intersect!(scroll, false);
     intersect!(scroll, true);
     expect(scroll).toHaveAttribute("data-reader-arrival", "chapter");
@@ -70,7 +75,7 @@ describe("ReaderShell", () => {
     intersect!(linked, false);
     intersect!(linked, true);
     expect(linked).not.toHaveAttribute("data-reader-arrival");
-    focused.parentElement!.focus();
+    focused.closest("article")!.focus();
     intersect!(focused, false);
     intersect!(focused, true);
     expect(focused).not.toHaveAttribute("data-reader-arrival");
@@ -78,6 +83,23 @@ describe("ReaderShell", () => {
     intersect!(heading, false);
     intersect!(heading, true);
     expect(heading).not.toHaveAttribute("data-reader-arrival");
+  });
+
+  it("lets the opening title and its lead arrive together after the project window opens", () => {
+    document.documentElement.classList.add("project-enter-lock");
+    try {
+      render(<ReaderShell slug="navi" title="Navi">
+        <h1 className="project-hero-title">Navi</h1>
+        <p className="project-hero-lede">Neighborhood discovery</p>
+      </ReaderShell>);
+      const title = screen.getByRole("heading");
+      expect(title).not.toHaveAttribute("data-reader-arrival");
+      fireEvent(window, new Event("project-enter-complete"));
+      expect(title).toHaveAttribute("data-reader-arrival", "opening");
+      expect(screen.getByText("Neighborhood discovery")).toHaveAttribute("data-reader-arrival", "lead");
+    } finally {
+      document.documentElement.classList.remove("project-enter-lock");
+    }
   });
 
   it("shares the desktop motion preference with exhibits even without an observer", () => {
