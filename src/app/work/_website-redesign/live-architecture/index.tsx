@@ -96,7 +96,7 @@ export default function LiveArchitecture({ originals }: { originals: Original[] 
           })}
         </div>
         {product && <div className="ia-foot">
-          <a href="#career-map-walkthrough">Open the Career Map walkthrough <span aria-hidden="true">↗</span></a>
+          <a href="#workforce-boards">See Career Map on the Workforce Boards page <span aria-hidden="true">↗</span></a>
         </div>}
       </div>
       <figcaption>From the {originals.map((original, index) =>

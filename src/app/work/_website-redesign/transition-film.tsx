@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-const src = "/projects/julius-website/homepage-transition.mp4";
+const src = "/projects/julius-website/review-map-transition.mp4";
 
 // The first encounter plays this short, silent source clip once. Native controls
 // always take precedence, including a reader pausing partway through.
@@ -35,8 +35,8 @@ export function TransitionFilm() {
   }, []);
   return (
     <figure className="jw-original-film">
-      <video ref={videoRef} muted playsInline controls preload="none" src={src} poster="/projects/julius-website/slider.webp" aria-label="The job-title slider gives way to an anonymized partner strip before the map zooms into Wake County" aria-describedby="jw-film-caption" />
-      <figcaption id="jw-film-caption">Partner logos have been replaced in this recording.</figcaption>
+      <video ref={videoRef} muted playsInline controls preload="none" src={src} poster="/projects/julius-website/review-map-transition.webp" aria-label="The homepage moves from its partner strip to the North Carolina map and highlights Wake County" aria-describedby="jw-film-caption" />
+      <figcaption id="jw-film-caption">An edited excerpt from the homepage transition into Wake County.</figcaption>
     </figure>
   );
 }

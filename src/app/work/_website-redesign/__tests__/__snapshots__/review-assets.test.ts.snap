@@ -1,0 +1,98 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`only reviewed copies of the Julius Website exhibits are served 1`] = `
+[
+  {
+    "digest": "15db498ad8d3d5ce8ccfd360c54b9055a18b3e2fd5da6229079f7de71b6ac004",
+    "file": "board-windows/course.html",
+  },
+  {
+    "digest": "0d7487ae99d35a003ec6828532a2f3922e56ef332520e84fad4b1fd8d9be498a",
+    "file": "board-windows/hiring.html",
+  },
+  {
+    "digest": "afe0c10cf301a43bcb9a05cae6a029115b10cf6d790e1517dea591be1716049b",
+    "file": "board-windows/review-windows.css",
+  },
+  {
+    "digest": "56688908acfac648c8bc927038bffb172ee8fc18954cd08c0ec148026db67895",
+    "file": "board-windows/transfer.html",
+  },
+  {
+    "digest": "a1868aa341c8ea86e6abab94146d7205b96e956db737c1d6eac036484213a24d",
+    "file": "board-windows/wb-catalog.html",
+  },
+  {
+    "digest": "993452f01b05cb7bc93ffdcfe42829457147497b4765d6c568227fd3801dd899",
+    "file": "board-windows/wb-gaps.html",
+  },
+  {
+    "digest": "9e46b09e053ca3645965576fff41b0813d3bb920f911f7eef053e36c4157ed22",
+    "file": "board-windows/wb-role.html",
+  },
+  {
+    "digest": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345",
+    "file": "career-map-action/Inter-LICENSE.txt",
+  },
+  {
+    "digest": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+    "file": "career-map-action/inter-400.woff2",
+  },
+  {
+    "digest": "f3779f1efccc4bdcdf9c0a02ab95bf6bd092ed09c48c08cedc725889edd1d19f",
+    "file": "career-map-action/inter-500.woff2",
+  },
+  {
+    "digest": "f9a06e79cd3a2a20951c0f0e28f66dd0e6d3fda73911d640a2125c8fcb78f21a",
+    "file": "career-map-action/inter-600.woff2",
+  },
+  {
+    "digest": "6e1076636168ae2286ed3cf15aa56668ee766e55071760fca66452a46de2551a",
+    "file": "combined.webp",
+  },
+  {
+    "digest": "505f2dc37fdd116f01866bf85d502a9273019e2b5cdd32177e8367c52be1eae9",
+    "file": "draft-counties.svg",
+  },
+  {
+    "digest": "884e8ee1bff2e8ed787dbdf3e804f3249f91bf76d1b1109369b2a55973388c25",
+    "file": "early-tree.webp",
+  },
+  {
+    "digest": "8d5e326c980daa675dedbf2aeda85dfe489c8fb840600f895b8aeb67824db275",
+    "file": "handoff-industries-1280.webp",
+  },
+  {
+    "digest": "e83449e8edae389eef0be10711fd2ec6529634cbe3b056008e8eb5f95c22bd56",
+    "file": "live-home/julius.svg",
+  },
+  {
+    "digest": "0ea8d86262163053587b8e28b5173647b2842d82228ce370c2c699d69607508d",
+    "file": "review-county.mp4",
+  },
+  {
+    "digest": "a69ae89e758b753a3981f20b1f13faca50f1058c7a1766bfa15f69139d8c1484",
+    "file": "review-county.webp",
+  },
+  {
+    "digest": "f710f6e398950ed5ccc65c79be14b6b97843e44e6b28a1ac3d627520c4843a53",
+    "file": "review-job-titles.mp4",
+  },
+  {
+    "digest": "6674cc8271c091d079752eaa55f7c0b9c73e8af8e1059f2406160df6e2decd1e",
+    "file": "review-job-titles.webp",
+  },
+  {
+    "digest": "5447fb5c67227f2c274eb720998fb8d585e46a39d8b4f6df42685948b2e56674",
+    "file": "review-map-transition.mp4",
+  },
+  {
+    "digest": "a59373676f1e8680dd142910d60ffc75830215211d4f3864949c33794a12134a",
+    "file": "review-map-transition.webp",
+  },
+  {
+    "digest": "bc935606565a63218e01d0fed69c9c0750ee172a1b9f99dd33ee4746b80780e7",
+    "file": "solution-rows.webp",
+  },
+]
+`;

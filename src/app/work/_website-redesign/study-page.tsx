@@ -1,33 +1,28 @@
-import Link from "next/link";
 import { ProjectWorkJump } from "@/components/project-work-jump";
 import { getPublishedProjects } from "@/lib/content";
 import type { ReactNode } from "react";
-import { JuliusCoverFace } from "@/components/myles-97/julius-cover-art";
+import Image from "next/image";
+import Link from "next/link";
 import { ReaderShell } from "@/components/myles-97/reader-shell";
 import { ProjectOpeningFacts } from "@/components/project-opening-facts";
 import { ProjectToc } from "@/components/project-toc";
-import { SizedExhibit } from "../julius-reader";
-import type { Exhibit, ExhibitItem } from "../julius-study-types";
 import { readImageDimensions } from "@/lib/content";
-import { navigationOriginals, websiteMeta, websiteSources as sources } from "./study";
-import LiveCareer from "./live-career";
 import LiveArchitecture from "./live-architecture";
-import { LiveHomeChapter, LiveHomeCover } from "./live-home";
+import { IndustryCards } from "./draft-exhibits";
 import { BoardWindows } from "./board-windows";
+import { navigationOriginals, websiteMeta } from "./study";
+import { LiveHomeChapter } from "./live-home";
 import { TransitionFilm } from "./transition-film";
-import { HomeDirections, IndustryDirections, HandoffPages } from "./design-comparisons";
-import { ActionInContext } from "./career-map-action";
+import { HandoffPages, HomeDirections, OriginalPage } from "./design-comparisons";
 import "./website-reader.css";
 
 
-
 const chapters = [
-  { id: "career-map", title: "Career Map gets its own page", stage: "Prototyping" },
-  { id: "architecture", title: "From datasets to audiences", stage: "Information architecture" },
-  { id: "workforce-boards", title: "Three tools for workforce boards", stage: "Product illustration" },
-  { id: "homepages", title: "Following one job through the homepage", stage: "Motion design" },
-  { id: "industries", title: "The Industries grid", stage: "Design exploration" },
-  { id: "handoff", title: "The November handoff", stage: "Delivery" },
+  { id: "architecture", title: "Who the site was for", stage: "Site planning" },
+  { id: "homepages", title: "Two ways to open the homepage", stage: "Design exploration" },
+  { id: "combined-home-title", title: "Following a pipefitter into Wake County", stage: "Motion design" },
+  { id: "workforce-boards", title: "What a workforce board could do with the data", stage: "Product illustration" },
+  { id: "handoff", title: "From one job to the Industries page", stage: "November handoff" },
 ] as const;
 
 function Chapter({ index, lead, children }: { index: number; lead: string; children: ReactNode }) {
@@ -38,33 +33,11 @@ function Chapter({ index, lead, children }: { index: number; lead: string; child
         <span className="project-chapter-stage">{chapter.stage}</span>
         <span className="project-chapter-count">{index + 1} of {chapters.length}</span>
       </p>
-      <h2 id={chapter.id} className="project-chapter-title">{chapter.title}</h2>
+      <h2 tabIndex={-1} id={chapter.id} className="project-chapter-title">{chapter.title}</h2>
       <p className="jw-chapter-lead">{lead}</p>
     </header>
     {children}
   </article>;
-}
-
-function Records({ label, children }: { label: string; children: ReactNode }) {
-  return <details className="jw-records"><summary>{label}</summary><div className="jw-records-body">{children}</div></details>;
-}
-
-function ComparisonItems({ exhibit }: { exhibit: Exhibit }) {
-  if (exhibit.kind !== "compare") return null;
-  return <div className="jw-record-plates">{exhibit.items.map(item => <Plate key={item.label} item={item} />)}</div>;
-}
-
-function Plate({ item }: { item: ExhibitItem }) {
-  return <SizedExhibit exhibit={{ ...item, kind: "image", title: item.label }} />;
-}
-
-function PageThumbnail({ href, src, title, detail }: { href: string; src: string; title: string; detail: string }) {
-  return <a className="jw-page-thumbnail" href={href}>
-    {/* The actual page crop is a visual identifier; the label names its destination. */}
-    {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src={"/projects/julius-website/" + src + ".webp"} alt="" width="90" height="60" />
-    <span><small>{detail}</small><strong>{title}</strong></span><span aria-hidden="true" className="jw-jump-arrow">↓</span>
-  </a>;
 }
 
 export default async function JuliusWebsitePage() {
@@ -79,64 +52,47 @@ export default async function JuliusWebsitePage() {
           <p className="jw-eyebrow">Julius Education <span> / </span> August to November 2026</p>
           <h1 id="project-title" className="project-hero-title">{websiteMeta.title}</h1>
         </div>
-        <p className="jw-opening-lede" id="project-context">People knew Julius for Career Map, which shows where a job can lead. The team wanted buyers to see how the same labor market data powered its other tools.</p>
+        <p className="jw-opening-lede" id="project-context">People knew Julius for Career Map, which shows where a job can lead. I designed and built a website to show buyers what else Julius could tell them from job postings. On the homepage, I followed one job, pipefitter, all the way to the employers hiring in Wake County, North Carolina.</p>
       </div>
-      <div className="jw-cover-art" data-project-enter-cover><JuliusCoverFace project="julius-website" animated /></div>
+      <div className="jw-cover-art"><Image unoptimized loading="eager" src="/projects/julius-website/combined.webp" alt="The combined Julius homepage opens with a field of dots beside the headline about jobs, skills, and career paths." width={1200} height={612} style={{ display: "block", width: "100%", height: "auto" }} /></div>
       <ProjectOpeningFacts
-        role="Product design intern. I took the site from rough wireframes to roughly 14 high-fidelity page designs, including alternates, and built it in React with Claude Code."
+        role="Product design intern. I took the site from rough wireframes to high-fidelity designs for the homepage, product pages, and audience pages, and built it in React with Claude Code."
         team="I reviewed the wireframes with Alexis Li, our senior designer, before showing them to the VPs."
-        goal="Help buyers find the Julius tools that fit their work."
-        outcome="By November, I’d built a working website the team could take to the co-CEOs for review. The Workforce Boards page gave them a template for four more audience pages."
-        proof={{ label: "Try Career Map", href: "#career-map-walkthrough" }}
+        goal="Help buyers follow one job from a broad category to a local hiring example."
+        outcome="By November, I’d built a working website the team could take to the co-CEOs for review. Workforce Boards gave them a template for four more audience pages."
+        proof={{ label: "Compare the homepage drafts", href: "#homepages" }}
       />
-      <nav className="jw-other-pages" aria-label="Pages from the redesign">
-        <PageThumbnail href="#career-map" src="role-phone" title="Career Map" detail="Product page" />
-        <PageThumbnail href="#workforce-boards" src="training-phone" title="Workforce Boards" detail="Audience page" />
-        <PageThumbnail href="#industries" src="grid" title="Industries" detail="Sector coverage" />
-      </nav>
     </header>
     <div className="case-book">
       <aside className="book-index" aria-label="Chapter index"><ProjectToc sections={chapters} /></aside>
       <div className="book-pages">
-        <Chapter index={0} lead="In my first wireframe, Career Map was just a gray box on the career navigation page. It was one of the products people already knew Julius for, and I wanted to give them a chance to see how it worked. I gave it a page of its own and built a four-step walkthrough around the Electrical Apprentice role.">
-          <ComparisonItems exhibit={sources.process} />
-          <p className="jw-after">On the homepage, each dot stood for a job. I kept that idea going in Career Map so you could recognize the same job data and follow a line from the apprentice’s dot to Journey Electrician.</p>
-          <LiveCareer />
-          <p className="jw-after">I stopped the guided scroll once the apprentice reached Journey Electrician. From there, someone could skip straight to the county or industry example that interested them. I had government buyers in mind, so I made sure you could choose a step with motion turned off.</p>
-          <p className="jw-after" id="motion-kit">I built a motion kit for the rest of the site, too. Section reveals, hero entrances, product previews, and button presses could use the same <Link href="/work/julius-design-system#shared-timing">three timing tokens</Link>.</p>
-        </Chapter>
-        <Chapter index={1} lead="The team wanted buyers to understand the labor market data behind Career Map, so my first site plan gave each dataset its own page. In October, the VPs asked me to organize Solutions by audience. Career Map kept its own page under Platform. Workforce Boards was one of five pages in the new Solutions menu.">
+        <Chapter index={0} lead="My first plan gave each type of data its own page. If you already knew you wanted salary data, you could go straight there. In October, the VPs asked me to organize Solutions around the people buying it. A workforce board would have its own page, alongside pages for four other audiences.">
           <LiveArchitecture originals={menus} />
-          <div className="jw-film-note">
-            <h3 id="editing-sales-copy">Editing the sales copy</h3>
-            <p>Some of the sales copy sounded like something you’d say on a call. Once I put it in the wireframes, Alexis and I could see where a heading felt awkward or a paragraph took up half the screen. When we had two names for the same tool internally, I went back to the sales-call transcripts to see what customers called it.</p>
-          </div>
+          <p className="jw-after">That left a different job for the homepage. Before anyone picked a product or an audience page, I wanted them to see what Julius could tell them about one job.</p>
         </Chapter>
-        <Chapter index={2} lead="The sales team’s copy started with local hiring, then moved into career guidance and training. I used that order for the page and drew each tool from its actual product screen to ground the narrative in something tangible. For the Training Catalog, I kept the program names, providers, and lengths so a counselor could compare two options.">
-          <BoardWindows />
-          <Records label="Screens from the Workforce Boards page"><ComparisonItems exhibit={sources.boards} /></Records>
-        </Chapter>
-        <Chapter index={3} lead="Home A opened with five jobs that share one federal code. Home B led with county and regional hiring data. When the VP saw Home B, he wanted us to lead with how Julius breaks down broad job codes. Hiring managers can filter the data by the specific roles they’re hiring for. I brought Home A’s animation back into the hero and kept Home B’s county map further down the page.">
+        <Chapter index={1} lead="Say you want to know who’s hiring pipefitters in Wake County. In federal labor data, pipefitters share a job code with plumbers and steamfitters. The annual openings figure counts jobs across that whole group. On the homepage, you could pick out Pipefitter and follow that job into Wake County.">
           <HomeDirections />
-          <section aria-labelledby="combined-home-title" className="jw-combined-home">
-            <h3 id="combined-home-title">The combined homepage</h3>
-            <div className="jw-home-sequence">
-              <LiveHomeCover />
-              <LiveHomeChapter />
-            </div>
+          <p className="jw-after">Home A opened with the jobs inside that federal code. Home B opened with local hiring. When the VP saw Home B, he wanted us to lead with what Julius could tell you about a specific job. I kept the opening animation from Home A and moved Home B’s county map further down the page.</p>
+        </Chapter>
+        <Chapter index={2} lead="I used the same five job titles in the opening animation and the slider. The animation puts them under one code. Moving the divider lets you pick out Pipefitter before you see it again on the map.">
+            <LiveHomeChapter />
             <div className="jw-film-spread">
               <div className="jw-film-note"><h4>From the slider to Wake County</h4><p>I carried Pipefitter from the slider into the map so you could pick out one job from the federal code, then see who was hiring for it in Wake County.</p></div>
               <TransitionFilm />
             </div>
-          </section>
+            <p className="jw-after">When I showed the earlier drafts to the team, I could see where people started scrolling faster. With the combined version, they stayed with the pipefitter example all the way to Wake County. My sense was that it was easier to follow what Julius did once they could see where that one job led.</p>
         </Chapter>
-        <Chapter index={4} lead="The team wanted the Industries page to show the range of sectors Julius covered and how that list kept growing. I started with a galaxy of jobs, tried an index, and landed on a grid of expandable sector cards.">
-          <IndustryDirections />
+        <Chapter index={3} lead="On the homepage, the example ended once you could see who was hiring. For the Workforce Boards page, the sales team’s copy went a step further. It started with local hiring, then moved into career guidance and training. I used that order for the page and drew each tool from its actual product screen.">
+          <BoardWindows />
+          <p className="jw-after">Workforce Boards became the template for the other four audience pages.</p>
         </Chapter>
-        <Chapter index={5} lead="In November I handed over a working site the team could take to the co-CEOs. They could click through the homepage, explore the product pages, read a customer story, and try the demo request. Of the five audience pages, I’d finished Workforce Boards. It gave the team a template for the other four.">
+        <Chapter index={4} lead="Following a pipefitter through the homepage gave buyers one job to get to know. Someone working in healthcare still needed to see where their work fit. The team wanted the Industries page to show how many sectors Julius already covered.">
+          <div className="jw-comparison" id="industries"><IndustryCards /><OriginalPage page="industries"/></div>
+          <p className="jw-after">My first design put all the jobs in a galaxy. You could see the scale, but it was easy to miss that each dot opened a role. A list made the roles easier to find, though fewer sectors fit on screen. With the grid, a buyer could spot Healthcare and open the card to see jobs like Medical Assistant.</p>
+          <p className="jw-after">By November I’d also built the Solutions hub, the product pages, and All modules, a directory where buyers could explore the tools. These are three of the pages the team could explore in the handoff.</p>
           <HandoffPages />
-          <ActionInContext />
-          <p className="jw-after">The data team’s notes for How Our Data Works arrived as my internship was ending. I would’ve liked to follow one job posting from the raw data into Career Map on that page.</p>
+          <p className="jw-after">The handoff also included the customer stories library with two stories, the Sources page, and the demo request form. I gave the team a working site they could click through with the co-CEOs.</p>
+          <p className="jw-after" id="motion-kit">I built a motion kit for the rest of the site, too. Section reveals, hero entrances, product previews, and button presses could use the same <Link href="/work/julius-design-system#shared-timing">three timing tokens</Link>.</p>
         </Chapter>
       </div>
     </div>
