@@ -17,21 +17,11 @@ describe("Myles 98 not-found treatment", () => {
     );
   });
 
-  it("settles the already-visible dialog once in 250ms", () => {
+  it("animates only the lens, once, when the visitor permits motion", () => {
     expect(secondaryStyles).toMatch(
-      /@keyframes myles97-error-dialog-settle\s*\{[\s\S]*?(?:from|0%)\s*\{[\s\S]*?opacity:\s*1;[\s\S]*?transform:\s*translateY\(8px\) scale\(0\.98\);/,
+      /@media \(prefers-reduced-motion: no-preference\)\s*\{\s*\.myles97-file-sprite::after\s*\{\s*animation: myles97-file-search [^;]+ 1;/,
     );
-    expect(secondaryStyles).toMatch(
-      /@media \(prefers-reduced-motion:\s*no-preference\)\s*\{[\s\S]*?\.myles97-system-dialog\s*\{[\s\S]*?animation:\s*myles97-error-dialog-settle 250ms cubic-bezier\(0\.23, 1, 0\.32, 1\)\s+both;/,
-    );
-    expect(secondaryStyles).not.toMatch(
-      /myles97-error-dialog-settle[^;\n]*(?:infinite|iteration-count)/,
-    );
-  });
-
-  it("uses a fully static dialog when reduced motion is requested", () => {
-    expect(secondaryStyles).toMatch(
-      /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*?\.myles97-system-dialog\s*\{[\s\S]*?animation:\s*none;[\s\S]*?opacity:\s*1;[\s\S]*?transform:\s*none;/,
-    );
+    expect(secondaryStyles.match(/animation: myles97-file-search/g)).toHaveLength(1);
+    expect(secondaryStyles).not.toContain("myles97-error-dialog-settle");
   });
 });

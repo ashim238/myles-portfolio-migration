@@ -40,6 +40,17 @@ const nextConfig: NextConfig = {
   // The default bottom-left Next indicator overlaps this app's fixed Start
   // button during local review. Errors still surface in the development UI.
   devIndicators: false,
+  async rewrites() {
+    return {
+      beforeFiles: [],
+      afterFiles: [],
+      fallback: [{
+        source: "/:reviewKey/website-redesign",
+        has: [{ type: "header", key: "x-myles-website-review", value: "1" }],
+        destination: "/review/website-redesign/:reviewKey",
+      }],
+    };
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },
