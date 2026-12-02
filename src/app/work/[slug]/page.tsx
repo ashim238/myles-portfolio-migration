@@ -18,6 +18,10 @@ function slugify(text: string): string {
 
 type Params = { slug: string };
 
+// The markdown catalog is bundled with the build. A slug outside that catalog
+// should get the prerendered 404 document on the initial request.
+export const dynamicParams = false;
+
 const dedicatedProjectSlugs = new Set<string>([
   "julius-design-system",
   "fresh-greens",

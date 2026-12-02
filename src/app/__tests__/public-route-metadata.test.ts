@@ -165,7 +165,7 @@ describe("public route metadata", () => {
   it("gives unknown routes real Myles 98 recovery actions", () => {
     render(createElement(NotFound));
 
-    expect(screen.getByRole("heading", { level: 1, name: "Page not found" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "404. Page not found" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Return to Desktop" })).toHaveAttribute(
       "href",
       "/",

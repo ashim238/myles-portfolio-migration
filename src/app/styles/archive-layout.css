@@ -264,9 +264,6 @@
 .now-playing-program .now-playing-heading h2 { font: 500 clamp(23px,3vw,34px)/1 var(--m97-reader-font); }
 .now-playing-program .now-playing-equalizer i { background: #9fdfcb; }
 .now-playing-program .now-playing-rotation { border-top: 1px solid #898e81; padding-top: 8px; }
-.myles97-error-shell .myles97-system-dialog { width: min(92vw,30rem); }
-.myles97-error-shell .myles97-system-dialog-body { align-items: start; }
-.myles97-error-shell .myles97-system-dialog-mark { color: #644021; background: #f5d86a; border: 1px solid #96772c; }
 @media (max-width:480px) {
   .myles98-system-document .about-aside { padding: 16px; }
   .myles98-system-document .about-aside .address-portrait { width: 64px; height: 64px; }

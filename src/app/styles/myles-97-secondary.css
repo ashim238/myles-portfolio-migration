@@ -442,101 +442,111 @@
 }
 
 .myles97-system-dialog {
-  position: relative;
-  z-index: 1;
-  width: min(520px, 100%);
-  border: 2px solid var(--m97-ink);
+  width: min(100%, 32rem);
+  min-width: 0;
+  padding: 4px;
   background: var(--m97-chrome);
-  box-shadow: 6px 7px 0 rgb(17 17 17 / 28%);
-}
-
-@keyframes myles97-error-dialog-settle {
-  from {
-    opacity: 1;
-    transform: translateY(8px) scale(0.98);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
+  box-shadow: var(--m97-bevel-raised), 5px 6px 0 rgb(9 34 40 / 36%);
 }
 
 .myles97-system-dialog-titlebar {
   display: flex;
-  min-height: 40px;
   align-items: center;
   gap: 8px;
-  padding: 7px 10px;
-  background: var(--m97-active);
+  min-height: 32px;
+  padding: 5px 9px;
+  background: var(--m98-title-surface);
   color: #fff;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.myles97-file-scan {
+  display: grid;
+  place-items: center;
+  margin: 10px 10px 0;
+  padding: 12px 0;
+  background-color: #e0e8d7;
+  background-image: radial-gradient(#a8bcae 0.8px, transparent 0.8px);
+  background-size: 8px 8px;
+  box-shadow: var(--m97-bevel-recessed);
+}
+
+.myles97-file-sprite,
+.myles97-file-sprite::after {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  image-rendering: pixelated;
+}
+
+.myles97-file-sprite {
+  width: 360px;
+  aspect-ratio: 120 / 54;
+  background-image: url("/missing-file/file-search.png");
+}
+
+.myles97-file-sprite::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background-image: url("/missing-file/search-lens.png");
 }
 
 .myles97-system-dialog-body {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 18px;
-  padding: 24px;
-  background: #fff;
-}
-
-.myles97-system-dialog-body :is(h1, p) {
-  margin: 0;
+  padding: 22px 22px 16px;
 }
 
 .myles97-system-dialog-body h1 {
-  margin: 4px 0 8px;
-  font-size: 28px;
-  line-height: 1.05;
+  margin: 0 0 8px;
+  color: var(--m97-ink);
+  font: 700 clamp(1.5rem, 4vw, 1.875rem)/1.1 var(--m97-ui-font);
+  letter-spacing: -0.04em;
 }
 
-.myles97-system-dialog-body > div:last-child > p:last-child {
-  max-width: 44ch;
-  font-size: 13px;
+.myles97-system-dialog-body p {
+  max-width: 40ch;
+  margin: 0;
+  color: #303635;
+  font-size: 1rem;
   line-height: 1.5;
-}
-
-.myles97-system-dialog-mark {
-  display: grid;
-  width: 72px;
-  height: 72px;
-  place-items: center;
-  border: 2px solid var(--m97-ink);
-  background: var(--m97-signal);
-  font-size: 21px;
-  font-weight: 800;
 }
 
 .myles97-system-dialog-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 10px;
-  padding: 12px;
-  border-top: 1px solid #777;
+  align-items: center;
+  gap: 4px 16px;
+  margin: 0 22px;
+  padding: 0 0 18px;
 }
 
 .myles97-system-dialog-actions a {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  justify-content: center;
-  padding: 8px 12px;
-  border: 1px solid var(--m97-ink);
-  background: #e2e2e2;
-  color: var(--m97-ink);
+  gap: 8px;
+  font: 400 14px/1.3 var(--m97-ui-font);
+}
+
+.myles97-system-dialog-actions .reader-control {
+  padding: 8px 16px;
   font-weight: 700;
-  text-decoration: none;
-  box-shadow: 1px 1px 0 var(--m97-ink);
 }
 
-.myles97-system-dialog-actions a:first-child {
-  background: var(--m97-signal);
+.myles97-system-dialog-actions a:last-child {
+  color: #26352f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.myles97-error-shell :is(a, button):focus-visible {
-  outline: 3px solid var(--m97-signal);
+.myles97-error-shell .myles97-system-dialog-actions a:focus-visible {
+  outline: 3px solid #14245d;
   outline-offset: 3px;
+}
+
+body:has(.myles97-error-shell) .mobile-nav {
+  display: none;
 }
 
 @media (max-width: 1080px) {
@@ -550,19 +560,19 @@
   }
 }
 
-@media (max-width: 640px) {
-  .myles97-system-dialog-body {
-    grid-template-columns: 1fr;
-  }
+@media (max-width: 440px) {
+  .myles97-error-shell { padding: 16px; }
+  .myles97-file-sprite { width: min(240px, 100%); }
+  .myles97-system-dialog-body { padding: 18px 14px 12px; }
+  .myles97-system-dialog-actions { margin-inline: 14px; }
+}
 
-  .myles97-system-dialog-mark {
-    width: 60px;
-    height: 60px;
-  }
-
-  .myles97-system-dialog-actions {
-    display: grid;
-  }
+@media (orientation: landscape) and (max-height: 440px) {
+  .myles97-error-shell { padding: 8px 16px; }
+  .myles97-file-scan { margin-top: 6px; padding: 4px 0; }
+  .myles97-file-sprite { width: min(240px, 100%); }
+  .myles97-system-dialog-body { padding-block: 10px; }
+  .myles97-system-dialog-actions { padding-bottom: 8px; }
 }
 
 @media (forced-colors: active) {
@@ -577,7 +587,6 @@
   .myles97-system-dialog,
   .myles97-system-dialog-titlebar,
   .myles97-system-dialog-body,
-  .myles97-system-dialog-mark,
   .myles97-system-dialog-actions a {
     border-color: CanvasText;
     background: Canvas;
@@ -588,21 +597,34 @@
   .myles97-system-dialog-titlebar,
   .myles97-reminders-widget-title,
   .myles97-reminders-program li label:hover,
-  .myles97-reminders-program li label:focus-within,
-  .myles97-system-dialog-actions a:first-child {
+  .myles97-reminders-program li label:focus-within {
     background: Highlight;
     color: HighlightText;
   }
 
+  .myles97-system-dialog {
+    border: 1px solid CanvasText;
+  }
+
+  .myles97-error-shell .myles97-system-dialog-actions a:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .myles97-file-scan,
   .myles97-error-shell::before {
     display: none;
   }
 }
 
+@keyframes myles97-file-search {
+  0%, 15% { transform: translate(-12%, 4%); }
+  55%, 68% { transform: translate(7%, -3%); }
+  100% { transform: none; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .myles97-system-dialog {
-    animation: myles97-error-dialog-settle 250ms cubic-bezier(0.23, 1, 0.32, 1)
-      both;
+  .myles97-file-sprite::after {
+    animation: myles97-file-search 1000ms steps(6, end) 1;
   }
 }
 
@@ -611,11 +633,5 @@
   .myles97-reminders-widget {
     transform: none;
     transition: none;
-  }
-
-  .myles97-system-dialog {
-    animation: none;
-    opacity: 1;
-    transform: none;
   }
 }
