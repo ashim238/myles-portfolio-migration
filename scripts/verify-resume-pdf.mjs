@@ -10,6 +10,7 @@ import { pathToFileURL } from "node:url";
 const MAX_PDF_BYTES = 1024 * 1024;
 
 const STALE_CLAIMS = [
+  "Aug 2026 - Present",
   "78%",
   "preferred neighborhood-led",
   "generic top-ten",
@@ -24,7 +25,7 @@ const ORDER_SENTINELS = [
   "PROFESSIONAL SUMMARY",
   "WORK EXPERIENCE",
   "Julius Education",
-  "Aug 2026 - Present",
+  "Aug 2026 - Nov 2026",
   "Universal Music Group",
   "Aug 2023 - Aug 2024",
   "PROJECTS",

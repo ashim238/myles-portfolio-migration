@@ -50,7 +50,7 @@ function ResumePreview() {
   return (
     <div className="myles97-secondary-program program-file-card">
       <Myles97Icon name="resume" size={64} variant="color" className="program-file-sprite" />
-      <p className="myles97-eyebrow">Résumé · updated October 2026</p>
+      <p className="myles97-eyebrow">Résumé · updated December 2026</p>
       <h2>{siteConfig.name}</h2>
       <p>
         Product designer with an MFA from Parsons and a creative-strategy

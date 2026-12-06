@@ -2,7 +2,7 @@ import { PortfolioEndcap } from "@/components/portfolio-endcap";
 import { SystemDocumentShell } from "@/components/myles-97/system-document-shell";
 import { createRouteMetadata, siteConfig } from "@/lib/site-config";
 
-const RESUME_UPDATED = "October 2026";
+const RESUME_UPDATED = "December 2026";
 
 type ResumeRole = {
   role: string;
@@ -50,11 +50,11 @@ const EXPERIENCE: ResumeRole[] = [
   {
     role: "Product Design Intern",
     org: "Julius Education",
-    dates: "Aug 2026 – Present",
+    dates: "Aug 2026 – Nov 2026",
     bullets: [
-      "Building Julius's corporate website page by page, including product-suite pages, using stakeholder feedback to shape a unified public-facing direction.",
-      "Building design-system components across Julius's dark-themed site and lighter, data-heavy products, refining geometry and corner treatments while establishing Storybook, Chromatic, and GitHub CI checks on each PR.",
-      "Supporting Career Map with mobile breakpoints and accessibility review, and developing a Claude skill to check future maps against accessibility requirements before release.",
+      "Built the corporate website in React and designed 10 pages for the redesign, using stakeholder feedback to refine the public-facing direction.",
+      "Audited nine product families and extended the code-first design system, delivering two releases and 22 working component examples. Built a review tool and added Storybook, Chromatic, and CI checks.",
+      "Fixed keyboard and screen reader issues on a client Career Map and built a Claude plugin to repeat accessibility checks. Prepared the design system documentation site for handoff.",
     ],
   },
   {

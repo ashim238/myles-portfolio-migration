@@ -12,8 +12,16 @@ describe("resume source", () => {
       "src/components/myles-97/secondary-programs.tsx",
     );
 
-    expect(page).toContain('RESUME_UPDATED = "October 2026"');
-    expect(desktopProgram).toContain("Résumé · updated October 2026");
+    expect(page).toContain('RESUME_UPDATED = "December 2026"');
+    expect(desktopProgram).toContain("Résumé · updated December 2026");
+  });
+
+  it("records the completed Julius internship and verified deliverables", () => {
+    const page = readSource("src/app/resume/page.tsx");
+    expect(page).toContain("Aug 2026 – Nov 2026");
+    expect(page).not.toContain("Aug 2026 – Present");
+    expect(page).toContain("22 working component examples");
+    expect(page).toContain("two releases");
   });
 
   it("publishes the canonical privacy-safe resume artifact and download action", () => {
