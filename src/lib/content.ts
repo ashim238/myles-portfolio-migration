@@ -328,6 +328,24 @@ export const playEntries: PlayEntry[] = [
     ],
   },
   {
+    slug: "nom-noms",
+    title: "Nom Noms",
+    hook:
+      "I wanted kids to learn about foods from different cultures by cooking with toys they could hold. Ghanaian red stew was the first dish I tried.",
+    exploration:
+      "A child would cut a toy tomato and see it split on screen. When the beef browned in the pan, they’d put down the raw beef toy and pick up the cooked one to add it to the stew.",
+    question:
+      "How could play cooking help kids learn about foods from different cultures?",
+    medium: "Cooking game with toy ingredients",
+    state: "archived",
+    whatChanged:
+      "I made the toy, modeled the ingredients in Blender, and painted their textures on my iPad. I started a Unity prototype, then moved on to Fresh Greens before I connected the toy to the game.",
+    updated: "December 2026",
+    tags: ["Game design", "Physical play", "3D modeling"],
+    context: "Game concept and original food artwork by Myles Ashitey",
+    embedPath: "/play/nom-noms/index.html",
+  },
+  {
     slug: "sukunas-finger",
     title: "Sukuna's finger",
     hook:

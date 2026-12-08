@@ -54,7 +54,7 @@ export function StudioDesk({ children, direction, sceneId = defaultSceneId, powe
     ...glassVariables(projection.pocket, 0.5, "pocket"),
     "--desk-signal": `url("${scene.path}/${scene.signal}")`,
   };
-  if (sceneId === "light-table" && powerControlId) {
+  if (sceneId === "light-table") {
     for (const camera of ["wide", "pocket"] as const) {
       const [x, y] = lightTablePower[camera];
       geometry[`--${camera}-power-x`] = `${x * 100}%`;
@@ -70,6 +70,12 @@ export function StudioDesk({ children, direction, sceneId = defaultSceneId, powe
             <img src={`${scene.path}/wide.webp`} alt="" width="2304" height="1440" fetchPriority="high" />
           </picture>
           {ambient && <LightTablePaper />}
+          {sceneId === "light-table" && (
+            <picture className="desk-power-feedback">
+              <source media={PORTRAIT_DESK_QUERY} srcSet={`${scene.path}/power-on-pocket.webp`} width={54} height={40} />
+              <img src={`${scene.path}/power-on-wide.webp`} alt="" width={120} height={64} />
+            </picture>
+          )}
           {sceneId === "light-table" && powerControlId && (
             <label className="desk-power-target" htmlFor={powerControlId} />
           )}

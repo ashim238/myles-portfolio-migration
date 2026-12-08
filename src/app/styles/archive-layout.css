@@ -402,6 +402,7 @@
 .parts-file[data-sample="loom"] { --tab-stock:#a3bd9b; }
 .parts-file[data-sample="myles-is-stressed"] { --tab-stock:#d7c285; }
 .parts-swatch { display:block; width:100%; aspect-ratio:1.58; background-position:center; background-size:cover; border:1px solid #969a8a; }
+[data-sample="nom-noms"] .parts-swatch { background-image:url("/play/samples/nom-noms.webp"); }
 [data-sample="igor"] .parts-swatch { background-image:url("/play/samples/igor.webp"); }
 [data-sample="sukunas-finger"] .parts-swatch { background-image:url("/play/samples/sukunas-finger.webp"); }
 [data-sample="loom"] .parts-swatch { background-image:url("/play/samples/loom.webp"); }
@@ -420,7 +421,7 @@
 }
 [data-m97-motion=reduce] .parts-file { transition:none; transform:none; }
 @container (min-width: 770px) {
-  .parts-shelf { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .parts-shelf { grid-template-columns:repeat(auto-fit,minmax(10.25rem,1fr)); }
 }
 @container (max-width: 485px) {
   .parts-shelf { grid-template-columns:1fr; gap:8px; padding:9px; }

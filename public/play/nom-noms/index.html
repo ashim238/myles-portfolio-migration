@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nom Noms · Loose Parts</title>
+<style>
+@font-face{font-family:Mona;src:url('Mona.woff2') format('woff2');font-weight:200 1000;font-stretch:75% 125%;font-display:swap}
+:root{color-scheme:light;--paper:#f8f6ee;--ink:#242e26;--green:#2e513c;--rule:#c7c7b9}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.45 Mona,Arial,sans-serif}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #276abb;outline-offset:3px}button:disabled{cursor:default}main{max-width:1032px;margin:0 auto;padding:clamp(18px,4vh,44px) clamp(14px,3.9vw,52px) 30px}.back{font-size:12px;text-underline-offset:3px;color:#50614f;min-height:24px;display:inline-flex;align-items:center;gap:7px}.head{display:grid;grid-template-columns:4fr 6fr;align-items:end;gap:28px;margin:15px 0 22px}.head h1{font:400 clamp(50px,7vw,85px)/.92 Georgia,serif;letter-spacing:-.069em;margin:0;color:#254533}.lead{font:clamp(17px,1.8vw,20px)/1.38 Georgia,serif;margin:0;max-width:45ch}.study{margin:0;border:1px solid #a8ad9e;background:#f4f2e8}.screen{position:relative;overflow:hidden;aspect-ratio:2 / 1;isolation:isolate;background:#c8c2b3}.screen img,.screen video,.screen canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}.screen img{z-index:0}.screen video{z-index:1;opacity:0}.screen video.visible{opacity:1}.screen canvas{z-index:2;opacity:0;pointer-events:none;transition:opacity 160ms ease-out}.screen canvas.cover{transition:none;opacity:1}.bar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 17px;min-height:77px;border-top:1px solid #b2b3a5;background:#fcfaf2}.caption p{margin:0;font-size:14px;line-height:1.38;max-width:51ch}.caption h2{font:620 18px/1.25 Mona,Arial,sans-serif;letter-spacing:-.037em;margin:0 0 3px;color:#293c2d}.caption p{color:#4b5147}.controls{display:flex;gap:10px;align-items:center;flex-shrink:0}.primary{min-height:42px;border:1px solid var(--green);background:var(--green);color:#fff9e9;border-radius:4px;padding:8px 14px;font-weight:620;font-size:14px;line-height:1.15}.primary:after{content:' →';margin-left:5px}.primary:hover{background:#24442f}.motion{border:1px solid transparent;background:transparent;padding:8px 5px;font-size:12px;min-height:42px;color:#405443;display:flex;gap:6px;align-items:center}.motion:before{content:'Ⅱ';font-size:12px;font-weight:750}.motion.play:before{content:'▷'}.motion:hover{text-decoration:underline;text-underline-offset:3px}[hidden]{display:none!important}.note{font:12px/1.5 Mona,Arial,sans-serif;color:#596054;margin:8px 0 0}.about{border-top:1px solid var(--rule);margin-top:19px;padding-top:12px;font:15px/1.45 Georgia,serif;color:#3a4037}.about p{max-width:79ch;margin:0}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+@media(max-width:650px){main{padding-top:13px}.head{grid-template-columns:1fr;gap:9px;margin:9px 0 15px}.lead{font-size:16px;line-height:1.38}.head h1{font-size:49px}.bar{flex-wrap:wrap;gap:9px;padding:11px 12px;min-height:119px;align-content:center}.caption{flex:1 0 100%}.caption h2{font-size:17px}.caption p{font-size:13px}.controls{flex-direction:row-reverse;justify-content:flex-end}.primary,.motion{min-height:40px}.note{font-size:11px}.about{margin-top:14px;padding-top:10px;font-size:14px}.screen{aspect-ratio:1.87}.screen img,.screen video,.screen canvas{object-fit:cover}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+.about p+p{margin-top:.65em}.credits{margin-top:14px;font-size:13px;color:#485347;max-width:74ch}.credits summary{cursor:pointer;font-weight:600;padding:6px 0;width:fit-content}.credits p{margin:.5em 0}.credits a{text-underline-offset:2px}.credits summary:focus-visible{outline:3px solid #276abb;outline-offset:3px}</style><style>
+html.in-lab main { max-width:none; margin:0; padding:0 }
+.in-lab .back, .in-lab .head, .in-lab .about { display:none }
+.in-lab .study { border:0 }
+html.in-lab main { display:flow-root }
+.in-lab .credits { margin:8px 14px 12px }
+.in-lab .note { margin:9px 14px 12px }
+</style>
+<script>
+if (window.parent !== window) document.documentElement.classList.add('in-lab')
+</script></head><body><main><noscript><style>.controls{display:none}</style><p><a href="cooking-sequence.mp4">Watch the cooking sequence</a></p></noscript><a class="back" href="/play#nom-noms">← Loose Parts</a><header class="head"><h1>Nom Noms</h1><p class="lead">I wanted kids to learn about foods from different cultures by cooking with toys they could hold. Ghanaian red stew was the first dish I tried.</p></header>
+<figure class="study" aria-label="Interactive Blender study of the intended cooking game"><div class="screen" id="screen"><img id="still" src="ingredients.webp" alt="Tomato, onion, rice, and raw beef on four rotating stands"><canvas id="cover" width="896" height="448" aria-hidden="true"></canvas></div><figcaption class="bar"><div class="caption" aria-live="polite" aria-atomic="true"><h2 id="title">Ingredients</h2><p id="line">Tomato, onion, rice, and beef.</p></div><div class="controls"><button class="motion" id="motion" hidden>Pause</button><button class="primary" id="action">Cook the beef</button></div></figcaption></figure><p class="note">This animation uses my original food models and iPad paintings to show how I wanted the game to work.</p><div class="about"><p>A child would cut a toy tomato and see it split on screen. When the beef browned in the pan, they’d put down the raw beef toy and pick up the cooked one to add it to the stew.</p><p>I made the toy, modeled the ingredients in Blender, and painted their textures on my iPad. I started a Unity prototype, then moved on to Fresh Greens before I connected the toy to the game.</p></div><details class="credits"><summary>Art and model credits</summary><p>I designed Nom Noms, made the toy, modeled the food in Blender, and painted the textures on my iPad. For this portfolio version, I used Codex to refine the rice and blended tomato sauce, set up the scene, and animate the cooking sequence.</p><p>Frying pan by Wolfgang Wozniak (Ouren). Adapted the scale, rim, handle length, and iron finish. <a href="https://opengameart.org/content/frying-pan">Original skillet</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><p>Stove by Kenney, cropped to one burner. <a href="https://kenney.nl/assets/furniture-kit">Furniture Kit</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></p><p>Photography turntable by Igor Kirilyuk (3DLadnik). Scaled, recolored, duplicated, and animated for the ingredient display. <a href="https://pinshape.com/items/45934">Original model</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></details></main>
+<script>
+const assets={"clips":{"turn":{"mp4":"turn.mp4","webm":"turn.webm"},"heat":{"mp4":"heat.mp4","webm":"heat.webm"},"drop":{"mp4":"drop.mp4","webm":"drop.webm"}},"stills":{"ingredients":"ingredients.webp","start":"start.webp","pan":"pan.webp","searing":"searing.webp","ready":"ready.webp","above":"above.webp","done":"done.webp"}};
+const screenEl=document.querySelector('#screen'),still=document.querySelector('#still'),cover=document.querySelector('#cover'),motion=document.querySelector('#motion'),action=document.querySelector('#action'),title=document.querySelector('#title'),line=document.querySelector('#line');
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+const copy={
+ ingredients:['Ingredients','Tomato, onion, rice, and beef.','Cook the beef'],
+ cooking:['Cooking the beef','The child would hold the raw beef toy while it cooks on screen.',''],
+ pan:['Raw beef in the skillet','The child has the raw beef toy in hand.','Brown the beef'],
+ searing:['The beef turns over','The side that touched the skillet has browned.','Finish cooking'],
+ ready:['The beef has browned','The raw toy goes down. The cooked toy is next.','Pick up cooked beef'],
+ dropping:['Into the stew','The child has the cooked toy in hand.',''],
+ above:['Into the stew','The cooked piece is lifted from the pan.','Drop into the stew'],
+ done:['Ghanaian red stew','The beef lands in the blended tomato sauce beside the rice.','Play again']
+};
+const posters={ingredients:'ingredients',cooking:'start',pan:'pan',searing:'searing',ready:'ready',dropping:'ready',above:'above',done:'done'};
+const descriptions={ingredients:'Tomato, onion, rice, and raw beef on their display stands',start:'The raw beef leaves its rotating platform',pan:'The painted raw beef in the three-dimensional skillet above a glowing burner',searing:'The beef halfway through a turn, with a browned underside and pink marbling on the upper face',ready:'Cooked beef with browned sides and grill marks in the skillet',above:'The cooked piece moving above the red stew',done:'The beef in the tomato sauce beside painted rice, in the low-rim bowl'};
+let mode='ingredients',media=null,manual=reduced.matches,swapId=0,paused=false;
+function setCopy(key){
+ mode=key;const [name,words,button]=copy[key];title.textContent=name;line.textContent=words;action.textContent=button;action.hidden=!button;
+ const poster=posters[key];still.src=assets.stills[poster];still.alt=descriptions[poster];screenEl.dataset.phase=key;
+}
+function capture(){
+ if(!media||media.readyState<2||!media.classList.contains('visible')||manual)return false;
+ try{cover.getContext('2d').drawImage(media,0,0,cover.width,cover.height);cover.classList.add('cover');return true}catch{return false}
+}
+function stop(){
+ swapId++;
+ if(media){media.pause();media.removeAttribute('src');media.load();media.remove();media=null}
+ paused=false;motion.hidden=true;motion.classList.remove('play');
+}
+function focusAction(wasInControls){if(wasInControls&&!action.hidden)action.focus({preventScroll:true})}
+function stillState(key,focus){
+ stop();cover.classList.remove('cover');setCopy(key);focusAction(focus)
+}
+function manualFallback(key,focus){
+ manual=true;stillState(key==='cooking'?'pan':key==='dropping'?'above':key,focus)
+}
+function playClip(key,clip,focus){
+ const hasCover=capture();stop();const token=swapId;setCopy(key);
+ const v=document.createElement('video');media=v;v.muted=true;v.playsInline=true;v.loop=key==='ingredients';v.preload='auto';v.setAttribute('aria-hidden','true');screenEl.insertBefore(v,cover);
+ const format=v.canPlayType('video/mp4; codecs="avc1.42E01E"')?'mp4':'webm';let alternate=false;
+ const requestPlay=()=>{const p=v.play();if(p)p.catch(e=>{if(token===swapId&&e.name==='NotAllowedError')manualFallback(key,focus)})};
+ function begin(){motion.hidden=false;motion.textContent='Pause';motion.setAttribute('aria-label',key==='ingredients'?'Pause ingredient rotation':'Pause animation');motion.classList.remove('play');paused=false;
+ if(focus&&action.hidden)motion.focus({preventScroll:true});else if(focus)focusAction(true);
+ const reveal=()=>{if(token!==swapId)return;v.classList.add('visible');cover.classList.remove('cover')};
+ if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(reveal);else requestAnimationFrame(reveal)}
+ v.addEventListener('playing',begin,{once:true});
+ v.addEventListener('error',()=>{if(token!==swapId)return;if(!alternate){alternate=true;v.src=assets.clips[clip][format==='mp4'?'webm':'mp4'];requestPlay()}else manualFallback(key,focus)});
+ v.addEventListener('ended',()=>{if(token!==swapId||v.loop)return;const restore=document.activeElement===motion||document.activeElement===action;stillState(key==='cooking'?'ready':'done',restore)});
+ if(!hasCover)cover.classList.remove('cover');v.src=assets.clips[clip][format];requestPlay();
+}
+function enter(key,focus){
+ if(manual){stillState(key==='cooking'?'pan':key==='dropping'?'above':key,focus);return}
+ if(key==='ingredients'||key==='cooking'||key==='dropping'){playClip(key,{ingredients:'turn',cooking:'heat',dropping:'drop'}[key],focus);return}
+ stillState(key,focus)
+}
+action.addEventListener('click',()=>{
+ const next={ingredients:'cooking',pan:'searing',searing:'ready',ready:'dropping',above:'done',done:'ingredients'}[mode];if(next)enter(next,true)
+});
+motion.addEventListener('click',()=>{if(!media)return;if(paused){media.play().then(()=>{paused=false;motion.textContent='Pause';motion.classList.remove('play');motion.setAttribute('aria-label','Pause animation')}).catch(()=>manualFallback(mode,true))}
+ else{media.pause();paused=true;motion.textContent='Resume';motion.classList.add('play');motion.setAttribute('aria-label','Resume animation')}});
+reduced.addEventListener('change',()=>{manual=reduced.matches;enter(mode,false)});
+enter('ingredients',false);
+</script><script>
+if (document.documentElement.classList.contains('in-lab')) {
+  const report = () => {
+    const height = document.querySelector('main').getBoundingClientRect().height
+    window.parent.postMessage({type: 'loom:resize', height: Math.ceil(height)}, location.origin)
+  }
+  new ResizeObserver(report).observe(document.querySelector('main'))
+  window.addEventListener('message', event => {
+    if (event.origin === location.origin && event.source === window.parent && event.data?.type === 'loom:theme') report()
+  })
+  document.querySelectorAll('a[href^="https://"]').forEach(link => {
+    link.target = '_blank'
+    link.rel = 'noopener noreferrer'
+  })
+}
+</script></body></html>
