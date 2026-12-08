@@ -246,6 +246,22 @@ html:has(.desk-off, .myles97-boot) { overflow: hidden; overscroll-behavior: none
   100% { opacity: 0; }
 }
 
+/* The powered cap is a registered crop of the same Blender camera as the case. */
+.desk-camera .desk-power-feedback {
+  position: absolute;
+  left: var(--wide-power-x);
+  top: var(--wide-power-y);
+  width: 6.25%;
+  height: auto;
+  transform: translate(-30%, -50%);
+  pointer-events: none;
+  opacity: 0;
+}
+.desk-power-feedback img { height: auto; }
+.desk-off:has(.desk-power-target:active, .desk-switch:active) .desk-power-feedback,
+.desk-off[data-powering-on] .desk-power-feedback,
+.myles97-boot .desk-power-feedback { opacity: 1; }
+
 /* The physical cap labels the footer's native button, keeping a single Tab stop. */
 .desk-power-target {
   position: absolute;
@@ -259,5 +275,5 @@ html:has(.desk-off, .myles97-boot) { overflow: hidden; overscroll-behavior: none
   touch-action: manipulation;
 }
 @media (max-aspect-ratio: 5/4) {
-  .desk-power-target { top: var(--pocket-power-y); left: var(--pocket-power-x); }
+  .desk-camera .desk-power-feedback, .desk-power-target { top: var(--pocket-power-y); left: var(--pocket-power-x); }
 }
