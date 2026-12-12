@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
+import { observeReaderMotion } from "./observe-reader-motion";
+
 const src = "/projects/julius-website/review-map-transition.mp4";
 
 // The first encounter plays this short, silent source clip once. Native controls
@@ -12,23 +14,35 @@ export function TransitionFilm() {
     const video = videoRef.current;
     if (!video) return;
     let entered = false;
-    const preference = matchMedia("(prefers-reduced-motion: reduce)");
-    const off = () => { if (preference.matches || document.hidden) video.pause(); };
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) { video.pause(); return; }
-      if (entered || document.hidden || preference.matches || entry.intersectionRatio < .55) return;
+    let fullMotion = false;
+    let inView = false;
+    function playOnEntry() {
+      if (!video || entered || !inView || !fullMotion || document.hidden) return;
       entered = true;
-      void video.play().catch(() => { /* Native controls are available if autoplay is blocked. */ });
-    }, { threshold: [0,.55] });
+      void video.play().catch(() => { /* Native controls remain available. */ });
+    }
+    const onVisibilityChange = () => {
+      if (document.hidden) video.pause();
+      else playOnEntry();
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= 0.55;
+      if (!entry.isIntersecting) video.pause();
+      else playOnEntry();
+    }, { threshold: [0, 0.55] });
     const markPlayed = () => { entered = true; };
     video.addEventListener("play", markPlayed);
-    preference.addEventListener("change", off);
-    document.addEventListener("visibilitychange", off);
+    const stopWatchingMotion = observeReaderMotion(video, allow => {
+      fullMotion = allow;
+      if (allow) playOnEntry();
+      else video.pause();
+    });
+    document.addEventListener("visibilitychange", onVisibilityChange);
     observer.observe(video);
     return () => {
       observer.disconnect();
-      preference.removeEventListener("change", off);
-      document.removeEventListener("visibilitychange", off);
+      stopWatchingMotion();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       video.removeEventListener("play", markPlayed);
       video.pause();
     };

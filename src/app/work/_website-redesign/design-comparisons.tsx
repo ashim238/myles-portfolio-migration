@@ -39,7 +39,9 @@ function AudienceList() {
     <ol>{handoff.solutions.map((row, i)=><li key={row.title}>
       <span aria-hidden="true">{String(i+1).padStart(2,"0")}</span>
       <div>{row.available
-        ? <a href="#workforce-boards">{row.title} ↗</a>
+        ? <a href="#workforce-boards">
+            <span>{row.title}</span><span aria-hidden="true">↑</span>
+          </a>
         : <strong>{row.title}</strong>}
         {!row.available && <small>Coming soon</small>}
         <p>{row.line}</p></div>
@@ -49,17 +51,26 @@ function AudienceList() {
 
 function ProductExcerpt({page}: {page: Exclude<HandoffPage,"solutions">}) {
   const [active,setActive] = useState(0);
+  const [animateSwitch, setAnimateSwitch] = useState(false);
   const id=useId();
   const product=handoff.products[page];
-  const selectedModule = product.modules[active];
   return <div className="jw-handoff-product">
     <h4>{product.heading}</h4>
-    <div className="jw-product-frame">
-      {product.modules.length > 1 && <fieldset><legend className="sr-only">Inspect a product window</legend>
+    <div className="jw-product-frame" data-animate-switch={animateSwitch || undefined}>
+      {product.modules.length > 1 && <fieldset
+        onPointerDown={() => setAnimateSwitch(true)} onKeyDownCapture={() => setAnimateSwitch(false)}>
+        <legend className="sr-only">Inspect a product window</legend>
         {product.modules.map((item,i)=><label key={item.file}><input type="radio" name={id} checked={i===active}
-          aria-controls={id} onChange={()=>setActive(i)}/><span>{item.name}</span></label>)}
+          aria-controls={id + "-" + item.file} onChange={()=>setActive(i)}/><span>{item.name}</span></label>)}
       </fieldset>}
-      <div id={id}><OriginalWindow key={selectedModule.file} file={selectedModule.file} name={selectedModule.name}/></div>
+      <div className="jw-module-stage">
+        {product.modules.map((item, i) => (
+          <div className="jw-module-panel" id={id + "-" + item.file} key={item.file}
+            inert={active !== i} aria-hidden={active !== i}>
+            <OriginalWindow file={item.file} name={item.name}/>
+          </div>
+        ))}
+      </div>
     </div>
   </div>;
 }
@@ -69,7 +80,7 @@ export function HandoffPages() {
   useEffect(()=>{
     const sync=()=>{
       const match=handoffPages.find(item=>location.hash==="#handoff-"+item.key);
-      if(match) setPage(match.key);
+      setPage(match?.key ?? "solutions");
     };
     sync(); window.addEventListener("hashchange",sync);
     return ()=>window.removeEventListener("hashchange",sync);
@@ -78,7 +89,13 @@ export function HandoffPages() {
     <h3 id="handoff-pages">Selected pages from the November build</h3>
     <nav aria-label="November handoff pages">
       {handoffPages.map(item=><a key={item.key} id={"handoff-"+item.key} aria-current={page===item.key?"location":undefined}
-        href={"#handoff-"+item.key} onClick={()=>setPage(item.key)}>{item.label}</a>)}
+        href={"#handoff-"+item.key} onClick={event => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          const hash = "#handoff-" + item.key;
+          if (location.hash !== hash) history.pushState(history.state, "", hash);
+          setPage(item.key);
+        }}>{item.label}</a>)}
     </nav>
     {page==="solutions"? <AudienceList/> : <ProductExcerpt key={page} page={page}/>}
     {page === "solutions" && <OriginalPage page={page}/>}

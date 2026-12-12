@@ -4,6 +4,10 @@
   --jw-muted: var(--m97-reader-muted);
   --jw-heading: var(--m97-reader-ink);
 }
+/* Deep links to embedded examples can span several chapters. */
+html:has(.jw-board-spread label:target, .jw-handoff nav a:target, .jw-reader[data-reader-motion="reduce"]) {
+  scroll-behavior:auto;
+}
 .jw-opening {
   width: min(calc(100% - 48px), 76rem);
   margin: clamp(22px,3.5vw,58px) auto clamp(48px,6vw,88px);
@@ -48,7 +52,10 @@
   margin-bottom: .35em;
   color: var(--jw-heading);
 }
-.jw-cover-art { min-width:0; }
+.reader-mode .jw-cover-art { min-width:0; margin:0; }
+.reader-mode .jw-cover-art figcaption {
+  margin:8px 0 0; max-width:70ch; font:400 .875rem/1.5 var(--m97-ui-font); color:var(--jw-muted);
+}
 @media (max-width: 480px) {
   /* Frame the atlas plate on the same coordinates for print and animated ink. */
   .jw-cover-art .julius-jacket { aspect-ratio: 580 / 635; }
@@ -93,11 +100,23 @@
   color:var(--m97-reader-ink); font:400 18px/1.58 var(--m97-reader-font); max-width:62ch;
 }
 .reader-mode.jw-reader .jw-chapter-lead { margin:5px 0 0; }
+.jw-chapter-lead strong {font-weight:700;color:var(--jw-heading)}
+.reader-mode.jw-reader .case-book .jw-chapter:last-child {margin-block-end:0}
+.jw-reader .jw-chapter > .project-work-jump {
+  width:100%; margin:clamp(40px,4vw,60px) 0 0;
+  padding:clamp(12px,1.5vw,22px) 0 calc(28px + env(safe-area-inset-bottom,0px));
+}
+.reader-mode.jw-reader .project-work-jump > .project-work-jump-view-all {
+  display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:0;
+  font:600 1rem/1.4 var(--m97-ui-font);color:var(--jw-cloth);
+  text-decoration:underline;text-underline-offset:.18em;
+}
+.jw-reader .project-work-jump > a:focus-visible {outline:2px solid currentColor;outline-offset:3px}
 .jw-note-pair { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,64px); margin:clamp(22px,3.5vw,48px) 0; }
 .jw-note-pair h3,.jw-film-note h3,.jw-film-note h4 { margin:0 0 8px; color:var(--jw-heading);font:500 clamp(23px,2.2vw,32px)/1.1 var(--m97-reader-font);letter-spacing:-.03em; }
 .jw-note-pair p,.jw-film-note p { margin:0;max-width:48ch; }
 .jw-film-note p + p { margin-top:1em; }
-.jw-after { margin:24px 0; }
+.jw-after { margin:24px 0; max-width:52ch; }
 .jw-reader .jw-after a {
   color: #194782;
   text-decoration: underline;
@@ -135,7 +154,6 @@
 .jw-catalog th,.jw-catalog td {border-bottom:1px solid #dbe2e6;padding:8px 5px;text-align:left;vertical-align:top;}
 .jw-catalog th {font-size:11px;color:#4a5969;}
 .jw-catalog td:last-child,.jw-catalog th:last-child {text-align:right;white-space:nowrap;}
-.jw-catalog tr:first-child td:first-child {border-inline-start:3px solid #297051;}
 .jw-catalog td > span,.jw-catalog td > small {display:block;color:#3b4c5b;}
 .jw-catalog td > small {font-size:11px;}
 .jw-boards figcaption strong {color:var(--jw-heading);}

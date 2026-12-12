@@ -48,15 +48,11 @@
 .window-workforce .training-name, .window-workforce .provider, .window-workforce .destination {
   font: var(--julius-font-size-small)/var(--julius-line-height-normal) var(--sans);
 }
-.window-workforce .program-entry, .window-workforce .req > div.hl {
+.window-workforce .program-entry {
   padding: var(--julius-spacing-12);
   border-radius: var(--julius-radius-lg);
 }
-.window-workforce .program-entry + .program-entry { margin-top: var(--julius-spacing-4); }
-.window-workforce .program-featured, .window-workforce .req > div.hl {
-  background: var(--julius-white);
-  box-shadow: inset var(--julius-border-width-2) 0 var(--julius-mint-600), var(--julius-elevation-1);
-}
+.window-workforce .program-entry + .program-entry { margin-top: 2px; }
 .window-workforce .program-featured .program-title, .window-workforce .destination { color: var(--julius-mint-700); }
 .window-workforce .provider { margin-top: var(--julius-spacing-4); }
 .window-workforce .destination { margin-top: var(--julius-spacing-8); }

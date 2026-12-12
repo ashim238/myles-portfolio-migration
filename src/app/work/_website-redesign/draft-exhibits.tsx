@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type CSSProperties } from "react";
+import { useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import sectors from "./handoff-sectors.json";
 import { fieldCore } from "./live-home/field";
 import "./draft-exhibits.css";
@@ -31,7 +31,7 @@ const jobClouds = titles.map((_, titleIndex) => Array.from({ length: dotsPerTitl
 }));
 
 function JobCode() {
-  const [split, setSplit] = useState(true);
+  const [split, setSplit] = useState(false);
   const id = useId();
   const plotId = id + "-jobs";
   return <div className="jd-stage jd-code-exhibit">
@@ -53,17 +53,17 @@ function JobCode() {
         <strong>Plumbers, Pipefitters, and Steamfitters</strong>
       </div>
       <div className="jd-code-tree">
-        <svg viewBox="0 0 128 200" className="jd-code-plot" aria-hidden="true">
+        <svg viewBox="0 0 80 200" preserveAspectRatio="none" className="jd-code-plot" aria-hidden="true">
           <g className="jd-bundled-lines">
-            <path d="M17 0 V100 H26 M95 100 H121 M127 20 H121 V180 H127" />
+            <path d="M12 0 V100 H16 M66 100 H74 M80 20 H74 V180 H80" />
           </g>
           <g className="jd-branch-lines">
-            <path d="M17 0 V180" />
+            <path d="M12 0 V180" />
             {titles.map((title, index) => {
               const y = 20 + index * 40;
-              return <path key={title} d={`M17 ${y} H77 M101 ${y} H128`} />;
+              return <path key={title} d={`M12 ${y} H43 M67 ${y} H80`} />;
             })}
-            <path className="jd-pipefitter-line" d="M17 0 V20 H77 M101 20 H128" />
+            <path className="jd-pipefitter-line" d="M12 0 V20 H43 M67 20 H80" />
           </g>
           {jobClouds.map((cloud, index) => <g key={titles[index]} className="jd-job-cloud"
             data-pipefitter={titles[index] === "Pipefitter"}
@@ -85,6 +85,41 @@ function JobCode() {
 function CountyMap() {
   const [selected, setSelected] = useState(2);
   const county = counties[selected];
+  const leader = useRef<SVGSVGElement>(null);
+  const selectedDot = useRef<HTMLSpanElement>(null);
+  const result = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const overlay = leader.current;
+    const pin = selectedDot.current;
+    const card = result.current;
+    const line = overlay?.querySelector("path");
+    const terminal = overlay?.querySelector("circle");
+    if (!overlay || !pin || !card || !line || !terminal) return;
+
+    // The map scales with the column. Its pin, labels, and card inset use screen pixels.
+    const connect = () => {
+      const bounds = overlay.getBoundingClientRect();
+      const dot = pin.getBoundingClientRect();
+      const detail = card.getBoundingClientRect();
+      const startX = dot.left + dot.width / 2 - bounds.left;
+      const startY = dot.bottom - bounds.top;
+      const endX = detail.right - Math.min(32, detail.width / 4) - bounds.left;
+      const endY = detail.top - bounds.top;
+      // Wake sits above Mecklenburg. Keep its first turn above that label on narrow maps.
+      const firstLeg = county.id === "37183" ? Math.min(20, bounds.width * 0.04) : 20;
+      const turnY = Math.min(startY + firstLeg, endY - 12);
+      line.setAttribute("d", `M ${startX} ${startY} V ${turnY} H ${endX} V ${endY}`);
+      terminal.setAttribute("cx", String(endX));
+      terminal.setAttribute("cy", String(endY));
+    };
+    connect();
+    const observer = new ResizeObserver(connect);
+    observer.observe(overlay);
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, [county.id]);
+
   const geography = base + "draft-counties.svg#";
   const id = useId();
   return <div className="jd-stage jd-county-exhibit">
@@ -103,18 +138,20 @@ function CountyMap() {
           <use href={geography + "hb-nc"} fill="#203d55" stroke="#9db7c7" strokeWidth=".48" />
           <use href={geography + "hb-counties"} fill="none" stroke="#6f8c9e" strokeWidth=".23" />
           <use href={geography + "hb-c-" + county.id} fill="#58c6a3" stroke="#adedd6" strokeWidth=".4" />
-          <path key={county.id} className="jd-map-leader" pathLength="1"
-            d={`M ${county.x} ${county.y} l 0 7 6 6 H 843 Q 845 ${county.y + 13} 845 ${county.y + 15} V 398`} />
+        </svg>
+        <svg ref={leader} className="jd-map-route" aria-hidden="true">
+          <path key={county.id} className="jd-map-leader" pathLength="1" />
+          <circle className="jd-map-terminal" r="3" />
         </svg>
         {counties.map((place, i) => <button type="button" key={place.id}
           className="jd-map-pin" data-county={place.id}
           style={{left: (place.x - 704) / 174 * 100 + "%", top: (place.y - 304) / 94 * 100 + "%"}}
-          aria-label={`Show hiring in ${place.name} County`} aria-controls={id + "-detail"}
+          aria-label={`Select ${place.name} County`} aria-controls={id + "-detail"}
           aria-pressed={i === selected} onClick={() => setSelected(i)}>
-          <span className="jd-map-dot" /><span className="jd-map-name">{place.name}</span>
+          <span className="jd-map-dot" ref={i === selected ? selectedDot : null} /><span className="jd-map-name">{place.name}</span>
         </button>)}
       </div>
-      <div className="jd-result" id={id + "-detail"} aria-live="polite" aria-atomic="true">
+      <div ref={result} className="jd-result" id={id + "-detail"} aria-live="polite" aria-atomic="true">
         <strong className="jd-result-title">{county.name} County</strong>
         <div className="jd-employer"><span>Example role</span><strong>Pipefitter</strong></div>
       </div>
@@ -124,16 +161,21 @@ function CountyMap() {
 
 export function HomeDirections() {
   const [draft,setDraft] = useState(0);
+  const [animateSwitch, setAnimateSwitch] = useState(false);
   const id=useId();
   const [openOriginal, setOpenOriginal] = useState(false);
   const draftName = draft === 0 ? "Home A" : "Home B";
   const recording = base + (draft === 0 ? "review-job-titles" : "review-county");
   return <section className="jw-comparison jw-home-proof" aria-labelledby={id}>
     <div className="jw-comparison-head"><h3 id={id}>The two homepage drafts</h3>
-      <fieldset className="jw-proof-toggle"><legend className="sr-only">Choose a homepage draft</legend>
-        {["Home A · Job titles","Home B · Local hiring"].map((label,i)=><label key={label}><input type="radio" name={id} checked={draft===i} onChange={()=>{setDraft(i); setOpenOriginal(false)}}/><span>{label}</span></label>)}
+      <fieldset className="jw-proof-toggle" onPointerDown={() => setAnimateSwitch(true)} onKeyDownCapture={() => setAnimateSwitch(false)}>
+        <legend className="sr-only">Choose a homepage draft</legend>
+        {["Home A · Job titles","Home B · County map"].map((label,i)=><label key={label}><input type="radio" name={id} checked={draft===i} aria-controls={id + "-draft-" + i} onChange={()=>{setDraft(i); setOpenOriginal(false)}}/><span>{label}</span></label>)}
       </fieldset></div>
-    {draft===0 ? <JobCode/> : <CountyMap/>}
+    <div className="jw-draft-stage" data-animate-switch={animateSwitch || undefined}>
+      <div className="jw-draft-panel" id={id + "-draft-0"} inert={draft !== 0} aria-hidden={draft !== 0}><JobCode/></div>
+      <div className="jw-draft-panel" id={id + "-draft-1"} inert={draft !== 1} aria-hidden={draft !== 1}><CountyMap/></div>
+    </div>
     <details className="jw-capture" key={draft} onToggle={event=>setOpenOriginal(event.currentTarget.open)}>
       <summary>Watch the {draftName} walkthrough</summary>
       {openOriginal && <video
@@ -155,15 +197,25 @@ export function HomeDirections() {
 const featuredSectors = ["Broadband", "Solar", "Electric Vehicles", "Healthcare"];
 
 function SectorCard({sector}: {sector: typeof sectors[number]}) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(sector.name === "Healthcare");
   const id = useId();
-  return <li className="jd-sector" data-category={sector.group} data-open={open}>
-    <small>{sector.group}</small><strong>{sector.name}</strong>
-    <p>{sector.description}</p>
-    <div><button type="button" aria-expanded={open} aria-controls={id} aria-label={`Example roles in ${sector.name}`} onClick={()=>setOpen(!open)}>
-      Example roles <span aria-hidden="true">{open ? "−" : "+"}</span>
-    </button>
-    <ul id={id} hidden={!open}>{sector.jobs.map(job=><li key={job}>{job}</li>)}</ul></div>
+  return <li className="jd-sector-cell">
+    <div className="jd-sector" data-category={sector.group} data-open={open}>
+      <small>{sector.group}</small><strong>{sector.name}</strong>
+      <p>{sector.description}</p>
+      <button type="button" className="jd-sector-toggle" aria-expanded={open} aria-controls={id}
+        aria-label={`Example roles in ${sector.name}`} onClick={() => setOpen(!open)}
+        onKeyDown={event => { if (event.key === "Escape") setOpen(false); }}>
+        <span className="jd-sector-toggle-label">Example roles</span>
+        <span className="jd-sector-sign" aria-hidden="true">{open ? "−" : "+"}</span>
+      </button>
+      <div className="jd-role-details" id={id} hidden={!open}>
+        <span className="jd-role-caption" aria-hidden="true">Example roles</span>
+        <ul aria-label={`Example roles in ${sector.name}`}>
+          {sector.jobs.map(job => <li key={job}>{job}</li>)}
+        </ul>
+      </div>
+    </div>
   </li>;
 }
 
@@ -171,7 +223,7 @@ export function IndustryCards() {
   const [showAll, setShowAll] = useState(false);
   const id = useId();
   const visible = showAll ? sectors : sectors.filter(sector=>featuredSectors.includes(sector.name));
-  return <div className="jd-industries"><small>Industries</small><h4>Every sector we cover, grouped by industry</h4>
+  return <div className="jd-industries"><small>Industries</small><h3>Every sector we cover, grouped by industry</h3>
     <ul className="jd-sectors" id={id}>{visible.map(sector=><SectorCard key={sector.name} sector={sector}/>)}</ul>
     <button type="button" className="jd-all-sectors" aria-expanded={showAll} aria-controls={id} onClick={()=>setShowAll(!showAll)}>
       {showAll ? "Show featured sectors" : "View all sectors"}

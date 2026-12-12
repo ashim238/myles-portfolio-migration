@@ -1,13 +1,53 @@
 .jw-board-spread { container-type:inline-size; }
 .jw-board-spread .jw-proof-toggle {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-bottom:0}
 .jw-board-spread .jw-proof-toggle label span {text-align:center;justify-content:center}
-.jw-board-stage {box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);align-items:center;gap:clamp(20px,4cqw,52px);min-height:350px;padding:clamp(20px,4cqw,48px);background:#101e34;color:#f2f6fb}
+.jw-board-spread label[id] {scroll-margin-block-start:155px}
+.jw-board-stage {box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);column-gap:clamp(20px,4cqw,52px);min-height:350px;padding:clamp(20px,4cqw,48px);background:#101e34;color:#f2f6fb}
+/* The three examples share tracks so switching tabs keeps the caption and artwork in place. */
+.jw-board-panel {
+  grid-area: 1 / 1 / 2 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  background: inherit;
+  opacity: 0;
+  transition-property:none;
+}
+.jw-board-panel[aria-hidden="false"] {
+  z-index: 1;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .reader-mode[data-reader-motion="full"] .jw-board-spread[data-animate-switch] .jw-board-panel {
+    transition: opacity var(--duration-reader-feedback) var(--ease-project-enter);
+  }
+}
 .reader-mode .jw-board-stage h3 {margin:0 0 12px;color:inherit;font:600 clamp(22px,3.2cqw,36px)/1.12 var(--m97-ui-font);letter-spacing:-.025em}
 .reader-mode .jw-board-stage p {color:#c1cedd;font:400 1rem/1.55 var(--m97-ui-font);margin:0}
 .jw-board-stage iframe {display:block;width:100%;border:0}
 .reader-mode .jw-board-spread figcaption {margin:8px 0 0;text-align:left;font:400 .85rem/1.5 var(--m97-ui-font)}
-@container (max-width:42rem){.jw-board-stage{grid-template-columns:1fr;gap:16px}.jw-board-stage>div{max-width:48ch}}
+@container (max-width: 42rem) {
+  .jw-board-stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    row-gap: 16px;
+  }
+  .jw-board-panel {
+    grid-row: 1 / span 2;
+    grid-template-rows: subgrid;
+    align-items: start;
+  }
+  .jw-board-panel > div { max-width: 48ch; }
+}
 .reader-mode .jw-board-spread .jw-board-stage h3 {color:#f2f6fb;font:600 clamp(22px,3.2cqw,36px)/1.12 var(--m97-ui-font)}
 .jw-board-spread .jw-proof-toggle label span{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;text-align:left;padding:10px 14px}
-.jw-board-spread .jw-proof-toggle small{font-weight:450;color:#354c5b}.jw-board-spread .jw-proof-toggle input:checked+span small{color:#dfedf1}
+.jw-board-spread .jw-proof-toggle small{font-size:.8125rem;font-weight:450;color:#354c5b}.jw-board-spread .jw-proof-toggle input:checked+span small{color:#dfedf1}
 @container(max-width:32rem){.jw-board-spread .jw-proof-toggle label span{padding:9px 6px}.jw-board-spread .jw-proof-toggle small{display:none}}
+
+@media (max-width:500px) {
+  .reader-mode.jw-reader .jw-board-spread {margin-inline:-14px}
+  .jw-board-stage {padding:14px}
+  .reader-mode .jw-board-stage p {line-height:1.45}
+  .reader-mode .jw-board-spread figcaption {margin-inline:14px}
+}
