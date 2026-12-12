@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { observeReaderMotion } from "../observe-reader-motion";
 import { createCanvasTier } from "./canvas-tier";
 import { fieldCore } from "./field";
 import { boxOpacity, cardClip, DESKTOP, makeParticles, measure, morphAt, PHONE } from "./scene";
@@ -23,6 +24,7 @@ export function LiveHomeChapter() {
 
   const finish = useRef<(() => void) | null>(null);
   const [position, setPosition] = useState(50);
+  const [presetMotion, setPresetMotion] = useState(false);
   const thumb = useRef<HTMLSpanElement>(null);
   const drag = useRef<number | null>(null);
   const hint = useId();
@@ -37,13 +39,13 @@ export function LiveHomeChapter() {
     const renderer = createCanvasTier(screen, makeParticles(count, fieldCore), fieldCore);
     if (!renderer) return;
     let layout = measure(panel, paper, intro, fieldCore);
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const end = clock.end + 650;
-    let elapsed = preference.matches ? end : 0;
+    let elapsed = end;
+    let fullMotion = false;
     let previous = 0;
     let frame = 0;
     let visible = false;
-    let mode: Transport = preference.matches ? "still" : "playing";
+    let mode: Transport = "still";
 
     function draw() {
       const sceneTime = Math.min(elapsed, clock.end);
@@ -84,10 +86,13 @@ export function LiveHomeChapter() {
       previous = 0;
       if (mode === "playing" && visible && !document.hidden) frame = requestAnimationFrame(tick);
     }
-    function respectPreference() {
-      elapsed = preference.matches ? end : 0;
-      setPosition(preference.matches ? 50 : 100);
-      change(preference.matches ? "still" : "playing");
+    function respectPreference(allow: boolean) {
+      if (fullMotion === allow) return;
+      fullMotion = allow;
+      setPresetMotion(false);
+      elapsed = allow ? 0 : end;
+      setPosition(allow ? 100 : 50);
+      change(allow ? "playing" : "still");
       draw(); sync();
     }
     finish.current = () => {
@@ -100,6 +105,7 @@ export function LiveHomeChapter() {
       else {
         if (mode === "ended" || mode === "still") {
           elapsed = 0;
+          setPresetMotion(false);
           setPosition(100);
         }
         change("playing");
@@ -107,24 +113,28 @@ export function LiveHomeChapter() {
       draw(); sync();
     };
     size();
-    setPosition(preference.matches ? 50 : 100);
+    setPosition(50);
     change(mode);
     setReady(true);
-    const observation = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); });
+    const observation = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= 0.5;
+      sync();
+    }, { threshold: [0, 0.5] });
     observation.observe(panel);
     const resize = new ResizeObserver(size);
     resize.observe(panel);
-    preference.addEventListener("change", respectPreference);
+    const stopWatchingMotion = observeReaderMotion(panel, respectPreference);
     document.addEventListener("visibilitychange", sync);
     return () => {
       cancelAnimationFrame(frame); observation.disconnect(); resize.disconnect(); renderer.destroy();
-      document.removeEventListener("visibilitychange", sync); preference.removeEventListener("change", respectPreference);
+      document.removeEventListener("visibilitychange", sync); stopWatchingMotion();
       toggle.current = null; finish.current = null;
     };
   }, []);
 
-  function selectPosition(value: number) {
+  function selectPosition(value: number, fromPointerPreset = false) {
     if (!interactive) finish.current?.();
+    setPresetMotion(fromPointerPreset);
     setPosition(value);
   }
   function movePointer(e: PointerEvent<HTMLDivElement>) {
@@ -167,9 +177,10 @@ export function LiveHomeChapter() {
           <div className="jul-home-facts">
             <span>Federal occupation group</span>
             <h3>One code, five job titles</h3>
-            <p>The federal count includes plumbers, pipefitters, and steamfitters. The slider lets you pick out Pipefitter.</p>
+            <p>The federal count groups these jobs together. Pipefitter is the job the homepage follows into Wake County.</p>
           </div>
-          <div className="jul-home-slider" ref={card} inert={!interactive} style={{"--home-pos": position + "%"} as CSSProperties}
+          <div className="jul-home-slider" ref={card} inert={!interactive} data-preset-motion={presetMotion || undefined}
+            style={{"--home-pos": position + "%"} as CSSProperties}
             onPointerDown={startDrag} onPointerMove={e=>{if(drag.current===e.pointerId)movePointer(e);}}
             onLostPointerCapture={()=>{drag.current=null;}} onPointerCancel={()=>{drag.current=null;}}>
             <div className="jul-home-layer jul-home-official" aria-hidden="true"><strong>Grouped under one code</strong>
@@ -187,11 +198,11 @@ export function LiveHomeChapter() {
         <div className="jul-home-controls">
           <div className="jul-home-jumps" role="group" aria-label="Comparison views">
             {[["Federal code",100],["Compare",50],["Julius titles",0]].map(([label,v])=>
-              <button type="button" key={label} aria-pressed={interactive && position===v} onClick={()=>selectPosition(Number(v))}>{label}</button>)}
+              <button type="button" key={label} aria-pressed={interactive && position===v} onClick={event=>selectPosition(Number(v), event.detail > 0)}>{label}</button>)}
           </div>
         </div>
       </div>
-      <figcaption id={hint}>Drag the divider or choose a view to see how Pipefitter fits into the group.</figcaption>
+      <figcaption id={hint}>Choose Julius titles to pick out Pipefitter. You can also drag the divider once it appears.</figcaption>
       <span className="sr-only">The five titles are {JOBS.join(", ")}.</span>
     </figure>
   );

@@ -74,7 +74,7 @@ export default function LiveArchitecture({ originals }: { originals: Original[] 
                 <div className="ia-branch">
                   <strong className="ia-menu">{product ? plan.product : plan.title}</strong>
                   <ul className="ia-pages" aria-label={plan.month + " menu pages"}>
-                    {pages.map(page => <li key={page} data-featured={!product && page === plan.pages[2]}>
+                    {pages.map(page => <li key={page} data-featured={!product && page === "Workforce boards and local workforce systems"}>
                       <PageMark /><span>{page}</span>
                     </li>)}
                     {product && plan.productGroups.map(group => (
@@ -96,7 +96,7 @@ export default function LiveArchitecture({ originals }: { originals: Original[] 
           })}
         </div>
         {product && <div className="ia-foot">
-          <a href="#workforce-boards">See Career Map on the Workforce Boards page <span aria-hidden="true">↗</span></a>
+          <a href="#board-career-map">See Career Map on the Workforce Boards page <span aria-hidden="true">↗</span></a>
         </div>}
       </div>
       <figcaption>From the {originals.map((original, index) =>

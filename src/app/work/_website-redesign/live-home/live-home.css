@@ -1,3 +1,9 @@
+/* The reveal, seam and clamped handle all sample one animated percentage. */
+@property --home-pos {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
 .jul-live-home {
   --jul-night: #0f182b;
   --jul-dim: #bac7d9;
@@ -59,8 +65,14 @@
 .jul-live-home .jul-home-layer ul {display:grid;list-style:none;margin:0;padding:0;min-width:0}
 .jul-home-controls {justify-content:flex-end;border-top:1px solid #334058}
 .jul-home-slider {
+  transition-property:none;
   position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;user-select:none;
   border:1px solid #ccd6e0;border-radius:11px;background:white;color:#142138;touch-action:pan-y;cursor:ew-resize;
+}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  .reader-mode[data-reader-motion="full"] .jul-home-slider[data-preset-motion] {
+    transition: --home-pos var(--duration-reader-feedback) var(--ease-project-enter);
+  }
 }
 .jul-home-layer {padding:clamp(12px,4cqw,25px);}
 .jul-home-layer > strong {display:block;max-width:45%;height:2.6em;font:650 clamp(13px,3.25cqw,17px)/1.2 var(--jul-ui);letter-spacing:-.018em;}
@@ -73,6 +85,7 @@
 .jul-live-home .jul-home-split ul {gap:3px;}
 .jul-home-split li {justify-content:flex-end;padding:0 9px;height:calc(clamp(32px,8cqw,45px) - 2px);background:white;border:1px solid #ced8e2;border-radius:4px;}
 .jul-home-split li i {height:7px;width:7px;border-radius:50%;background:var(--jul-mint);flex:none;}
+.jul-home-split li:first-child {border-color:#11633e;color:#11633e;font-weight:650}
 .jul-home-split li:first-child i {outline:1px solid var(--jul-mint);outline-offset:2px;}
 .jul-home-seam {position:absolute;top:0;bottom:0;left:var(--home-pos);width:2px;transform:translateX(-1px);background:var(--jul-indigo);}
 .jul-home-thumb {

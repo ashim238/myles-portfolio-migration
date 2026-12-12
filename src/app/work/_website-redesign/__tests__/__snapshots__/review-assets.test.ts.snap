@@ -11,7 +11,7 @@ exports[`only reviewed copies of the Julius Website exhibits are served 1`] = `
     "file": "board-windows/hiring.html",
   },
   {
-    "digest": "afe0c10cf301a43bcb9a05cae6a029115b10cf6d790e1517dea591be1716049b",
+    "digest": "cf1f7e1d9868dfaae08dbb48bc6895281b7eebb9066360693383381bf1349369",
     "file": "board-windows/review-windows.css",
   },
   {
@@ -31,7 +31,7 @@ exports[`only reviewed copies of the Julius Website exhibits are served 1`] = `
     "file": "board-windows/wb-role.html",
   },
   {
-    "digest": "28d6e3114e08b0bc8fae076752a22a653f60232a11d3e9e22fcff85f754b351c",
+    "digest": "05d299f5455cfd21e39e491ed853df640fdc813146fceccab6bd344645e9fe58",
     "file": "board-windows/workforce-windows.css",
   },
   {

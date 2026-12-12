@@ -182,7 +182,12 @@
 .module-preview .win[data-theme="light"] .bar b{color:var(--julius-slate-100)}
 .module-preview .win[data-theme="light"] .bar i{background:var(--julius-slate-600)}
 .module-preview .win[data-theme="light"] .ctx i{color:var(--muted)}
-.module-preview .win[data-theme="light"] .lst .r.hl{box-shadow:inset var(--julius-border-width-2) 0 0 var(--julius-mint-600),var(--julius-elevation-1);border-radius:var(--julius-radius-lg)}
+.win[data-theme="light"] :is(.lst .r.hl, .program-featured, .req > div.hl) {
+  background: var(--julius-white);
+  border-radius: var(--julius-radius-lg);
+  outline: 1px solid var(--julius-mint-700);
+  outline-offset: -1px;
+}
 .module-preview .win .ctx{margin-inline:var(--preview-inset)}
 .module-preview .win .st:not(.tf-skills){padding-inline:var(--preview-inset)}
 .module-preview .win[data-theme="light"]{background:linear-gradient(var(--julius-slate-800) 0 var(--julius-spacing-24),var(--julius-background-default) 0)}
