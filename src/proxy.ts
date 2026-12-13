@@ -4,7 +4,7 @@ import { isWebsiteReviewKey } from "@/lib/website-review-key";
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (pathname.startsWith("/review/website-redesign/")) {
-    return NextResponse.rewrite(new URL("/404", request.url));
+    return NextResponse.rewrite(new URL("/404", request.url), { status: 404 });
   }
 
   // The fallback rewrite runs after ordinary project and image routes. Set
