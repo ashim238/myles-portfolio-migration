@@ -50,6 +50,8 @@ describe("first-paint studio entrance", () => {
     const plate = doc.querySelector<HTMLLinkElement>('link[rel="preload"]');
     expect(plate?.getAttribute("href")).toBe("/desk-scene/light-table/wide.webp");
     expect(plate?.fetchPriority).toBe("high");
+    expect(doc.querySelector('link[href$="/crt-signal.webp"]')).toBeTruthy();
+    expect(doc.querySelector<HTMLLinkElement>('link[href$="/crt-registration.webp"]')?.crossOrigin).toBe("anonymous");
     delete doc.documentElement.dataset.m97ColdBoot;
     run();
     expect(doc.documentElement.dataset.m97ColdBoot).toBeUndefined();
