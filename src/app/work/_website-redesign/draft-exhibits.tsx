@@ -164,8 +164,6 @@ export function HomeDirections() {
   const [animateSwitch, setAnimateSwitch] = useState(false);
   const id=useId();
   const [openOriginal, setOpenOriginal] = useState(false);
-  const draftName = draft === 0 ? "Home A" : "Home B";
-  const recording = base + (draft === 0 ? "review-job-titles" : "review-county");
   return <section className="jw-comparison jw-home-proof" aria-labelledby={id}>
     <div className="jw-comparison-head"><h3 id={id}>The two homepage drafts</h3>
       <fieldset className="jw-proof-toggle" onPointerDown={() => setAnimateSwitch(true)} onKeyDownCapture={() => setAnimateSwitch(false)}>
@@ -176,21 +174,19 @@ export function HomeDirections() {
       <div className="jw-draft-panel" id={id + "-draft-0"} inert={draft !== 0} aria-hidden={draft !== 0}><JobCode/></div>
       <div className="jw-draft-panel" id={id + "-draft-1"} inert={draft !== 1} aria-hidden={draft !== 1}><CountyMap/></div>
     </div>
-    <details className="jw-capture" key={draft} onToggle={event=>setOpenOriginal(event.currentTarget.open)}>
-      <summary>Watch the {draftName} walkthrough</summary>
+    {draft === 1 && <details className="jw-capture" onToggle={event=>setOpenOriginal(event.currentTarget.open)}>
+      <summary>Watch the Home B walkthrough</summary>
       {openOriginal && <video
         className="jw-draft-film"
         controls playsInline muted preload="metadata"
         width={1152} height={702}
-        aria-label={draftName + " edited walkthrough"}
+        aria-label="Home B edited walkthrough"
         aria-describedby={id + "-recording"}
-        poster={recording + ".webp"}
-        src={recording + ".mp4"}
+        poster={base + "review-county.webp"}
+        src={base + "review-county.mp4"}
       />}
-      <span id={id + "-recording"} className="sr-only">{draft === 0
-        ? "The opening gathers individual jobs into one group, then separates Pipefitter and four other titles."
-        : "The North Carolina map highlights the selected county for the Pipefitter example."}</span>
-    </details>
+      <span id={id + "-recording"} className="sr-only">The North Carolina map highlights the selected county for the Pipefitter example.</span>
+    </details>}
   </section>;
 }
 

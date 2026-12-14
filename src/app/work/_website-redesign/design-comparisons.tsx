@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CommandIcon } from "@/components/myles-97/command-icon";
-import { useLightbox } from "@/components/lightbox-provider";
 import { ExhibitWindow } from "./board-windows";
 import "./design-comparisons.css";
 
@@ -17,19 +15,6 @@ const handoffPages = [
 ] as const;
 
 type HandoffPage = typeof handoffPages[number]["key"];
-
-const originalPages = {
-  industries: { file:"handoff-industries-1280", width:1280, height:813, label:"Industries sector grid" },
-};
-
-export function OriginalPage({page}: {page: keyof typeof originalPages}) {
-  const {openLightbox}=useLightbox();
-  const original=originalPages[page];
-  return <button className="jw-page-original" type="button" onClick={event=>{
-    event.currentTarget.focus({preventScroll:true});
-    openLightbox(website+original.file+".webp",original.label,original.width,original.height,{unoptimized:true});
-  }}>View original page capture <CommandIcon name="enlarge" size={13}/></button>;
-}
 
 export function HandoffPages() {
   const [page, setPage] = useState<HandoffPage>("career-map");
