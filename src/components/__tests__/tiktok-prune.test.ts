@@ -6,6 +6,7 @@ import {
 } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import * as tiktok from "@/components/tiktok-dsa";
 
 const componentPath = resolve(process.cwd(), "src/components/tiktok-dsa.tsx");
 const stylesheetPath = resolve(
@@ -99,7 +100,7 @@ describe("TikTok retired implementation pruning", () => {
 
     expect(source).not.toContain('export { AESTHETICS } from "@/lib/tiktok-data";');
     for (const name of retainedExports) {
-      expect(source).toMatch(new RegExp(`export function ${name}\\b`));
+      expect(tiktok[name]).toBeTypeOf("function");
     }
   });
 
