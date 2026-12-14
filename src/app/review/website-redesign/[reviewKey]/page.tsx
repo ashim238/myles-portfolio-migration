@@ -7,6 +7,7 @@ import "@/app/styles/case-study-exhibits.css";
 
 export const metadata: Metadata = {
   title: "Julius Website",
+  alternates: { canonical: "/work/julius-website" },
   robots: { index: false, follow: false },
   referrer: "no-referrer",
 };

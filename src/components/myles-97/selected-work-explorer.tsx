@@ -4,7 +4,7 @@ import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { CommandIcon } from "@/components/myles-97/command-icon";
 import { iconForProgram, Myles97Icon } from "@/components/myles-97/icons";
 import Link from "next/link";
-import { useId, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
+import { useId, useState, useSyncExternalStore, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import { artworkForProgram, FRESH_GREENS_ROLE } from "@/lib/myles-97/programs";
 import { StudyCover } from "./study-cover";
 import { ProductThumbnail } from "@/components/myles-97/product-thumbnail";
@@ -180,7 +180,8 @@ export function SelectedWorkExplorer({
         </div>
       </div>
       {view === "preview" && (
-        <div className="archive-file-list" role="radiogroup" aria-label="Project to preview">
+        <div className="archive-file-list" role="radiogroup" aria-label="Project to preview"
+          style={{ "--mobile-file-rows": Math.ceil(programs.length / 2) } as CSSProperties}>
           {programs.map((program) => (
             <label key={program.id} className="archive-file-row"
               onPointerEnter={event => {

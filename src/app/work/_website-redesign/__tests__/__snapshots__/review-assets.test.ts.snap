@@ -95,6 +95,34 @@ exports[`only reviewed copies of the Julius Website exhibits are served 1`] = `
     "file": "review-map-transition.webp",
   },
   {
+    "digest": "609539742530c66c4b7efdc3cfbca100579d7562ab12b5e9cb1ba20a8290e821",
+    "file": "selected-pages/career-map-possible-desktop.webp",
+  },
+  {
+    "digest": "156ae42d71a9aee92a2956a413b53b5b61464f0a33af857c6504ece6ef081abb",
+    "file": "selected-pages/career-map-possible-phone.webp",
+  },
+  {
+    "digest": "062c1026e57eea7f25bd4547a4e3d439bd89d2a9abbf494b4a4c8b7c3cfc5c3a",
+    "file": "selected-pages/career-map-verified-desktop.webp",
+  },
+  {
+    "digest": "5648b1612f07440b1bd4c2fed354764d605e482116df56b83a38069746e7fab3",
+    "file": "selected-pages/career-map-verified-phone.webp",
+  },
+  {
+    "digest": "b69fbf475131d1075c8c61df59c2026cb4bb232078989a651ae3260f0e873687",
+    "file": "selected-pages/career-map.html",
+  },
+  {
+    "digest": "8c87e44babe8d87127d007b6d32ba94ca4acf45e5a231e992e464666fec0dd0a",
+    "file": "selected-pages/customer-story.html",
+  },
+  {
+    "digest": "40f638997015dcf521add67de4aa18d1364a95f1b1a4a5f6b6b02c7a3a2408e7",
+    "file": "selected-pages/workforce-planning.html",
+  },
+  {
     "digest": "bc935606565a63218e01d0fed69c9c0750ee172a1b9f99dd33ee4746b80780e7",
     "file": "solution-rows.webp",
   },

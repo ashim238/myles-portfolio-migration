@@ -2,6 +2,10 @@ import type { Project } from "@/lib/content";
 
 const PROJECT_SEQUENCE = {
   "julius-design-system": {
+    nextSlug: "julius-website",
+    bridge: "I designed the Julius website to show how a college could use local hiring data to decide which jobs to train people for.",
+  },
+  "julius-website": {
     nextSlug: "fresh-greens",
     bridge: "For Fresh Greens, I designed and built a navigation prototype around what six Black drivers told me about planning a trip.",
   },

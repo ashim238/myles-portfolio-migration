@@ -308,7 +308,7 @@
   .julius-library-specimen { width: min(calc(100% - 64px), 76rem); }
 }
 .reader-mode.jw-reader .case-book .jw-chapter .chapter-opening .jw-chapter-lead,
-.reader-mode.jw-reader .case-book :is(.jw-after, .jw-note-pair p, .jw-film-note p, .jw-source-intro) {
+.reader-mode.jw-reader .case-book :is(.jw-after, .jw-handoff-summary p, .jw-film-note p, .jw-source-intro) {
   font-size: 1.125rem;
   line-height: 1.7;
 }
@@ -316,12 +316,12 @@
   max-width: 40.3rem;
 }
 @media (max-width: 600px) {
-  .reader-mode.julius-reader .case-book .project-chapter > :is(.chapter-opening, .project-section-body, .jw-after, .jw-note-pair),
+  .reader-mode.julius-reader .case-book .project-chapter > :is(.chapter-opening, .project-section-body, .jw-after, .jw-handoff-summary),
   .reader-mode.jw-reader .jw-film-note {
     margin-inline: min(6vw, 1.4rem);
   }
   .reader-mode.jw-reader .case-book .jw-chapter .chapter-opening .jw-chapter-lead,
-  .reader-mode.jw-reader .case-book :is(.jw-after, .jw-note-pair p, .jw-film-note p, .jw-source-intro) {
+  .reader-mode.jw-reader .case-book :is(.jw-after, .jw-handoff-summary p, .jw-film-note p, .jw-source-intro) {
     font-size: 1.03125rem;
     line-height: 1.68;
   }
