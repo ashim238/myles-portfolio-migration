@@ -17,7 +17,7 @@ export const studioScenes = {
   "light-table": {
     title: "Light Table",
     path: "/desk-scene/light-table",
-    signal: "signal.webp",
+    signal: "crt-signal.webp",
     description: "A cream proofing terminal has a blue CRT and a floppy slot. Beside it, the striped MDT is printed in cyan and vermilion on a sheet over the illuminated table.",
   },
   "darkroom": {

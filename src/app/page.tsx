@@ -27,9 +27,10 @@ const prepareDesk = `(function () {
   var root = document.documentElement;
   var portrait = window.matchMedia(${JSON.stringify(PORTRAIT_DESK_QUERY)}).matches;
   var plate = scene.path + (portrait ? "/pocket.webp" : "/wide.webp");
-  function preload(src, priority) {
+  function preload(src, priority, mask) {
     var link = document.createElement("link");
     link.rel = "preload"; link.as = "image"; link.href = src; link.fetchPriority = priority;
+    if (mask) link.crossOrigin = "anonymous";
     document.head.append(link);
   }
   try {
@@ -41,7 +42,7 @@ const prepareDesk = `(function () {
   preload(plate, "high");
   if (!pocket && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && !saved?.displayPreferences?.reduceMotion) {
     preload(scene.path + "/" + scene.signal, "low");
-    if (scene === scenes["light-table"]) preload(scene.path + "/registration.webp", "low");
+    if (scene === scenes["light-table"]) preload(scene.path + "/crt-registration.webp", "low", true);
   }
   root.setAttribute("data-m97-cold-boot", "pending");
   // Release the server-rendered portfolio if hydration stalls.

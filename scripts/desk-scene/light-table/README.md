@@ -17,7 +17,7 @@ The print and screen textures come from the [striped MDT master](source/striped-
 
 The scene builder saves a packed master, powered and standby renders in both aspect ratios, and screen coordinates. The power-target export measures the front of the physical key from both cameras.
 
-The portfolio serves `wide.webp`, `pocket.webp`, `signal.webp`, `registration.webp`, and `power.json` from `public/desk-scene/light-table`. Copy those files after rebuilding. Update that directory’s `projection.json` and its matching `light-table` entry in `public/desk-scene/projections.json` together if the cameras or glass moved.
+Copy `wide.webp`, `pocket.webp`, `signal.webp`, `registration.webp`, and `power.json` to `public/desk-scene/light-table` after rebuilding. Run `node source/crt.mjs` here to project the signal and mask onto the curved screen. The browser loads the resulting `crt-signal.webp` and `crt-registration.webp` and animates the command, beam, and progress bar. Update that directory’s `projection.json` and its matching `light-table` entry in `public/desk-scene/projections.json` together if the cameras or glass moved.
 
 ## Parked paper motion
 

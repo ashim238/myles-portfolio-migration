@@ -100,10 +100,14 @@ describe("Myles 98 BootSequence", () => {
 
     expect(container.querySelector(".desk-view")).toHaveAttribute("data-scene", "light-table");
     expect(container.querySelector(".desk-registration")).toBeInTheDocument();
+    expect(container.querySelector(".desk-terminal")?.textContent).toBe("C:\\>MDT.EXE");
+    expect(container.querySelector(".desk-beam")).toBeInTheDocument();
+    expect(container.querySelector(".desk-raster")).toBeInTheDocument();
 
     rerender(<BootSequence eligible sceneId="road-case" onComplete={onComplete} />);
     expect(container.querySelector(".desk-view")).toHaveAttribute("data-scene", "road-case");
     expect(container.querySelector(".desk-registration")).toBeNull();
+    expect(container.querySelector(".desk-terminal, .desk-beam, .desk-raster")).toBeNull();
   });
 
   it("keeps the registered MDT on the glass while its caption appears", () => {
@@ -111,7 +115,7 @@ describe("Myles 98 BootSequence", () => {
       <BootSequence eligible onComplete={vi.fn()} />,
     );
 
-    expect(container.querySelector<HTMLElement>(".desk-view")?.style.getPropertyValue("--desk-signal")).toContain("/light-table/signal.webp");
+    expect(container.querySelector<HTMLElement>(".desk-view")?.style.getPropertyValue("--desk-signal")).toContain("/light-table/crt-signal.webp");
     expect(container.querySelector(".myles97-boot-mark")).toBeNull();
     expect(screen.getByText("Myles Designs Things")).toBeInTheDocument();
 

@@ -164,29 +164,80 @@ html:has(.desk-off, .myles97-boot) { overflow: hidden; overscroll-behavior: none
 }
 
 .desk-view[data-scene="light-table"] .desk-camera { background: #cecac1; }
-.desk-view[data-scene="light-table"][data-direction="in"] .desk-glass::before {
-  background: radial-gradient(ellipse at 44% 32%, #133c75ed, #112e59ed 70%, #0a2145cc);
-}
 @media (prefers-reduced-motion: no-preference) {
   [data-m97-motion="full"] .desk-view[data-scene="light-table"][data-direction="in"] {
-    .desk-camera { animation-name: light-table-enter, light-table-desktop-reveal; }
-    .desk-glass::before { animation: light-table-ignite 290ms 620ms ease-out both; }
-    .desk-glass::after { z-index: 0; animation: light-table-proof 360ms 690ms linear both; }
-    .myles97-boot-panel { z-index: 2; animation: light-table-caption 190ms 980ms ease-out both; }
-    .myles97-boot-identity { position: absolute; top: 68%; width: 100%; }
-    .myles97-boot-progress { position: absolute; top: 80%; }
-    .desk-registration {
-      position: absolute;
-      z-index: 1;
-      inset: 0;
+    .desk-camera { animation-name: light-table-enter, light-table-desktop-reveal; will-change: transform; }
+    .desk-glass {
+      --sweep: 385ms 705ms ease-out;
       overflow: hidden;
-      pointer-events: none;
+      border-radius: 6% / 8%;
+      background: radial-gradient(ellipse at 46% 38%, #0a2e60, #020c26);
+      animation: light-table-ignite 155ms 65ms ease-out both;
+    }
+    .desk-glass::before { content: none; }
+    .desk-terminal {
+      position: absolute;
+      top: 50%; left: 27.92%;
+      transform: translateY(-50%);
+      display: flex;
+      font: bold 6.67cqw/1 "Courier New", monospace;
+      color: #ccf5ff;
+      text-shadow: 0 0 1.6cqw #65d5ff;
+    }
+    .desk-terminal > span {
+      overflow: hidden;
+      white-space: nowrap;
+      animation: light-table-type 334ms 167ms steps(7, end) both;
+    }
+    .desk-terminal::after {
+      content: ""; width: .83ch; height: .8em; margin: .1em 0 0 .14ch;
+      background: currentColor; box-shadow: 0 0 1.6cqw #65d5ff;
+      animation: light-table-caret 65ms 625ms step-end;
+    }
+
+    /* One scan reveals the opaque proof and its two ink passes together. */
+    .desk-glass::after, .desk-registration {
+      position: absolute; inset: 0; z-index: 1;
+      border-radius: inherit;
+      animation: light-table-proof var(--sweep) backwards;
+    }
+    /* Retire the startup layers before the camera magnifies the glass. */
+    .desk-registration { z-index: 2; mix-blend-mode: screen; visibility: hidden; }
+    .desk-terminal, .desk-raster { animation: light-table-startup 1090ms step-end both; }
+    .desk-beam {
+      position: absolute; inset: 0; z-index: 4;
+      animation: light-table-scan var(--sweep) both;
+    }
+    .desk-raster::before, .desk-beam::after {
+      content: ""; position: absolute; left: 0; width: 100%; height: .46%;
+      background: #c3faff;
+      box-shadow: 0 0 1.4cqw #5de7ff, 0 -1cqw 2.3cqw .8cqw #47c1ff60;
+    }
+    .desk-raster::before { top: 50%; animation: light-table-flash 160ms 60ms linear both; }
+    .desk-beam::after { top: -.23%; }
+    .desk-raster {
+      position: absolute; inset: 0; z-index: 5;
+      background: repeating-linear-gradient(transparent 0 .32%, #02092312 .42% .5%);
+      box-shadow: inset 0 0 5cqw 1.1cqw #02091eb0;
+    }
+    .desk-raster::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(transparent, #aadaff12 20%, transparent 36%);
+      animation: light-table-roll 1090ms linear both;
+    }
+    .myles97-boot-panel { z-index: 3; animation: light-table-caption 190ms 980ms ease-out both; }
+    .myles97-boot-identity { position: absolute; top: 68%; width: 100%; text-shadow: 0 0 .9cqw #68beff, 0 0 .3cqw #68beff; }
+    .myles97-boot-progress {
+      /* Keep a visible gap between every pair of segments before the camera zooms in. */
+      position: absolute; top: 80%; width: 36.5%;
+      gap: max(1px, .32cqw); padding: max(1px, .25cqw); min-height: 7px;
+      box-shadow: 0 0 .85cqw .1cqw #68beffaa, inset 0 0 .5cqw #68beff80;
     }
     .desk-registration::before, .desk-registration::after {
       content: "";
       position: absolute;
       inset: 0;
-      mask: url("/desk-scene/light-table/registration.webp") center / 100% 100% no-repeat;
+      mask: url("/desk-scene/light-table/crt-registration.webp") center / 100% 100% no-repeat;
       animation: light-table-register 360ms 690ms cubic-bezier(.24,.65,.22,1) both;
       mix-blend-mode: screen;
     }
@@ -204,9 +255,34 @@ html:has(.desk-off, .myles97-boot) { overflow: hidden; overscroll-behavior: none
   77% { opacity: .85; transform: none; }
   100% { opacity: 0; transform: none; visibility: hidden; }
 }
+@keyframes light-table-type {
+  from { width: 0; }
+  to { width: 7ch; }
+}
+@keyframes light-table-startup {
+  from { visibility: visible; }
+  to { visibility: hidden; }
+}
+@keyframes light-table-caret {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 @keyframes light-table-proof {
-  0%, 35% { opacity: 0; }
-  100% { opacity: 1; }
+  from { clip-path: inset(0 0 100%); visibility: visible; }
+  to { clip-path: inset(0); visibility: visible; }
+}
+@keyframes light-table-flash {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes light-table-scan {
+  0% { transform: translateY(0); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+@keyframes light-table-roll {
+  from { transform: translateY(66%); }
+  to { transform: translateY(51%); }
 }
 @keyframes light-table-caption {
   0% { opacity: 0; }

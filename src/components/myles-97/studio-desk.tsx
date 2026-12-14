@@ -81,7 +81,14 @@ export function StudioDesk({ children, direction, sceneId = defaultSceneId, powe
           )}
           <div className="desk-glass">
             {ambient && <span className="desk-phosphor" />}
-            {sceneId === "light-table" && direction === "in" && <span className="desk-registration" />}
+            {sceneId === "light-table" && direction === "in" && (
+              <>
+                <span className="desk-terminal">C:\&gt;<span>MDT.EXE</span></span>
+                <span className="desk-registration" />
+                <span className="desk-beam" />
+                <span className="desk-raster" />
+              </>
+            )}
             {children}
           </div>
         </div>
