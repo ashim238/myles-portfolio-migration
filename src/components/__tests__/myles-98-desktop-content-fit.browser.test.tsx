@@ -179,11 +179,12 @@ describe("Myles 98 desktop content fit", () => {
     }
   });
 
-  it("keeps the atlas lettering in frame while only the location marker pulses", async () => {
+  it("keeps the Fresh Greens scene in frame and respects reduced motion", async () => {
     const page = await browserPage({ width: 1314, height: 1057 }, renderDesktopMarkup());
     const cover = page.locator('.publication-cover[data-project="fresh-greens"]');
     const jacket = await cover.boundingBox();
-    for (const detail of [".atlas-title", ".atlas-ticket"]) {
+    expect(await cover.textContent()).not.toMatch(/Weeksville|5 min/);
+    for (const detail of [".atlas-title", ".atlas-map"]) {
       const bounds = await cover.locator(detail).boundingBox();
       if (!jacket || !bounds) throw new Error("Missing atlas cover artwork");
       expect(bounds.x).toBeGreaterThanOrEqual(jacket.x);
@@ -203,6 +204,33 @@ describe("Myles 98 desktop content fit", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     expect(await pulse()).toBe("none");
     await page.close();
+  });
+
+  it("keeps the driver in proportion on short screens and separates the TikTok title from its proofs", async () => {
+    const page = await browserPage({ width: 1280, height: 720 }, renderDesktopMarkup());
+    try {
+      const covers = page.locator("span.publication-cover");
+      const fresh = covers.locator(".atlas-map");
+      const tiktok = covers.locator(".catalog-title");
+      for (const [width, height] of [[550, 180], [266, 149]]) {
+        await covers.evaluateAll((elements, size) => {
+          for (const element of elements) {
+            if (element instanceof HTMLElement) {
+              element.style.width = size.width + "px";
+              element.style.height = size.height + "px";
+            }
+          }
+        }, { width, height });
+        const art = await fresh.locator("svg").boundingBox();
+        const title = await tiktok.boundingBox();
+        const proof = await covers.locator(".catalog-proof--dopamine").boundingBox();
+        if (!art || !title || !proof) throw new Error("Missing project artwork");
+        expect(art.width / art.height).toBeCloseTo(16 / 9, 2);
+        expect(title.x + title.width).toBeLessThan(proof.x);
+      }
+    } finally {
+      await page.close();
+    }
   });
 
   it.each(laptopViewports)(

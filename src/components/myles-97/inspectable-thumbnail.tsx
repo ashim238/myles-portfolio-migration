@@ -7,10 +7,10 @@ import { TeardownDrawing, layerDescription } from "./teardown-drawing";
 
 const descriptions: Record<ArtworkProjectId, string> = {
   "julius-design-system": "A Julius specimen sheet showing navigation, a dropdown, dialog actions, inputs, selection controls, and progress states.",
-  "fresh-greens": "Fresh Greens road atlas with the five-minute daylight route to Weeksville Heritage Center.",
-  understandingfafsa: "FAFSA & Financial Aid 101 newsletter on perforated printer paper.",
-  navi: "Prospect Park postcard with a Brooklyn park photograph and a pond postage stamp.",
-  tiktok: "Fashion catalog proof sheet with the original three template designs.",
+  "fresh-greens": "A driver waves from a map pin at the end of a winding road.",
+  understandingfafsa: "FAFSA & Financial Aid 101 newsletter peeking out of a blue envelope.",
+  navi: "A Navi postcard shows the Prospect Park boathouse and a path through a stone arch on the stamp.",
+  tiktok: "The same denim shirt appears in three TikTok ad templates.",
 };
 
 export function InspectableThumbnail({ project, title, reduced, assemblyOnly = false }: {
