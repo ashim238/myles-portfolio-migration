@@ -62,7 +62,7 @@ export default async function JuliusWebsitePage() {
         role="I was the product design intern. I took the homepage, product pages, and audience pages from early layouts to detailed designs, then built them in React with Claude Code."
         team="I reviewed the early layouts with Alexis Li, our senior designer, before showing them to the company’s vice presidents."
         goal="Show how a college could use local job postings to see whether employers needed pipefitters before deciding to train people for that work."
-        outcome="When my internship ended in November, I handed the team a working redesign to review with the co-CEOs. As of December 2026, the public Julius website still uses the earlier design."
+        outcome="I handed over a working 15-page website in November for the team to review with the co-CEOs. As of December 2026, Julius still uses its earlier public site."
         proof={{ label: "Compare the homepage drafts", href: "#homepages" }}
       />
     </header>
@@ -103,9 +103,13 @@ export default async function JuliusWebsitePage() {
         </>}>
           <div className="jw-comparison" id="industries"><IndustryCards /><OriginalPage page="industries"/></div>
           <p className="jw-after">My first design put all the jobs in a sort of visual galaxy, where each cluster was an industry and the individual stars were roles. You could see the scale, but it was easy to miss that selecting a star opened that role. A list made the roles easier to find, though fewer sectors fit on screen. <strong>With the grid, a buyer could spot Healthcare and open the card to see jobs like Medical Assistant.</strong></p>
-          <p className="jw-after">These are three of the pages I handed off in November. On Solutions, buyers could start with their type of organization. Workforce Planning showed which employers were hiring. Career Navigation showed how someone’s skills could carry over to another job.</p>
+          <p className="jw-after">Career Map showed where an electrical apprentice could go next. These shorter excerpts from Workforce Planning and a customer story show how a college could compare hiring with wages and find gaps in local healthcare training.</p>
           <HandoffPages />
-          <p className="jw-after">I also handed over a directory of the tools, two customer stories, a page explaining where the data came from, and a demo request form. When my internship ended in November, <strong>the team had a working redesign to review with the co-CEOs.</strong></p>
+          <section className="jw-handoff-summary project-proof-target" id="november-handoff" aria-labelledby="handoff-scope">
+            <h3 id="handoff-scope">What I handed off</h3>
+            <p>On November 13, my last day, I handed the team <strong>a working 15-page site in light and dark modes.</strong> A college could explore jobs by industry, browse the tools, and request a demo. The site also included a customer story library, four full stories, and a page explaining where Julius got its job data.</p>
+            <p id="handoff-launch">The team’s next step was to review the site with the co-CEOs. Before launch, they still needed final approval on the homepage copy and permission to publish the customer stories. Testing the pages on phones and with a screen reader was also on the handoff list. As of December 2026, Julius still uses its earlier public site.</p>
+          </section>
           <ProjectWorkJump currentSlug={websiteMeta.slug} projects={projects} />
         </Chapter>
       </div>

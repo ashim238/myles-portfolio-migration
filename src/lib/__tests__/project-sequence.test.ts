@@ -23,12 +23,18 @@ const projects = [
   project("navi"),
   project("understandingfafsa"),
   project("tiktok"),
+  project("julius-website"),
 ];
 
 describe("resolveNextProject", () => {
   it.each([
     [
       "julius-design-system",
+      "julius-website",
+      "I designed the Julius website to show how a college could use local hiring data to decide which jobs to train people for.",
+    ],
+    [
+      "julius-website",
       "fresh-greens",
       "For Fresh Greens, I designed and built a navigation prototype around what six Black drivers told me about planning a trip.",
     ],

@@ -9,7 +9,7 @@ const tools = [
   { anchor: "board-training-catalog", tab: "Training options", name: "Training Catalog", file: "wb-catalog", line: "A counselor can compare a pre-apprenticeship with a safety course and see who offers each one." },
 ];
 
-export function OriginalWindow({file, name}: {file: string; name: string}) {
+export function ExhibitWindow({src, name}: {src: string; name: string}) {
   const frame = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(320);
   useEffect(() => {
@@ -18,7 +18,7 @@ export function OriginalWindow({file, name}: {file: string; name: string}) {
     let observer: ResizeObserver | undefined;
     function measureFrame() {
       const body = element?.contentDocument?.body;
-      if (!body?.querySelector(".win")) return;
+      if (!body?.firstElementChild) return;
       observer?.disconnect();
       const resize = () => setHeight(Math.ceil(body.getBoundingClientRect().height));
       resize();
@@ -28,8 +28,8 @@ export function OriginalWindow({file, name}: {file: string; name: string}) {
     element.addEventListener("load", measureFrame);
     measureFrame();
     return () => { observer?.disconnect(); element.removeEventListener("load", measureFrame); };
-  }, []);
-  return <iframe ref={frame} title={name} height={height} src={'/projects/julius-website/board-windows/'+file+'.html'}/>;
+  }, [src]);
+  return <iframe ref={frame} title={name} height={height} src={src} />;
 }
 
 export function BoardWindows() {
@@ -73,7 +73,7 @@ export function BoardWindows() {
         <div className="jw-board-panel" id={id + tool.file} key={tool.file}
           inert={active !== index} aria-hidden={active !== index}>
           <div><h3>{tool.tab}</h3><p>{tool.line}</p></div>
-          <OriginalWindow file={tool.file} name={tool.name} />
+          <ExhibitWindow src={`/projects/julius-website/board-windows/${tool.file}.html`} name={tool.name} />
         </div>
       ))}
     </div>

@@ -6,6 +6,7 @@ describe("published gallery order", () => {
     const slugs = (await getPublishedProjects()).map((p) => p.slug);
     expect(slugs).toEqual([
       "julius-design-system",
+      "julius-website",
       "fresh-greens",
       "navi",
       "understandingfafsa",

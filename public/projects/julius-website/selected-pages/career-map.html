@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electrical career paths · Career Map</title>
+  <style>
+    @font-face{font-family:"Julius Inter";src:url("../career-map-action/inter-400.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+    @font-face{font-family:"Julius Inter";src:url("../career-map-action/inter-500.woff2") format("woff2");font-style:normal;font-weight:500;font-display:swap}
+    @font-face{font-family:"Julius Inter";src:url("../career-map-action/inter-600.woff2") format("woff2");font-style:normal;font-weight:600;font-display:swap}
+    :root {
+      color-scheme: dark;
+      --ground: #101a2e;
+      --ink: #f4f7fa;
+      --muted: #bbcad9;
+      --mint: #67d8ac;
+      --possible: #93a8bb;
+      --verified: #d9eceb;
+      --rule: #35445b;
+      font: 400 16px/1.45 "Julius Inter", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--ground); color: var(--ink); }
+    h1, p, fieldset, figure { margin: 0; }
+    main { --gutter: clamp(18px, 3.4vw, 40px); }
+    .mast { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 24px; padding: clamp(18px, 2.8vw, 32px) var(--gutter) 18px; }
+    h1 { font-size: clamp(24px, 3.2vw, 34px); line-height: 1.1; font-weight: 600; letter-spacing: -.035em; }
+    fieldset { display: inline-flex; padding: 3px; gap: 2px; border: 1px solid #4c6075; border-radius: 7px; }
+    .sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    label { position: relative; display: inline-flex; cursor: pointer; }
+    label span { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 11px; border-radius: 4px; font-size: 14px; font-weight: 550; color: var(--muted); }
+    label span::before { content: ""; width: 16px; border-top: 2px dotted currentColor; }
+    label:last-child span::before { border-top-style: solid; }
+    label:hover span { color: var(--ink); }
+    input:checked + span { background: #dbece5; color: #153829; }
+    input:focus-visible + span, summary:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+    .plot { position: relative; height: clamp(228px, 28vw, 296px); isolation: isolate;
+      background: radial-gradient(ellipse at 26% 55%, #62d8b00b, transparent 32%); }
+    .plot::before { content: ""; position: absolute; inset: 0 var(--gutter); z-index: -1;
+      background-image: radial-gradient(circle, #62758b77 .8px, transparent 1px); background-size: 15px 15px;
+      mask-image: radial-gradient(ellipse at 48% 51%, black 18%, transparent 76%); }
+    .routes { position: absolute; width: 100%; height: 100%; inset: 0; overflow: visible; }
+    .routes line { fill: none; stroke: var(--possible); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1 7; vector-effect: non-scaling-stroke; }
+    .routes .traced { stroke: var(--verified); stroke-width: 3; stroke-dasharray: none; }
+    .role { position: absolute; width: 0; height: 0; }
+    .origin { left: 26%; top: 55%; }
+    .journey { left: 64%; top: 22%; }
+    .controls { left: 64%; top: 77%; }
+    .role::before { content: ""; position: absolute; transform: translate(-50%, -50%); width: 21px; height: 21px; border: 4px solid var(--possible); border-radius: 50%; background: var(--ground); }
+    .origin::before { width: 25px; height: 25px; border: 5px solid var(--mint); }
+    .role-name { position: absolute; left: 23px; top: 0; transform: translateY(-50%); width: max-content; max-width: 27vw;
+      background: var(--ground); color: #e0e8ef; line-height: 1.16; font-size: clamp(16px, 2.1vw, 22px); font-weight: 550; letter-spacing: -.02em; }
+    .origin .role-name { color: var(--mint); top: 26px; left: 0; max-width: 44vw; text-align: center; transform: translateX(-50%); }
+    .map:has(#verified:checked) .journey::before { border-color: var(--mint); outline: 1px solid #69d6b16b; outline-offset: 4px; }
+    .map:has(#verified:checked) .journey .role-name { color: var(--mint); }
+    .map:has(#verified:checked) .alternative { opacity: .57; }
+    .map:has(#possible:checked) .traced, .map:has(#possible:checked) .verified-note,
+    .map:has(#verified:checked) .possible-note { display: none; }
+    .explanation { margin-inline: var(--gutter); padding: 16px 0 20px; border-top: 1px solid var(--rule); color: var(--muted); font-size: clamp(15px, 1.7vw, 17px); }
+    .explanation strong { color: var(--ink); font-weight: 600; }
+    details { background: #f5f3ec; color: #253d48; }
+    summary { width: fit-content; max-width: 100%; min-height: 44px; padding: 11px var(--gutter); cursor: pointer; color: #23435c; font-size: 14px; font-weight: 550; }
+    summary:focus-visible { outline-color: #245a76; outline-offset: -3px; }
+    .originals { padding: 0 var(--gutter) 20px; }
+    .originals p { margin: 0 0 12px; max-width: 67ch; font-size: 14px; }
+    .frames { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .frames img { display: block; width: 100%; height: auto; }
+    @media (max-width: 580px) {
+      .mast { align-items: start; flex-direction: column; gap: 12px; }
+      h1 { font-size: 25px; }
+      label span { min-height: 44px; }
+      .plot { height: 224px; margin-bottom: 26px; }
+      .role-name { max-width: 55vw; left: 0; top: 21px; text-align: center; transform: translateX(-50%); }
+      .journey .role-name { top: auto; bottom: 21px; }
+      .controls .role-name { max-width: 48vw; }
+      .origin .role-name { top: 23px; max-width: 39vw; }
+      .frames { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      html[data-motion="full"] .map:has(#verified:checked) .traced { animation: trace-route .32s cubic-bezier(.2,.7,.2,1) backwards; }
+      @keyframes trace-route { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+    }
+    @media (forced-colors: active) {
+      .role::before, .origin::before, .map:has(#verified:checked) .journey::before { border-color: CanvasText; background: Canvas; }
+      .routes line, .routes .traced { stroke: CanvasText; }
+      input:checked + span { outline: 2px solid Highlight; outline-offset: -2px; }
+    }
+  </style>
+</head>
+<body>
+<main class="map">
+  <header class="mast">
+    <h1>Electrical career paths</h1>
+    <fieldset>
+      <legend class="sr">Choose a map view</legend>
+      <label><input class="sr" id="possible" name="view" type="radio" aria-describedby="possible-note"><span>Possible moves</span></label>
+      <label><input class="sr" id="verified" name="view" type="radio" aria-describedby="verified-note" checked><span>Verified step</span></label>
+    </fieldset>
+  </header>
+  <figure>
+    <div class="plot" aria-label="Career paths from Electrical Apprentice" role="group">
+      <svg class="routes" aria-hidden="true" focusable="false">
+        <line x1="26%" y1="55%" x2="64%" y2="22%"/>
+        <line class="alternative" x1="26%" y1="55%" x2="64%" y2="77%"/>
+        <line class="traced" pathLength="1" x1="26%" y1="55%" x2="64%" y2="22%"/>
+      </svg>
+      <div class="role origin"><span class="role-name">Electrical Apprentice</span></div>
+      <div class="role journey"><span class="role-name">Journey Electrician</span></div>
+      <div class="role controls"><span class="role-name">Building Controls Technician</span></div>
+    </div>
+    <figcaption class="explanation">
+      <span class="verified-note" id="verified-note">The solid line marks the move to <strong>Journey Electrician</strong> that Julius verified with progression data.</span>
+      <span class="possible-note" id="possible-note">The dotted lines show two possible moves from <strong>Electrical Apprentice</strong> in the sample map.</span>
+    </figcaption>
+  </figure>
+  <details>
+    <summary>View the original November frames</summary>
+    <div class="originals">
+      <p>The November page left the dotted branches unlabeled. This portfolio version names Building Controls Technician from the accompanying sample map.</p>
+      <div class="frames">
+        <picture><source media="(max-width:580px)" srcset="career-map-possible-phone.webp"><img src="career-map-possible-desktop.webp" width="1270" height="532" alt="November page showing several dotted branches from Electrical Apprentice."></picture>
+        <picture><source media="(max-width:580px)" srcset="career-map-verified-phone.webp"><img src="career-map-verified-desktop.webp" width="1270" height="532" alt="November page showing a solid route from Electrical Apprentice to Journey Electrician."></picture>
+      </div>
+    </div>
+  </details>
+</main>
+<script>
+  const reader = window.frameElement?.closest('.jw-reader');
+  if (reader) {
+    const sync = () => { document.documentElement.dataset.motion = reader.dataset.readerMotion; };
+    const observer = new MutationObserver(sync);
+    observer.observe(reader, { attributes: true, attributeFilter: ['data-reader-motion'] });
+    sync();
+    addEventListener('pageshow', event => {
+      if (event.persisted) { observer.observe(reader, { attributes: true, attributeFilter: ['data-reader-motion'] }); sync(); }
+    });
+    addEventListener('pagehide', () => observer.disconnect());
+  }
+</script>
+</body>
+</html>

@@ -82,7 +82,7 @@
   .pocket97-shell .myles97-explorer[data-work-view] .work-folder-heading { padding: 12px; }
   .pocket97-shell .myles97-explorer[data-work-view] .work-folder-heading svg { width: 32px; height: 32px; }
   .pocket97-shell .work-view-bar label { padding-inline: 8px; }
-  .pocket97-shell .myles97-explorer[data-work-view=preview] .archive-file-list { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border: 0; border-bottom: 1px solid #abb0a7; }
+  .pocket97-shell .myles97-explorer[data-work-view=preview] .archive-file-list { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(var(--mobile-file-rows), auto); grid-auto-flow: column; padding: 4px; border: 0; border-bottom: 1px solid #abb0a7; }
   .archive-file-row { font-size: 13px; gap: 5px; padding-inline: 4px; }
   .pocket97-shell .myles97-explorer[data-work-view=preview] .myles97-program-actions > * { min-height: 44px; }
 }

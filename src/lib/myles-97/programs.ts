@@ -8,6 +8,7 @@ export type FeaturedProjectId =
 
 export type JuliusArtworkId = "julius-design-system";
 export type ArtworkProjectId = FeaturedProjectId | JuliusArtworkId;
+export type CoverProjectId = ArtworkProjectId | "julius-website";
 
 export type ProjectProgramId = FeaturedProjectId | `study-${string}`;
 
@@ -108,9 +109,9 @@ export function projectSlug(id: string) {
 }
 
 // Added studies use a study-prefixed program ID in the desktop shell.
-export function artworkForProgram(id: string): ArtworkProjectId | undefined {
+export function artworkForProgram(id: string): CoverProjectId | undefined {
   const slug = projectSlug(id);
-  if (isFeaturedProject(slug) || slug === "julius-design-system") return slug;
+  if (isFeaturedProject(slug) || slug === "julius-design-system" || slug === "julius-website") return slug;
 }
 
 export function isProjectProgramId(value: unknown): value is ProjectProgramId {

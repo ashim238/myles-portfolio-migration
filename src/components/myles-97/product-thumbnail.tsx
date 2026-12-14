@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { JuliusCoverFace } from "./julius-cover-art";
-import type { ArtworkProjectId } from "@/lib/myles-97/programs";
+import type { CoverProjectId } from "@/lib/myles-97/programs";
 
 function AtlasCover() {
   return <>
@@ -70,6 +70,7 @@ function SystemCover() {
 
 const covers = {
   "julius-design-system": SystemCover,
+  "julius-website": () => <JuliusCoverFace project="julius-website" />,
   "fresh-greens": AtlasCover,
   understandingfafsa: NewsletterCover,
   navi: PostcardCover,
@@ -77,7 +78,7 @@ const covers = {
 };
 
 type CoverProps = {
-  project: ArtworkProjectId;
+  project: CoverProjectId;
   reduced?: boolean;
   inspect?: boolean;
   children?: ReactNode;

@@ -24,6 +24,7 @@ export const dynamicParams = false;
 
 const dedicatedProjectSlugs = new Set<string>([
   "julius-design-system",
+  "julius-website",
   "fresh-greens",
   "understandingfafsa",
   "navi",
