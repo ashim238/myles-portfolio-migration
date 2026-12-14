@@ -3,6 +3,14 @@
 exports[`only reviewed copies of the Julius Website exhibits are served 1`] = `
 [
   {
+    "digest": "c94bd9b40cfcdac689f3d0af7a9f6fbd14f391291630543f2780e6c22ae38ffe",
+    "file": "board-page/career-routes-desktop.webp",
+  },
+  {
+    "digest": "d1b9644840ebc65197c394962a61fa0402bbf40eb8a370f41b45f3f4dd1a4dc6",
+    "file": "board-page/career-routes-phone.webp",
+  },
+  {
     "digest": "15db498ad8d3d5ce8ccfd360c54b9055a18b3e2fd5da6229079f7de71b6ac004",
     "file": "board-windows/course.html",
   },
@@ -19,19 +27,19 @@ exports[`only reviewed copies of the Julius Website exhibits are served 1`] = `
     "file": "board-windows/transfer.html",
   },
   {
-    "digest": "fc612b79507a5d7a291968d63a97eebcd1eef81ffffcfaf8fdba5524665672e6",
+    "digest": "7f49c5c92c6ca3ee6a5b60fffc11bbd605066d14e59323a9969a2d38c5dc1c51",
     "file": "board-windows/wb-catalog.html",
   },
   {
-    "digest": "943038f67f321024ba9f1217ee35f056c2fcc8049a6f636fdc683940ca1b1595",
+    "digest": "b76e19c4c6c3d1bed1f110ccb3f238eadad41d58372cec75d84d02012b7b77db",
     "file": "board-windows/wb-gaps.html",
   },
   {
-    "digest": "c4d0cda42c68d352dd53c011f5447419268bb03e548260df5974de3b26fde6d9",
+    "digest": "12a06bfd837c0b108a9f26c62cf461c96c8b22eb6601dfa9ce13e6f624d58b21",
     "file": "board-windows/wb-role.html",
   },
   {
-    "digest": "05d299f5455cfd21e39e491ed853df640fdc813146fceccab6bd344645e9fe58",
+    "digest": "673afe90784a181275c60fbd522e1ff5520e1eed64b73e6b94b8334db0d95cc2",
     "file": "board-windows/workforce-windows.css",
   },
   {
@@ -119,7 +127,7 @@ exports[`only reviewed copies of the Julius Website exhibits are served 1`] = `
     "file": "selected-pages/customer-story.html",
   },
   {
-    "digest": "40f638997015dcf521add67de4aa18d1364a95f1b1a4a5f6b6b02c7a3a2408e7",
+    "digest": "66f5e640ca2dc56408a08c0c2411a613736331b86241e5353a027458bbbd4088",
     "file": "selected-pages/workforce-planning.html",
   },
   {

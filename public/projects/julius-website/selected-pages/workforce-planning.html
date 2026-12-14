@@ -1,102 +1,235 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Workforce Planning</title>
-<style>*{box-sizing:border-box}html{margin:0;padding:0;font:18px/1.5 system-ui,sans-serif}body{display:flow-root;min-width:0;margin:0;padding:0}@media(max-width:600px){html{font-size:16px}}
-.review-workforce{background:#10192c;padding:clamp(12px,3.05vw,32px);color:#f8fafc}
-.review-workforce>h1{margin:0 0 clamp(18px,2.65vw,28px);font:500 clamp(24px,3.1vw,32px)/1.2 "Julius Inter",system-ui,sans-serif;letter-spacing:-.025em}
-.review-workforce .jwp-excerpt .jwp-card{padding:24px}
-.review-workforce .jwp-excerpt .jwp-grid{column-gap:24px}
-.review-workforce .jwp-excerpt .jwp-sample{color:#b7c5d8}
-@media(max-width:600px){.review-workforce{padding-inline:16px}}
-@container jwp-window (max-width:310px){
-  .review-workforce .jwp-excerpt .jwp-context{display:grid;gap:2px}
-  .review-workforce .jwp-excerpt .jwp-context i{display:none}
-  .review-workforce .jwp-excerpt .jwp-quality tr>:last-child{width:43%;white-space:normal}
-  .review-workforce .jwp-excerpt .jwp-quality .jwp-tag{max-width:100%;text-wrap:balance}
-  .review-workforce .jwp-excerpt .jwp-employers th.jwp-postings{width:29%;white-space:normal;text-wrap:balance}
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workforce Planning</title>
+<style>
+@font-face { font-family: "Julius Inter"; src: url("/projects/julius-website/career-map-action/inter-400.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: "Julius Inter"; src: url("/projects/julius-website/career-map-action/inter-500.woff2") format("woff2"); font-style: normal; font-weight: 500; font-display: swap; }
+@font-face { font-family: "Julius Inter"; src: url("/projects/julius-website/career-map-action/inter-600.woff2") format("woff2"); font-style: normal; font-weight: 600; font-display: swap; }
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+  margin: 0;
+  color: #0f172a;
+  font: 400 16px/1.5 "Julius Inter", system-ui, sans-serif;
 }
-
-
-.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-@font-face{font-family:"Julius Inter";src:url("../career-map-action/inter-400.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:"Julius Inter";src:url("../career-map-action/inter-500.woff2") format("woff2");font-style:normal;font-weight:500;font-display:swap}
-@font-face{font-family:"Julius Inter";src:url("../career-map-action/inter-600.woff2") format("woff2");font-style:normal;font-weight:600;font-display:swap}
-.jwp-excerpt,.jwp-excerpt *{box-sizing:border-box}
-.jwp-excerpt{container:jwp-section / inline-size;min-width:0;color:#f8fafc;font:400 16px/1.5 "Julius Inter",Arial,sans-serif;text-align:left}
-.jwp-excerpt .jwp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;row-gap:0;isolation:isolate}
-.jwp-excerpt .jwp-card{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:20px;align-items:start;min-width:0;margin:0;padding:22px;background:#15233a;border:1px solid #34455e;border-radius:10px;color:#f8fafc}
-.jwp-excerpt .jwp-intro,.jwp-excerpt .jwp-window,.jwp-excerpt .jwp-paper{min-width:0}
-.jwp-excerpt .jwp-intro{margin:0;padding:0;border:0;background:transparent}
-.jwp-excerpt .jwp-intro h2{margin:0;color:#f8fafc;font:500 24px/1.25 "Julius Inter",Arial,sans-serif;letter-spacing:-.025em;text-wrap:balance}
-.jwp-excerpt .jwp-intro p{max-width:54ch;margin:8px 0 0;color:#cbd5e1;font:400 16px/1.5 "Julius Inter",Arial,sans-serif}
-.jwp-excerpt .jwp-window{container:jwp-window / inline-size;align-self:stretch;display:flex;flex-direction:column;overflow:hidden;border:1px solid #33445e;border-radius:9px;background:#fff}
-.jwp-excerpt .jwp-titlebar{display:flex;align-items:center;gap:12px;min-height:38px;padding:8px 20px;background:#1b2b43;color:#f8fafc;font-size:14px;line-height:20px}
-.jwp-excerpt .jwp-titlebar strong{font-weight:600}
-.jwp-excerpt .jwp-lights{display:flex;gap:6px;align-items:center}
-.jwp-excerpt .jwp-lights i{width:6px;height:6px;border-radius:50%;background:#8496ad}
-.jwp-excerpt .jwp-paper{padding:0 20px 18px;background:#fff;color:#0f172a}
-.jwp-excerpt .jwp-context{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;margin:0 0 14px;padding:14px 0 12px;border-bottom:1px solid #d9e2eb;color:#475569;font-size:14px;line-height:21px}
-.jwp-excerpt .jwp-context i{color:#64748b;font-style:normal}
-.jwp-excerpt .jwp-context b{font-weight:600;color:#0f172a}
-.jwp-excerpt table{width:100%;margin:0;border:0;border-collapse:collapse;border-spacing:0;color:#0f172a;font:400 14px/1.45 "Julius Inter",Arial,sans-serif}
-.jwp-excerpt th,.jwp-excerpt td{padding:12px 6px;border:0;text-align:left;vertical-align:middle}
-.jwp-excerpt tr>:first-child{padding-left:0}
-.jwp-excerpt tr>:last-child{padding-right:0}
-.jwp-excerpt thead th{padding-top:0;padding-bottom:8px;border-bottom:1px solid #cbd5e1;color:#475569;font-weight:500;font-size:12px;line-height:18px}
-.jwp-excerpt tbody tr+tr>*{border-top:1px solid #e2e8f0}
-.jwp-excerpt tbody tr:last-child>*{padding-bottom:0}
-.jwp-excerpt .jwp-entity{display:block;font-weight:600}
-.jwp-excerpt .jwp-detail,.jwp-excerpt .jwp-inline-wage{color:#475569;font-weight:400}
-.jwp-excerpt .jwp-detail{display:block;margin-top:3px}
-.jwp-excerpt .jwp-postings,.jwp-excerpt .jwp-wage{text-align:right;font-variant-numeric:tabular-nums}
-.jwp-excerpt .jwp-postings{white-space:nowrap}
-.jwp-excerpt tbody .jwp-postings{color:#0f172a;font-weight:500;font-size:18px}
-.jwp-excerpt .jwp-wage{white-space:nowrap}
-.jwp-excerpt td.jwp-wage{color:#334155}
-.jwp-excerpt .jwp-quality tr>:last-child{width:1%;white-space:nowrap}
-.jwp-excerpt .jwp-tag{display:inline-block;padding:3px 7px;border-radius:4px;font-size:12px;font-weight:600;line-height:17px}
-.jwp-excerpt .jwp-good{color:#075a40;background:#dcf8eb}
-.jwp-excerpt .jwp-near{color:#762c00;background:#fff1e5}
-.jwp-excerpt .jwp-reference{margin:16px 0 0;padding:12px 0 0;border-top:1px solid #d9e2eb;color:#475569;font:400 14px/1.45 "Julius Inter",Arial,sans-serif}
-.jwp-excerpt .jwp-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.jwp-excerpt .jwp-inline-wage{display:none}
-.jwp-excerpt .jwp-sample{margin:7px 1px 0;color:#475569;font:400 13px/1.4 "Julius Inter",Arial,sans-serif}
-@container jwp-section (max-width:815px){
-  .jwp-excerpt .jwp-grid{grid-template-columns:1fr;gap:16px}
-  .jwp-excerpt .jwp-card{grid-row:auto;grid-template-rows:auto auto;gap:18px;padding:20px}
+.wp-county {
+  margin: 0 0 14px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
 }
-@container jwp-section (max-width:420px){
-  .jwp-excerpt .jwp-card{padding:15px;gap:16px}
-  .jwp-excerpt .jwp-intro h2{font-size:20px;line-height:1.3}
-  .jwp-excerpt .jwp-intro p{font-size:15px}
+.wp-county h1 { margin: 0; color: #f8fafc; font: 600 18px/1.3 "Julius Inter", system-ui, sans-serif; letter-spacing: -.016em; }
+.wp-county span { color: #cbd5e1; font-size: 13px; }
+.wp-windows {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19.5rem), 1fr));
+  align-items: stretch;
+  gap: 16px;
 }
-@container jwp-window (max-width:420px){
-  .jwp-excerpt .jwp-paper{padding:0 16px 16px}
-  .jwp-excerpt .jwp-titlebar{padding-inline:16px}
-  .jwp-excerpt tbody tr:nth-child(n+3){display:none}
-  .jwp-excerpt .jwp-wage{display:none}
-  .jwp-excerpt .jwp-inline-wage{display:block;margin-top:3px;font-variant-numeric:tabular-nums}
-  .jwp-excerpt tbody tr:nth-child(2)>*{padding-bottom:0}
-  .jwp-excerpt tbody .jwp-postings{font-size:16px}
+.wp-window {
+  --wp-gutter: 20px;
+  container: wp-window / inline-size;
+  min-width: 0;
+  border: 1px solid #34445a;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  color: #0f172a;
 }
-@container jwp-window (max-width:285px){
-  .jwp-excerpt .jwp-context{display:grid;gap:2px}
-  .jwp-excerpt .jwp-context i{display:none}
-  .jwp-excerpt .jwp-quality tr>:last-child{white-space:normal}
-}</style>
-</head><body class="je-embed"><main><div class="review-workforce"><h1>Questions worth answering</h1>
-<div class="jwp-excerpt"><div class="jwp-grid"><article class="jwp-card"><header class="jwp-intro"><h2>Where is demand concentrated?</h2><p>Examine hiring employers, advertised roles, locations and the skills appearing in postings.</p></header>
-  <div class="jwp-window"><div class="jwp-titlebar"><span class="jwp-lights" aria-hidden="true"><i></i><i></i><i></i></span><strong>Who’s Hiring</strong></div>
-    <div class="jwp-paper"><p class="jwp-context"><span>Riverton County</span><i aria-hidden="true">·</i><b>All roles, all cities</b></p><table class="jwp-employers"><caption class="jwp-sr">Who’s Hiring. Sample data.</caption>
-  <thead><tr><th scope="col">Employer</th><th scope="col" class="jwp-postings">Postings a year</th></tr></thead>
-  <tbody><tr><th scope="row"><span class="jwp-entity">Riverton Powerworks</span><span class="jwp-detail">Riverton · Line Installer, Solar PV Installer</span></th><td class="jwp-postings">210</td></tr>
-<tr><th scope="row"><span class="jwp-entity">Lakeside Electric Cooperative</span><span class="jwp-detail">Lakeside · Line Installer, Solar PV Installer</span></th><td class="jwp-postings">187</td></tr>
-<tr><th scope="row"><span class="jwp-entity">Northline Mechanical</span><span class="jwp-detail">Riverton · Pipefitter, HVAC Technician</span></th><td class="jwp-postings">165</td></tr></tbody></table></div>
-  </div></article><article class="jwp-card"><header class="jwp-intro"><h2>Which jobs merit attention?</h2><p>Compare roles using applicable earnings, requirements and quality-job criteria.</p></header>
-  <div class="jwp-window"><div class="jwp-titlebar"><span class="jwp-lights" aria-hidden="true"><i></i><i></i><i></i></span><strong>Quality Jobs Tracker</strong></div>
-    <div class="jwp-paper"><p class="jwp-context"><span>Riverton County</span><i aria-hidden="true">·</i><b>Top jobs by postings</b></p><table class="jwp-quality"><caption class="jwp-sr">Top three Riverton jobs by postings, sample data</caption>
-  <thead><tr><th scope="col">Occupation</th><th scope="col" class="jwp-wage">Median wage</th><th scope="col">Job quality</th></tr></thead>
-  <tbody><tr><th scope="row"><span class="jwp-entity">Solar PV Installer</span><span class="jwp-inline-wage"><span class="jwp-sr">Median wage </span>$23.40/hr</span></th><td class="jwp-wage">$23.40/hr</td><td><span class="jwp-tag jwp-near">Near living wage</span></td></tr>
-<tr><th scope="row"><span class="jwp-entity">Line Installer</span><span class="jwp-inline-wage"><span class="jwp-sr">Median wage </span>$41.80/hr</span></th><td class="jwp-wage">$41.80/hr</td><td><span class="jwp-tag jwp-good">Good job</span></td></tr>
-<tr><th scope="row"><span class="jwp-entity">Industrial Maintenance Mechanic</span><span class="jwp-inline-wage"><span class="jwp-sr">Median wage </span>$29.60/hr</span></th><td class="jwp-wage">$29.60/hr</td><td><span class="jwp-tag jwp-good">Good job</span></td></tr></tbody></table><p class="jwp-reference">Living wage in Riverton: $23.80/hr</p></div>
-  </div></article></div><p class="jwp-sample">Sample data</p></div></div>
-</main></body></html>
+.wp-window h2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 12px var(--wp-gutter);
+  background: #15233a;
+  color: #f8fafc;
+  font: 600 15px/1.35 "Julius Inter", system-ui, sans-serif;
+}
+.wp-lights { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.wp-lights i { width: 6px; height: 6px; border-radius: 50%; background: #94a9bf; }
+.wp-content { padding: 20px var(--wp-gutter) 22px; min-width: 0; }
+.wp-stage { background: #10192c; padding: clamp(16px, 3.5vw, 32px); }
+@container wp-window (max-width: 350px) {
+  .wp-window h2, .wp-content { --wp-gutter: 16px; }
+  .wp-content { padding-block: 16px; }
+}
+@media (max-width:450px) {
+  .wp-county { margin-bottom: 12px; }
+}
+@media (forced-colors: active) { .wp-window, .wp-window h2 { border: 1px solid CanvasText; } }
+/* The window supplies the frame. Its ledger shares one inset from header to rows. */
+.wp-content:has(> .hiring-table) { padding: 0; }
+.hiring-table { container: hiring-table / inline-size; }
+.hiring-ledger {
+  --ledger-inset: 20px;
+  width: 100%;
+  border-collapse: collapse;
+  color: #0f172a;
+  text-align: start;
+  line-height: 1.35;
+}
+.hiring-ledger :is(th, td) { padding-inline: var(--ledger-inset) 0; text-align: start; }
+.hiring-ledger tr > :last-child {
+  width: 1%;
+  padding-inline: 12px var(--ledger-inset);
+  white-space: nowrap;
+  text-align: end;
+}
+.hiring-ledger thead th {
+  padding-block: 8px;
+  border-bottom: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  vertical-align: bottom;
+}
+.hiring-ledger tbody :is(th, td) {
+  padding-block: 14px;
+  vertical-align: baseline;
+}
+.hiring-ledger tbody tr + tr > * { border-top: 1px solid #e2e8f0; }
+.hiring-ledger tbody th { font-size: 16px; font-weight: 600; }
+.hiring-ledger .hiring-name { text-wrap: balance; }
+.hiring-ledger .hiring-city {
+  display: block;
+  margin-top: 3px;
+  color: #526175;
+  font-size: 13px;
+  font-weight: 400;
+}
+.hiring-ledger tbody td {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+@container hiring-table (max-width: 340px) {
+  .hiring-ledger { --ledger-inset: 16px; }
+  .hiring-ledger tbody :is(th, td) { padding-block: 12px; }
+  .hiring-ledger tbody th { font-size: 15px; }
+}
+@container hiring-table (max-width: 290px) {
+  .hiring-ledger .hiring-unit { display: block; }
+  .hiring-ledger tr > :last-child { padding-inline-start: 8px; }
+}
+@media (forced-colors: active) {
+  .hiring-ledger thead th, .hiring-ledger tbody tr + tr > * { border-color: CanvasText; }
+}
+.quality-wages {
+  --wage-limit: 50;
+  --living-wage: 23.8;
+  --threshold: calc(100% * var(--living-wage) / var(--wage-limit));
+  container: quality-wages / inline-size;
+  margin: 0;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+.quality-wages figcaption { font-size: 18px; font-weight: 600; line-height: 1.3; margin: 0 0 18px; }
+.quality-wages ul { margin: 0; padding: 0; list-style: none; }
+.quality-wages li + li { margin-top: 16px; }
+.quality-wages .qw-reading {
+  display: grid; grid-template-columns: auto 1fr auto; column-gap: 8px; row-gap: 3px;
+  align-items: baseline; line-height: 1.3;
+}
+.quality-wages strong { font-size: 15px; font-weight: 600; }
+.quality-wages .qw-reading b { grid-column: 3; grid-row: 1; font-size: 16px; font-weight: 600; }
+.quality-wages .qw-status { justify-self: start; align-self: center; border-radius: 4px; padding: 2px 6px; font-size: 12px; font-weight: 500; }
+.quality-wages .qw-near { background: #fff1e5; color: #762c00; }
+.quality-wages .qw-good { background: #dcf8eb; color: #075a40; }
+.quality-wages .qw-track {
+  position: relative; height: 20px; margin-top: 5px;
+  background: linear-gradient(#cbd5e1,#cbd5e1) center / 100% 1px no-repeat;
+}
+.quality-wages .qw-track::before {
+  content: ""; position: absolute; left: var(--threshold); top: 0; bottom: 0;
+  border-left: 1px dashed #64748b;
+}
+.quality-wages .qw-track i {
+  position: absolute; top: 50%; left: calc(100% * var(--median) / var(--wage-limit));
+  width: 10px; height: 10px; background: #3c6dd0; border-radius: 50%; transform: translate(-50%, -50%);
+}
+.quality-wages .qw-axis {
+  position: relative; display: flex; justify-content: space-between;
+  margin: 0; min-height: 36px; color: #475569; font-size: 12px; line-height: 1.35;
+}
+.quality-wages .qw-reference {
+  position: absolute; top: 0; left: var(--threshold); transform: translateX(-50%);
+  display: grid; justify-items: center; white-space: nowrap;
+}
+.quality-wages .qw-reference b { color: #334155; font-weight: 600; }
+.quality-wages .qw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@container quality-wages (max-width: 320px) {
+  .quality-wages .qw-reading { grid-template-columns: 1fr auto; }
+  .quality-wages .qw-reading b { grid-column: 2; }
+  .quality-wages .qw-status { grid-column: 1; grid-row: 2; }
+}
+@media (forced-colors: active) {
+  .quality-wages .qw-track { background: none; }
+  .quality-wages .qw-track::after { content: ""; position: absolute; inset: 50% 0 auto; border-top: 1px solid CanvasText; }
+  .quality-wages .qw-track i { z-index: 1; background: CanvasText; forced-color-adjust: none; }
+}
+</style>
+</head>
+<body>
+<main class="wp-stage" aria-label="Workforce Planning">
+  <header class="wp-county"><h1>Riverton County</h1><span>Sample data</span></header>
+  <div class="wp-windows">
+    <section class="wp-window" aria-labelledby="hiring-a-title">
+  <h2 id="hiring-a-title"><span class="wp-lights" aria-hidden="true"><i></i><i></i><i></i></span>Who’s Hiring</h2>
+  <div class="wp-content">
+<div class="hiring-table">
+  <table class="hiring-ledger" aria-label="Employers ranked by annual job postings">
+    <thead>
+      <tr>
+        <th scope="col">Employer</th>
+        <th scope="col">Annual <span class="hiring-unit">postings</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><span class="hiring-name">Riverton Powerworks</span> <span class="hiring-city">Riverton</span></th>
+        <td>210</td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="hiring-name">Lakeside Electric Cooperative</span> <span class="hiring-city">Lakeside</span></th>
+        <td>187</td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="hiring-name">Northline Mechanical</span> <span class="hiring-city">Riverton</span></th>
+        <td>165</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+  </div>
+</section>
+    <section class="wp-window" aria-labelledby="quality-a-title">
+  <h2 id="quality-a-title"><span class="wp-lights" aria-hidden="true"><i></i><i></i><i></i></span>Quality Jobs Tracker</h2>
+  <div class="wp-content">
+<figure class="quality-wages">
+  <figcaption>Median hourly wage</figcaption>
+  <ul role="list">
+    <li>
+      <div class="qw-reading"><strong>Solar PV Installer</strong><span class="qw-status qw-near">Near living wage</span><b>$23.40</b></div>
+      <div class="qw-track" aria-hidden="true"><i style="--median:23.40"></i></div>
+    </li>
+    <li>
+      <div class="qw-reading"><strong>Line Installer</strong><span class="qw-status qw-good">Good job</span><b>$41.80</b></div>
+      <div class="qw-track" aria-hidden="true"><i style="--median:41.80"></i></div>
+    </li>
+  </ul>
+  <div class="qw-axis"><span aria-hidden="true">$0</span><span class="qw-reference"><b>$23.80<span class="qw-sr"> per hour</span></b>Living wage</span><span aria-hidden="true">$50</span></div>
+</figure>
+  </div>
+</section>
+  </div>
+</main>
+</body>
+</html>
