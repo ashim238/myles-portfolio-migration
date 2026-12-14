@@ -40,8 +40,8 @@
 .publication-cover[data-project="understandingfafsa"] { background: #ffcebb; }
 .mail-envelope {
   top: 6%;
-  left: 50%;
-  translate: -50%;
+  inset-inline: 0;
+  margin-inline: auto;
   width: min(80%, 142cqh);
   height: 108%;
   transform: rotate(-6deg);
