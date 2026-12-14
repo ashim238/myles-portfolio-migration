@@ -36,7 +36,7 @@ html[data-m97-cold-boot="pending"] .myles97-shell[data-m97-initializing]::before
 .desk-glass .myles97-boot-identity { gap: 2.4cqw; opacity: 1; animation: none; }
 .desk-glass .myles97-boot-name { font: bold 4cqw/1.25 'Courier New',monospace; color: var(--boot-ink); }
 .desk-glass .myles97-boot-progress { width: 37%; height: 2.3cqw; padding: .25cqw; border: .25cqw solid var(--boot-fill); }
-.desk-glass .myles97-boot-progress-segment { background: var(--boot-fill); animation-fill-mode: both; }
+.desk-glass .myles97-boot-progress-segment { background: var(--boot-fill); }
 .desk-glass .myles97-boot-post, .desk-glass .myles97-boot-loading { position: absolute; left: 9%; top: 8%; font: 2.1cqw/1.2 monospace; color: var(--boot-fill); min-height: 0; }
 .desk-glass .myles97-boot-loading { top: auto; bottom: 8%; }
 .desk-switch, .myles97-boot:has(.desk-view) .myles97-boot-skip { position: absolute; bottom: max(24px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); display: inline-flex; justify-content: center; align-items: center; gap: .65em; min-height: 44px; padding: .65em 1.2em; margin: 0; border: 1px solid #dbe6d7; border-radius: 4px; background: #26302e; color: #f5f3e6; box-shadow: 0 3px 10px #0018154a; font: 600 .92rem/1.25 var(--m97-ui-font); cursor: pointer; }

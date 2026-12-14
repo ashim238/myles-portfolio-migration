@@ -64,6 +64,17 @@ describe("Myles 98 BootSequence", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
+  it("finishes a backgrounded boot so returning to the tab cannot reveal a partial bar", () => {
+    const onComplete = vi.fn();
+    render(<BootSequence eligible onComplete={onComplete} />);
+    vi.spyOn(document, "hidden", "get").mockReturnValue(true);
+    fireEvent(document, new Event("visibilitychange"));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    act(() => vi.runAllTimers());
+    expect(onComplete).toHaveBeenCalledTimes(1);
+    expect(onComplete).toHaveBeenCalledWith("automatic");
+  });
+
   it("waits for the scene to decode and releases a stalled image", () => {
     const original = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "decode");
     Object.defineProperty(HTMLImageElement.prototype, "decode", {
@@ -133,6 +144,39 @@ describe("Myles 98 BootSequence", () => {
     ).toHaveLength(16);
   });
 
+  it("paints an empty track after a late caption and fills in order even after a dropped frame", () => {
+    let nextFrame: FrameRequestCallback | undefined;
+    vi.spyOn(window, "requestAnimationFrame").mockImplementation(callback => {
+      nextFrame = callback;
+      return 1;
+    });
+    function paint(time: number) {
+      const callback = nextFrame;
+      nextFrame = undefined;
+      expect(callback).toBeDefined();
+      act(() => callback!(time));
+    }
+    const { container } = render(<BootSequence eligible onComplete={vi.fn()} />);
+    const panel = container.querySelector(".myles97-boot-panel")!;
+    const segments = Array.from(panel.querySelectorAll(".myles97-boot-progress-segment"));
+    const lit = () => segments.filter(segment => segment.hasAttribute("data-filled"));
+    // React listens for the prefixed event in jsdom, which lacks AnimationEvent.
+    const fadeEnd = "AnimationEvent" in window ? "animationend" : "webkitAnimationEnd";
+    act(() => vi.advanceTimersByTime(1600));
+    fireEvent(panel.querySelector("strong")!, new Event(fadeEnd, { bubbles: true }));
+    expect(nextFrame).toBeUndefined();
+    fireEvent(panel, new Event(fadeEnd, { bubbles: true }));
+    paint(1600);
+    expect(lit()).toHaveLength(0);
+    paint(1640);
+    expect(lit()).toEqual(segments.slice(0, 1));
+    paint(1900);
+    expect(lit()).toEqual(segments.slice(0, 2));
+    for (let index = 1; index <= 14; index++) paint(1900 + index * 40);
+    expect(lit()).toEqual(segments);
+    expect(nextFrame).toBeUndefined();
+  });
+
   it("leaves every segment visible when motion is reduced", () => {
     const systemReducedStart = myles97Css.indexOf(
       "@media (prefers-reduced-motion: reduce)",
@@ -150,8 +194,8 @@ describe("Myles 98 BootSequence", () => {
       /\.myles97-boot-progress-segment\s*\{([\s\S]*?)\n\}/,
     )?.[1];
 
-    expect(segmentRule).toContain("animation:");
-    expect(segmentRule).not.toContain("infinite");
+    expect(segmentRule).toMatch(/opacity:\s*0/);
+    expect(myles97Css).toMatch(/\.myles97-boot-progress-segment\[data-filled\]\s*\{\s*opacity:\s*1/);
     for (const reducedRules of [systemReducedRules, savedReducedRules]) {
       expect(reducedRules).toContain(".myles97-boot-progress-segment");
       expect(reducedRules).toMatch(/animation:\s*none\s*!important/);
