@@ -10,9 +10,27 @@ const tick = "/projects/tiktok/system/";
 const round = n => Number(n.toFixed(3));
 const part = (label, revealGroup, rect, landing, image, options = {}) => ({ label, revealGroup, rect, landing, image, ...options });
 
+// Cut the three controls from the same 1280 × 720 sheet used on the cover.
+// Adjacent crops share the baseline and registration marks when assembled.
+function specimen(label, group, x, width, landing) {
+  const scale = 7 / 16;
+  const y = 338, height = 232;
+  return part(label, group, [x * scale, 0, width * scale, height * scale], landing, null, {
+    imprints: [{ file: art+"julius/system-cover.webp", x: -x * scale, y: -y * scale, width: 1280 * scale, height: 720 * scale }],
+  });
+}
+
 // rect = position on the assembled page. landing = optical center on the 640 × 360 spread.
 // Separate content in reading order, with a second axis for inset controls or loose inserts.
 const models = {
+  "julius-design-system": {
+    paper: "#e4ddca", edge: "#8a877a", elevation: 65,
+    parts: [
+      specimen("Selected checkbox", 0, 68, 228, [94, 242]),
+      specimen("Toggle on", 1, 296, 420, [264, 194]),
+      specimen("Remote filter chip", 2, 716, 496, [490, 130]),
+    ],
+  },
   "fresh-greens": {
     paper: "#e1ead7", edge: "#627968", elevation: 65,
     parts: [

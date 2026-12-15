@@ -2,11 +2,12 @@
 
 import { useId, useRef, useState } from "react";
 import type { ArtworkProjectId } from "@/lib/myles-97/programs";
+import { systemCoverDescription } from "./julius-cover-art";
 import { ProductThumbnail } from "./product-thumbnail";
 import { TeardownDrawing, layerDescription } from "./teardown-drawing";
 
 const descriptions: Record<ArtworkProjectId, string> = {
-  "julius-design-system": "A Julius specimen sheet showing navigation, a dropdown, dialog actions, inputs, selection controls, and progress states.",
+  "julius-design-system": systemCoverDescription,
   "fresh-greens": "A driver waves from a map pin at the end of a winding road.",
   understandingfafsa: "FAFSA & Financial Aid 101 newsletter peeking out of a blue envelope.",
   navi: "A Navi postcard shows the Prospect Park boathouse and a path through a stone arch on the stamp.",

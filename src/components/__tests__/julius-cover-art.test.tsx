@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { JuliusCoverFace } from "@/components/myles-97/julius-cover-art";
@@ -33,12 +34,12 @@ describe("Julius reader cover motion", () => {
     vi.unstubAllGlobals();
   });
 
-  it("waits for the opening window and visible cover, then registers all six specimens together", () => {
+  it("waits for the opening window and visible cover, then registers the three controls together", () => {
     document.documentElement.classList.add("project-enter-lock");
     render(<JuliusCoverFace project="julius-design-system" animated />);
     const cover = screen.getByRole("img", { name: /specimen sheet/ });
     expect(observe).not.toHaveBeenCalled();
-    expect(cover.querySelectorAll('[data-ink="specimens"] > use')).toHaveLength(6);
+    expect(cover.querySelector('[data-ink="specimens"]')?.children).toHaveLength(3);
     document.documentElement.classList.remove("project-enter-lock");
     window.dispatchEvent(new Event(PROJECT_ENTER_COMPLETE));
     expect(observe).toHaveBeenCalledWith(cover);
@@ -89,12 +90,18 @@ describe("Julius reader cover motion", () => {
     expect(cover).not.toHaveAttribute("data-entered");
   });
 
-  it("keeps the original artwork available for thumbnails and direct chapter links", () => {
+  it("uses the same specimen artwork in the project pane and reader, even on a direct chapter link", () => {
     const { container, rerender } = render(<JuliusCoverFace project="julius-design-system" />);
     expect(container.querySelector("img")).toHaveAttribute("src", "/projects/preview-art/julius/system-cover.webp");
-    expect(container.querySelector("svg")).toBeNull();
+    const source = "/projects/preview-art/julius/system-cover.svg";
+    const sheet = readFileSync("public" + source, "utf8");
+    const layers = () => Array.from(container.querySelectorAll("use"), node => node.getAttribute("href"));
+    const thumbnail = layers();
+    expect(thumbnail).toEqual(["base", "letter", "checkbox", "track", "thumb", "chip"].map(id => source + "#" + id));
+    for (const layer of thumbnail) expect(sheet).toContain('id="' + layer?.split("#")[1] + '"');
     window.history.replaceState(null, "", "#shared-timing");
     rerender(<JuliusCoverFace project="julius-design-system" animated />);
+    expect(layers()).toEqual(thumbnail);
     expect(observe).not.toHaveBeenCalled();
     expect(screen.getByRole("img", { name: /specimen sheet/ })).not.toHaveAttribute("data-entered");
   });
