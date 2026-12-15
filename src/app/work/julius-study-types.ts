@@ -45,7 +45,6 @@ export type JuliusStudy = {
   slug: string;
   title: string;
   summary: string;
-  background?: string;
   role: string;
   team: string;
   timeframe: string;

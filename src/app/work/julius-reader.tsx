@@ -46,15 +46,14 @@ export async function JuliusReader({ study }: { study: JuliusStudy }) {
   return (
     <ReaderShell slug={study.slug} title={study.title} className="document-study julius-reader">
       <div className="case-frontispiece">
-        <header className="hero project-hero">
-          <p className="julius-dateline">Julius Education <span aria-hidden="true">/</span> {study.timeframe}</p>
-          <h1 id="project-title" className="project-hero-title">{study.title}</h1>
-          <p className="project-hero-lede"><StudyProse text={study.summary} /></p>
-          {study.background && <p className="project-hero-lede">{study.background}</p>}
-        </header>
         <div className="project-cover julius-cover" data-project-enter-cover>
           <JuliusCoverFace project="julius-design-system" animated />
         </div>
+        <header className="hero project-hero">
+          <p className="julius-dateline">{study.timeframe}</p>
+          <h1 id="project-title" className="project-hero-title">{study.title}</h1>
+          <p className="project-hero-lede">{study.summary}</p>
+        </header>
         <ProjectOpeningFacts
           role={study.role}
           team={study.team}
