@@ -210,15 +210,6 @@
   .catalog-edition { font-size: min(5.18cqw, 12cqh); }
 }
 
-/* The project link moves one detail on the printed cover. */
-.jacket-switch {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  visibility: hidden;
-  pointer-events: none;
-}
 /* The road meets the pin at (489, 245) on the 640 × 360 cover. */
 .atlas-map::before {
   content: "";
@@ -233,6 +224,7 @@
   border-radius: 50%;
   opacity: 0;
 }
+/* The project link moves one detail on the printed cover. */
 @media (prefers-reduced-motion: no-preference) {
   .publication-cover[data-detail-active=true][data-reduced=false]:not([data-m97-motion=reduce] *) {
     .atlas-map::before { animation: atlas-locate 720ms ease-out; }
@@ -241,10 +233,8 @@
     .postcard-stamp { animation: postcard-seat-stamp 540ms ease-out; }
     .mail-letter { animation: mail-lift 760ms cubic-bezier(.3,0,.2,1); }
     .catalog-proof { animation: catalog-fan 700ms cubic-bezier(.3,0,.2,1); }
-    .jacket-progress-fill { transform-box: fill-box; transform-origin: left; animation: jacket-fill 780ms ease-in-out; }
-    .jacket-switch { animation: jacket-show-switch 780ms step-end; }
-    .jacket-switch > rect { animation: jacket-switch-ink 780ms ease-in-out; }
-    .jacket-switch circle { animation: jacket-switch-thumb 780ms cubic-bezier(.3,.15,.2,1); }
+    .jacket-switch-track { animation: jacket-switch-ink 780ms ease-in-out; }
+    .jacket-switch-thumb { animation: jacket-switch-thumb 780ms cubic-bezier(.3,.15,.2,1); }
   }
 }
 @keyframes atlas-wave {
@@ -271,21 +261,11 @@
 @keyframes catalog-fan {
   45% { translate: var(--fan-x, 0) var(--fan-y, 0); rotate: var(--fan-rotate, 0deg); }
 }
-@keyframes jacket-fill {
-  0%, 100% { transform: scaleX(1); }
-  35% { transform: scaleX(.12); }
-  82% { transform: scaleX(1); }
-}
-@keyframes jacket-show-switch {
-  from { visibility: visible; }
-  to { visibility: hidden; }
-}
 @keyframes jacket-switch-thumb {
   0%, 100% { transform: none; }
-  34%, 56% { transform: translateX(-35px); }
+  34%, 56% { transform: translateX(-152px); }
 }
 @keyframes jacket-switch-ink {
-  0%, 100% { fill: #26364b; }
   34%, 56% { fill: #a6afba; }
 }
 

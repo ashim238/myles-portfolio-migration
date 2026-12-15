@@ -10,7 +10,7 @@ order: 0.5
 tags:
   - Design system
 coverImage: /projects/preview-art/julius/system-cover.webp
-coverAlt: A printed Julius component specimen sheet with six groups, including dialog actions, form fields, and navigation.
+coverAlt: A Julius specimen sheet with a checked box, a blue toggle, and a removable Remote filter.
 sections:
   - title: Reviewing a dialog
     body: Compare the centered dialog buttons we tried with the full-row layout I chose.

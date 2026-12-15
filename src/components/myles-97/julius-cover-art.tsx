@@ -6,6 +6,8 @@ import { PROJECT_ENTER_COMPLETE } from "@/lib/project-enter";
 import type { JuliusArtworkId } from "@/lib/myles-97/programs";
 import "./julius-cover-art.css";
 
+export const systemCoverDescription = "A Julius specimen sheet with a checked box, a blue toggle, and a removable Remote filter.";
+
 const artwork = {
   "julius-website": {
     file: "website-cover",
@@ -14,7 +16,7 @@ const artwork = {
   },
   "julius-design-system": {
     file: "system-cover",
-    description: "A Julius specimen sheet showing navigation, a dropdown, dialog actions, inputs, selection controls, and progress states.",
+    description: systemCoverDescription,
     inks: ["base", "letter"],
   },
 } as const;
@@ -80,17 +82,20 @@ export function JuliusCoverFace({ project, animated = false }: {
   return (
     <span ref={element} className="julius-jacket" data-jacket={project}
       role={animated ? "img" : undefined} aria-label={animated ? art.description : undefined}>
-      {/* The same original artwork is used as a static first paint and at rest. */}
+      {/* First paint and fallback while the vector layers load. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={source + ".webp"} alt="" width="1280" height="720" decoding="async" />
-      {animated && (
+      {(animated || project === "julius-design-system") && (
         <svg className="julius-jacket-inks" viewBox="0 0 1280 720" aria-hidden="true" focusable="false">
           {art.inks.map(ink => <use key={ink} data-ink={ink} href={source + ".svg#" + ink} />)}
           {project === "julius-design-system" && (
             <g data-ink="specimens">
-              {["sidebar", "dropdown", "dialog", "fields", "selection", "status"].map(ink =>
-                <use key={ink} href={source + ".svg#" + ink} />
-              )}
+              <use href={source + ".svg#checkbox"} />
+              <g data-ink="toggle" fill="#385fc8">
+                <use className="jacket-switch-track" href={source + ".svg#track"} />
+                <use className="jacket-switch-thumb" href={source + ".svg#thumb"} />
+              </g>
+              <use href={source + ".svg#chip"} />
             </g>
           )}
           {project === "julius-website" && (
