@@ -52,7 +52,7 @@
   position: absolute;
   inset: 0;
   background: #163856;
-  clip-path: polygon(0 42%, 47% 1%, 50% 0, 53% 1%, 100% 42%, 100% 100%, 0 100%);
+  clip-path: polygon(0 42%, 50% 0, 100% 42%, 100% 100%, 0 100%);
 }
 .mail-letter {
   position: absolute;
