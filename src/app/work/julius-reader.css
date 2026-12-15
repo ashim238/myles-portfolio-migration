@@ -20,7 +20,10 @@
   color: var(--cover-ink);
   font: 600 .85rem/1.5 var(--m97-ui-font);
 }
-.julius-dateline span { padding-inline: .45em; }
+.reader-mode.julius-reader .case-frontispiece .project-opening-facts-row {
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: .8rem;
+}
 @media (max-width: 767px), (pointer: coarse) {
   .reader-mode.julius-reader .project-toc-list--open .project-toc-text {
     display: block;
@@ -33,7 +36,7 @@
 }
 .reader-mode.julius-reader .julius-cover {
   min-width: 0;
-  align-self: start;
+  align-self: center;
   animation: none;
 }
 .reader-mode.julius-reader .case-book .project-chapter > .project-section-body {
