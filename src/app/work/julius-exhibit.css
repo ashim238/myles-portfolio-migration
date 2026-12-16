@@ -69,10 +69,20 @@
   margin: auto;
   object-fit: contain;
 }
-.julius-exhibit-panel[data-dialog-comparison] .julius-picture picture {
-  padding: clamp(16px, 4vw, 48px) 12px;
-  min-height: clamp(240px, 31vw, 360px);
+.julius-exhibit-panel[data-dialog-comparison] .julius-picture {
+  background: #e8ecf1;
+  border-color: #bdc5d1;
 }
+.julius-exhibit-panel[data-dialog-comparison] picture {
+  min-height: 320px;
+  padding: 24px 12px;
+}
+.julius-exhibit-panel[data-dialog-comparison] img {
+  width: min(100%, 400px);
+  border-radius: 10px;
+  box-shadow: 0 2px 5px #10203912, 0 12px 26px -10px #12213938;
+}
+.julius-exhibit-panel[data-dialog-comparison="phone"] img { max-width: 343px; }
 .julius-picture-action {
   position: absolute;
   top: .5rem;
@@ -130,7 +140,7 @@
   .julius-picture img { max-height: 76svh; }
   .reader-mode .julius-exhibit .julius-caption { font-size: 13px; }
   .julius-picture-action { min-height: 24px; padding-inline: 5px; font-size: 0; gap: 0; }
-  .julius-exhibit-panel[data-dialog-comparison] .julius-picture picture { min-height: 234px; padding: 16px 8px; }
+  .julius-exhibit-panel[data-dialog-comparison] picture { min-height: 234px; padding: 34px 10px 22px; }
 }
 @media (forced-colors: active) {
   .reader-mode .julius-exhibit .julius-options .reader-control[aria-pressed="true"] { color: HighlightText; background: Highlight; }

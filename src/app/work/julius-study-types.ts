@@ -50,7 +50,7 @@ export type JuliusStudy = {
   timeframe: string;
   goal: string;
   outcome: string;
-  proof: { label: string; href: string };
+  proof: { label: string; href: string; newTab?: boolean };
   cover: Exhibit;
   chapters: JuliusChapter[];
 };
