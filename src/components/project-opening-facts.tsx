@@ -8,6 +8,7 @@ type ProjectOpeningFactsProps = {
   proof: {
     label: string;
     href: string;
+    newTab?: boolean;
   };
 };
 
@@ -37,12 +38,14 @@ export function ProjectOpeningFacts({
       </dl>
       <a
         className="project-opening-facts-action reader-control"
-        aria-label={`Open proof: ${proof.label}`}
+        aria-label={proof.newTab ? `${proof.label} (opens in a new tab)` : `Open proof: ${proof.label}`}
+        target={proof.newTab ? "_blank" : undefined}
+        rel={proof.newTab ? "noopener noreferrer" : undefined}
         href={proof.href}
       >
-        <span className="project-opening-facts-action-label">Open proof</span>
+        {!proof.newTab && <span className="project-opening-facts-action-label">Open proof</span>}
         <span className="project-opening-facts-action-text">{proof.label}</span>
-        <CommandIcon name="next" />
+        <CommandIcon name={proof.newTab ? "external" : "next"} />
       </a>
     </section>
   );

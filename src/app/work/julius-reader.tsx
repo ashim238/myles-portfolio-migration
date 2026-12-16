@@ -7,7 +7,9 @@ import { ProjectToc } from "@/components/project-toc";
 import { getPublishedProjects, readImageDimensions } from "@/lib/content";
 import { TimingSpecimen } from "./julius-design-system/timing-specimen";
 import { JuliusExhibit } from "./julius-exhibit";
-import { LibraryInventory } from "./julius-design-system/library-inventory";
+import { CareerColorStudy } from "./julius-design-system/career-color-study";
+import { SidebarComparison } from "./julius-design-system/sidebar-comparison";
+import { LibraryAudit, LibraryInventory } from "./julius-design-system/library-inventory";
 import { ComponentTrial } from "./julius-design-system/docs-trial";
 import type { Exhibit, JuliusStudy } from "./julius-study-types";
 import "./julius-reader.css";
@@ -42,7 +44,10 @@ function Copy({ paragraphs }: { paragraphs: string[] }) {
 
 export async function JuliusReader({ study }: { study: JuliusStudy }) {
   const projects = await getPublishedProjects();
-  const sections = study.chapters.map(({ id, stage, title }) => ({ id, stage, title }));
+  const sections = study.chapters.map(({ id, stage, title }) => ({
+    id, stage, title,
+    previousId: id === "dialog-review" ? "component-review-flow" : undefined,
+  }));
   return (
     <ReaderShell slug={study.slug} title={study.title} className="document-study julius-reader">
       <div className="case-frontispiece">
@@ -63,15 +68,11 @@ export async function JuliusReader({ study }: { study: JuliusStudy }) {
         />
       </div>
       <div className="case-book">
-        <aside className="book-index" aria-label="Chapter index"><ProjectToc sections={sections} /></aside>
+        <aside className="book-index" aria-label="Chapter index"><ProjectToc sections={sections} readingEndId="november-library" /></aside>
         <div className="book-pages">
-          <div className="julius-library-specimen">
-            <SizedExhibit exhibit={study.cover} />
-            <LibraryInventory />
-          </div>
           {study.chapters.map((chapter, index) => (
             <article key={chapter.id} className="project-chapter" aria-labelledby={chapter.id}>
-              <header className="chapter-opening">
+              <header className="chapter-opening" id={sections[index].previousId}>
                 <p className="project-chapter-meta">
                   <span className="project-chapter-stage">{chapter.stage}</span>
                   <span className="project-chapter-count">{index + 1} of {sections.length}</span>
@@ -80,30 +81,44 @@ export async function JuliusReader({ study }: { study: JuliusStudy }) {
               </header>
               <Copy paragraphs={chapter.paragraphs} />
               {chapter.id === "shared-timing" && <TimingSpecimen />}
-              {(chapter.id === "sidebar" || chapter.id === "color" || chapter.id === "docs-site") && <ComponentTrial kind={chapter.id} />}
-              {chapter.id === "docs-site" && (
-                <section className="julius-release-flow" aria-labelledby="component-review-flow">
-                  <h3 id="component-review-flow">Component review and release</h3>
-                  <ol>
-                    <li><strong>Shared review form</strong><p>Alexis and I used the same Claude artifact each round. I put the live options beside my question so she could try them and leave me a note.</p><a href="#dialog-review">See the dialog review</a></li>
-                    <li><strong>Visual check</strong><p>I listed the changes we’d agreed on in the pull request. Chromatic compared the Storybook examples with the previous version so we could spot anything else that moved.</p></li>
-                    <li><strong>Docs update</strong><p>I wrote the usage guidance in the same pull request as the component. When we built the docs from a release, the examples used that version of the library.</p></li>
-                  </ol>
-                </section>
+              {chapter.id === "sidebar" && <SidebarComparison />}
+              {chapter.id === "color" && <CareerColorStudy />}
+              {chapter.id === "docs-site" && <ComponentTrial kind="docs-site" />}
+              {chapter.exhibits?.map((exhibit) =>
+                chapter.id === "dialog-review" && exhibit.kind === "image" ? (
+                  <details className="julius-release-index" key={exhibit.title}>
+                    <summary>See the review form I built for the senior designer<span className="julius-release-toggle" aria-hidden="true" /></summary>
+                    <SizedExhibit exhibit={exhibit} />
+                  </details>
+                ) : <SizedExhibit key={exhibit.title} exhibit={exhibit} />
               )}
-              {chapter.exhibits?.map((exhibit) => chapter.id === "color" ? (
-                <details className="julius-color-reference" key={exhibit.title}>
-                  <summary>See the button on Career Map</summary>
-                  <SizedExhibit exhibit={exhibit} />
-                </details>
-              ) : <SizedExhibit key={exhibit.title} exhibit={exhibit} />)}
               {chapter.examples?.map(example => (
-                <Fragment key={example.trial}>
-                  <Copy paragraphs={[example.text]} />
-                  <ComponentTrial kind={example.trial} />
-                </Fragment>
+                example.trial === "disabled-buttons" ? (
+                  <details key={example.trial} className="julius-release-index">
+                    <summary>How I handled disabled buttons<span className="julius-release-toggle" aria-hidden="true" /></summary>
+                    <Copy paragraphs={[example.text]} />
+                    <ComponentTrial kind={example.trial} />
+                  </details>
+                ) : (
+                  <Fragment key={example.trial}>
+                    <Copy paragraphs={[example.text]} />
+                    <ComponentTrial kind={example.trial} />
+                  </Fragment>
+                )
               ))}
               {chapter.after && <Copy paragraphs={chapter.after} />}
+              {chapter.id === "sidebar" && <LibraryAudit />}
+              {chapter.id === "color" && (
+                <details className="julius-release-index">
+                  <summary>Try the colors on a pair of buttons<span className="julius-release-toggle" aria-hidden="true" /></summary>
+                  <ComponentTrial kind="color" />
+                </details>
+              )}
+              {chapter.id === "docs-site" && (
+                <LibraryInventory>
+                  <SizedExhibit exhibit={study.cover} />
+                </LibraryInventory>
+              )}
             </article>
           ))}
         </div>

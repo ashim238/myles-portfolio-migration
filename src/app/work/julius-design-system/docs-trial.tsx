@@ -9,21 +9,14 @@ const trials = {
     title: "Compare the original and revised Julius disabled field",
     path: "/projects/julius-design-system/fields-preview/index.html",
     channel: "julius-fields-preview",
-    caption: "The example opens after the fix. I gave the disabled field a pale Slate fill. Switch to “Before the fill” to see how similar the two fields looked when they both had a white background.",
+    caption: "I gave the disabled field a pale Slate background so the editable field stood out.",
   },
   "disabled-buttons": {
     heading: "Disabled buttons on light and dark surfaces",
     title: "Try enabled and disabled Julius buttons on two surfaces",
     path: "/projects/julius-design-system/disabled-buttons-preview/index.html",
     channel: "julius-disabled-buttons-preview",
-    caption: "Turn off “Disable buttons” to try the four actions. Turn it back on and look at the secondary button. It keeps its outline on both backgrounds.",
-  },
-  sidebar: {
-    heading: "Sidebar alignment",
-    title: "Julius sidebar with keylines and row density controls",
-    path: "/projects/julius-design-system/sidebar-preview/index.html",
-    channel: "julius-sidebar-preview",
-    caption: "I made compact spacing an option for data-heavy desktop views. Switch row sizes and follow the left keyline from the title down to the copyright.",
+    caption: "The secondary button keeps its outline on both backgrounds, even when it’s disabled.",
   },
   color: {
     heading: "Primary and secondary buttons",
@@ -37,7 +30,7 @@ const trials = {
     title: "Julius docs homepage with a working job search and component guides",
     path: "/projects/julius-design-system/docs-preview/index.html",
     channel: "julius-docs-preview",
-    caption: "I used a switch for “Email me new postings” because it changes the alert setting right away. I’d use a checkbox for “I agree to the terms.” You can review that choice before you submit the form.",
+    caption: "This preview includes four guides. Open Toggle to see when to use a switch instead of a checkbox.",
   },
 };
 
@@ -49,10 +42,6 @@ const stills = {
   "disabled-buttons": {
     src: "disabled-buttons.webp", phone: undefined,
     alt: "Four disabled button variants on light and dark surfaces.",
-  },
-  sidebar: {
-    src: "sidebar-guides.webp", phone: undefined,
-    alt: "The sidebar with three keylines marking the icons, labels, and right controls.",
   },
   color: {
     src: "color-preview/buttons.png", phone: undefined,

@@ -187,7 +187,7 @@ export function JuliusExhibit({
           value={index} onChange={setSelected} panel={imagePanelId}
         />
       )}
-      <div id={imagePanelId} className="julius-exhibit-panel" data-dialog-comparison={phoneItems?.length ? true : undefined}>
+      <div id={imagePanelId} className="julius-exhibit-panel" data-dialog-comparison={phoneItems?.length ? (phone ? "phone" : "desktop") : undefined}>
         {isVideo && !showStills ? (
           <ExhibitRecording exhibit={exhibit} dimensions={dimensions} captionId={captionId} />
         ) : source ? (

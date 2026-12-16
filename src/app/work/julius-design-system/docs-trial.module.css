@@ -44,9 +44,7 @@
   .figure figcaption {font-size: 13px;}
 }
 
-.figure[data-trial="sidebar"] iframe { height: 538px; background: #ecede6; }
 .still { display: block; width: min(100%, 280px); height: auto; margin: 0 auto; }
-@media (max-width: 650px) { .figure[data-trial="sidebar"] iframe { height: 600px; } }
 
 .figure[data-trial="color"] iframe { height: 302px; background: #ecede6; }
 

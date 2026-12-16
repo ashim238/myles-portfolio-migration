@@ -6,12 +6,20 @@ import type { ProjectChapterEntry } from "@/lib/project-chapters";
 
 type ProjectTocItem = Pick<ProjectChapterEntry, "id" | "title"> & {
   stage?: string;
+  previousId?: string;
 };
 
 type ProjectTocProps = {
   sections: readonly ProjectTocItem[];
   readingEndId?: string;
 };
+
+// An old bookmark should select and position the current chapter, too.
+function chapterIdForHash(sections: readonly ProjectTocItem[], hash: string) {
+  let id: string;
+  try { id = decodeURIComponent(hash.slice(1)); } catch { return ""; }
+  return id && (sections.find(section => section.previousId === id)?.id ?? id);
+}
 
 const WORDS_PER_MIN = 225;
 
@@ -255,7 +263,7 @@ export function ProjectToc({ sections, readingEndId }: ProjectTocProps) {
       if (maxScroll > 2 && window.scrollY >= maxScroll - 2) {
         currentChapterIndex = starts.length - 1;
       }
-      const hashId = decodeURIComponent(window.location.hash.slice(1));
+      const hashId = chapterIdForHash(sections, window.location.hash);
       const hashIndex = anchorIds.indexOf(hashId);
       if (hashIndex >= 0) {
         const hashTop = starts[hashIndex] - window.scrollY;
@@ -374,8 +382,7 @@ export function ProjectToc({ sections, readingEndId }: ProjectTocProps) {
   // inside this document; never pull an embedding page or override user input.
   useEffect(() => {
     const hash = window.location.hash;
-    let id: string;
-    try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
+    const id = chapterIdForHash(sections, hash);
     if (!sections.some(section => section.id === id) ||
         tocRef.current?.dataset.tocReady !== "true") return;
     let interrupted = false;

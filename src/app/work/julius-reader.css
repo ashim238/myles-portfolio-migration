@@ -44,19 +44,9 @@
   max-width: 40.3rem;
 }
 .julius-reader .project-chapter .project-section-body + .project-section-body { margin-top: 1em; }
-.julius-release-flow { margin: clamp(2rem, 4vw, 3rem) 0; }
-.julius-release-flow h3 { margin: 0 0 1rem; font: 600 1.28rem/1.25 var(--m97-reader-font); scroll-margin-top: calc(var(--project-heading-offset) + 4rem); }
-.julius-release-flow ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; border-block: 1px solid var(--jul-card-rule); }
-.julius-release-flow li { margin: 0; padding: 1rem clamp(.8rem, 1.5vw, 1.25rem) 1rem 0; font: 400 .94rem/1.5 var(--m97-ui-font); }
-.julius-release-flow li + li { border-inline-start: 1px solid var(--jul-card-rule); padding-inline-start: clamp(.8rem, 1.5vw, 1.25rem); }
-.julius-release-flow li:last-child { padding-inline-end: 0; }
-.julius-release-flow strong { font-size: 1rem; }
-.julius-release-flow p { margin: .4rem 0 0; }
-.julius-release-flow a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .18em; }
-@media(max-width: 700px) {
-  .julius-release-flow ol { grid-template-columns: minmax(0, 1fr); }
-  .julius-release-flow li, .julius-release-flow li + li { padding: .875rem 0; border-inline: 0; }
-  .julius-release-flow li + li { border-block-start: 1px solid var(--jul-card-rule); }
+.reader-mode.julius-reader[data-reader-mode="julius-design-system"] .project-opening-facts-action {
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin-top: 1.15rem;
 }
 /* The stage sits above the linked title. Leave both visible below the Reader controls. */
 .reader-mode.julius-reader .project-chapter-title[id] {
@@ -84,24 +74,20 @@
   color: var(--cover-ink);
 }
 
-.julius-library-specimen {
-  width: min(100%, 56rem);
-  margin-block-end: clamp(2rem, 4vw, 3.5rem);
+/* Preserve links to the review and inventory from the earlier case study.
+   A fragment inside the disclosure lets the browser reveal the list. */
+#component-review-flow { scroll-margin-top: calc(var(--project-heading-offset) + 1rem); }
+#component-inventory { scroll-margin-top: calc(var(--project-heading-offset) + 5rem); }
+.julius-inventory > p { max-width: 68ch; padding: 1rem clamp(.875rem, 2.4vw, 1.75rem); margin: 0; }
+.reader-mode.julius-reader .julius-release-index > .julius-exhibit {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--jul-card-rule);
+  background: transparent;
+  box-shadow: none;
+  padding: clamp(.875rem, 2.4vw, 1.75rem);
 }
-@media (max-width: 1199px) {
-  .julius-library-specimen { width: min(calc(100% - 32px), 48rem); margin-inline: auto; }
-}
-
-.julius-inventory {
-  margin-block-start: clamp(1.5rem, 4vw, 3rem);
-  color: var(--m97-reader-ink);
-}
-.julius-inventory h2 {
-  margin: 0 0 .5rem;
-  scroll-margin-top: calc(var(--project-heading-offset) + 3.5rem);
-  font: 500 clamp(1.55rem, 2.5vw, 2.1rem)/1.1 var(--m97-reader-font);
-}
-.julius-inventory > p { max-width: 60ch; margin: 0 0 1.25rem; }
+.reader-mode.julius-reader .project-chapter > .julius-release-index { margin-block: 1.5rem; }
 .julius-audit-sheet {
   padding-inline: clamp(.875rem, 2.4vw, 1.75rem);
   color: var(--jul-card-ink);
@@ -307,9 +293,7 @@
 @media (min-width: 601px) and (max-width: 1079px) {
   .reader-mode.julius-reader .case-book { margin-inline: 1.4rem; }
 }
-@media (min-width: 900px) and (max-width: 1199px) {
-  .julius-library-specimen { width: min(calc(100% - 64px), 76rem); }
-}
+
 .reader-mode.jw-reader .case-book .jw-chapter .chapter-opening .jw-chapter-lead,
 .reader-mode.jw-reader .case-book :is(.jw-after, .jw-handoff-summary p, .jw-film-note p, .jw-source-intro) {
   font-size: 1.125rem;
@@ -330,6 +314,98 @@
   }
 }
 
-.julius-color-reference { margin-block: 1.5rem; border-block: 1px solid var(--jul-card-rule); }
-.julius-color-reference summary { min-height: 44px; padding: .8rem 0; cursor: pointer; font: 600 .9rem/1.4 var(--m97-ui-font); }
-.julius-color-reference summary:focus-visible { outline: 2px solid var(--m97-active); outline-offset: 2px; }
+/* Keep the first example level with the contents pane and the section
+   number on the same line as its subject. */
+.reader-mode.julius-reader[data-reader-mode="julius-design-system"] {
+  & .book-pages > .project-chapter { margin-block-start: clamp(48px, 6vw, 84px); }
+  & .book-pages > .project-chapter:first-child { margin-block-start: 28px; }
+  & .case-book .chapter-opening {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: .65rem;
+    margin-block-end: clamp(18px, 2vw, 26px);
+  }
+  & .case-book .chapter-opening .project-chapter-meta {
+    flex-direction: row;
+    align-items: baseline;
+    gap: .65rem;
+    padding-top: 0;
+  }
+  & .case-book .chapter-opening .project-chapter-title {
+    max-width: 32ch;
+    font-size: clamp(31px, 3.4vw, 52px);
+    text-wrap: balance;
+  }
+  & .project-chapter > .julius-exhibit { margin-block: clamp(22px, 2.25vw, 32px); }
+  & .julius-release-index .project-section-body {
+    max-width: 42rem;
+    margin: 1.25rem var(--jul-sheet-gutter);
+  }
+  & [aria-labelledby="site-menu"] .julius-picture { background: #101829; }
+  & [aria-labelledby="site-menu"] .julius-exhibit {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 9px;
+  }
+  & [aria-labelledby="site-menu"] :is(.julius-exhibit-heading, .julius-options) { margin: 0; }
+  & [aria-labelledby="site-menu"] :is(.julius-exhibit-panel, .julius-caption) { grid-column: 1 / -1; }
+  & [aria-labelledby="site-menu"] .julius-caption { padding-top: 0; }
+  & .julius-caption > span { text-wrap: pretty; }
+  & [aria-labelledby="dialog-review"] .julius-options:not(.julius-options--compact) { margin-block-end: 9px; }
+  @media (max-width: 600px) {
+    & [aria-labelledby="dialog-review"] .julius-options:not(.julius-options--compact) button {
+      flex: 1;
+      padding-inline: 4px;
+    }
+    & [aria-labelledby="site-menu"] .julius-exhibit { grid-template-columns: minmax(0, 1fr); }
+    & [aria-labelledby="site-menu"] .julius-options button { flex: 1; }
+    & [aria-labelledby="site-menu"] .julius-picture img { max-height: none; width: min(100%, 375px); }
+    & [aria-labelledby="site-menu"] .julius-picture-action { top: .5rem; inset-inline: .25rem auto; }
+  }
+  @media (768px <= width < 1200px) and (pointer: fine) {
+    & .book-index .project-toc-list :is(.project-toc-separator, .project-toc-title) { display: none; }
+    & .book-index .project-toc-list a.project-toc-link { padding-inline: clamp(6px, calc(2vw - 9px), 11px); gap: 4px; }
+  }
+  @media (768px <= width < 830px) and (pointer: fine) {
+    & .book-index .project-toc-list .project-toc-num { display: none; }
+    & .book-index .project-toc-list a.project-toc-link { padding-inline: 11px; }
+  }
+  @media (max-width: 520px) {
+    & .case-frontispiece .project-hero-title { font-size: clamp(30px, 8.9vw, 40px); }
+  }
+  @media (max-width: 520px) and (max-height: 780px) {
+    & .case-frontispiece { margin-block-start: 0; padding-block: 12px; gap: 12px; }
+    & .case-frontispiece .julius-cover { width: min(100%, 38svh); }
+    & .case-frontispiece .project-hero { padding-block-start: 0; }
+    & .case-frontispiece .julius-dateline { margin-bottom: 6px; }
+    & .case-frontispiece .project-hero-lede { margin-top: 8px; font-size: 16px; }
+    & .case-frontispiece .project-opening-facts { padding-block: 10px; }
+    & .case-frontispiece .project-opening-facts-action { margin-block-start: 12px; }
+  }
+  @media (700px <= width < 1080px) {
+    & .case-frontispiece {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 1.5rem;
+    }
+    & .case-frontispiece .julius-cover { grid-area: 1 / 2; }
+    & .case-frontispiece .project-opening-facts { grid-column: 1 / -1; }
+    & .case-frontispiece .project-hero { padding-top: 0; }
+    & .case-frontispiece .project-hero-title { font-size: clamp(39px, 5vw, 46px); }
+    & .case-frontispiece .project-hero-lede { margin-top: 1rem; font-size: 1.05rem; line-height: 1.5; }
+  }
+  @media (min-width: 1080px) {
+    & .case-frontispiece { margin-block-start: 20px; }
+  }
+  @media (min-width: 1200px) {
+    & .book-pages > .project-chapter:first-child { margin-block-start: 0; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    & [data-exhibit-kind="compare"] .julius-picture img:not([data-m97-motion="reduce"] *) { animation: julius-comparison-in 180ms ease-out; }
+  }
+}
+@keyframes julius-comparison-in {
+  from { opacity: .7; }
+  to { opacity: 1; }
+}

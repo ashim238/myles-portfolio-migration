@@ -6,45 +6,45 @@ import type { ExhibitItem, JuliusStudy } from "../julius-study-types";
 // The Nov 13 design-system hub log records the dialog answer and final choice.
 const asset = (name: string) => `/projects/julius-design-system/${name}`;
 
-// The Nov 13 comparison was rendered at 1280px and 375px. Its three phone
-// captures are pixel-identical. The portfolio preserves each desktop choice.
+// Use high-density renders of the November dialog. All three desktop
+// alternatives lead to the same stacked buttons on a phone.
 const desktopFooters: ExhibitItem[] = [
   {
     label: "Right aligned",
-    src: asset("dialog-right.webp"),
+    src: asset("panel-right.webp"),
     alt: "Keep reviewing and Leave sit together at the right edge. Each button fits its label.",
-    caption: "Our original layout. “Keep reviewing” is a longer label than “Leave,” so its button takes up more room.",
+    caption: "Both buttons fit their labels, leaving most of the row empty.",
   },
   {
     label: "Fill the row",
-    src: asset("dialog-fill.webp"),
+    src: asset("panel-fill.webp"),
     alt: "Two equal-width buttons span the footer, with a gap between them and padding at the edges.",
-    caption: "I went with this one. The buttons share the space underneath the message, and the Indigo fill draws my eye to “Leave.”",
+    caption: "We picked this layout for desktop. The buttons share the row and Indigo draws attention to “Leave.”",
   },
   {
     label: "Center the pair",
-    src: asset("dialog-center.webp"),
+    src: asset("panel-center.webp"),
     alt: "Two equal-width buttons sit in the center with space left over on both sides.",
-    caption: "This was the third option we tried after the review. Here they’re the same width, with space left over on either side.",
+    caption: "Alexis suggested centering the pair, with room on either side.",
   },
 ];
-const phoneFooters = desktopFooters.map(({ label }) => ({
-  label,
-  src: asset("dialog-phone.webp"),
+const phoneFooters: ExhibitItem[] = [{
+  label: "Stacked buttons",
+  src: asset("panel-phone.webp"),
   alt: "On a phone, Keep reviewing and Leave each fill their own row.",
-  caption: "At 375 pixels wide, the buttons stack in all three versions. “Keep reviewing” still gets a full row.",
-}));
+  caption: "I gave each button a full row so “Keep reviewing” could stay on one line.",
+}];
 
 export const systemStudy: JuliusStudy = {
   slug: "julius-design-system",
   title: "Julius Design System",
-  summary: "I designed and coded new components for a library the senior designer started.",
+  summary: "I designed and coded components for the library the senior designer started. I also built a review form and interactive docs.",
   role: "Product design intern",
   team: "Alexis Li, senior designer",
   timeframe: "August to November 2026",
-  goal: "Reuse components across Julius products.",
+  goal: "Reuse components across career and hiring tools.",
   outcome: "We published 22 components. The website redesign used our second release.",
-  proof: { label: "See component inventory", href: "#component-inventory" },
+  proof: { label: "Try the component docs", href: asset("docs-preview/index.html"), newTab: true },
   cover: {
     kind: "image",
     title: "Inside the component library",
@@ -55,94 +55,117 @@ export const systemStudy: JuliusStudy = {
   },
   chapters: [
     {
-      id: "dialog-review",
-      stage: "Design review",
-      title: "A full row for the dialog buttons",
+      id: "sidebar",
+      stage: "Sidebar",
+      title: "Fixing the sidebar in one place",
       paragraphs: [
-        "A screenshot in Chromatic could show us that something had moved a few pixels. To find out what I’d changed, Alexis had to open the pull request on GitHub and read the description. We kept going back and forth because it was hard for her to tell what I wanted her eyes on.",
-        "I made us a review form in Claude. Each round, I could **put my question beside the component** and show a few examples from other design systems. Alexis could pick an option or leave me a note if she wanted to suggest something I hadn’t included.",
-        "Both buttons sat in the bottom-right corner of the desktop dialog, with a lot of empty space to their left. I expected some dialogs to have a few paragraphs of text, and I wanted your eye to land on the two choices when you finished reading. So I tried giving each button half the row.",
-      ],
-      exhibits: [
-        {
-          kind: "image", title: "The question I put up for review",
-          src: asset("dialog-question.webp"), mobileSrc: asset("dialog-question-phone.webp"),
-          alt: "The review question offers right alignment, a full row, or another suggestion, with a text field for a note.",
-          caption: "I asked Alexis to choose an alignment or suggest another one. This excerpt keeps the question and the space she had to explain her choice.",
-          link: { label: "Open the review form", href: asset("dialog-review.html") },
-        },
-        {
-          kind: "compare", title: "Three ways to arrange the buttons",
-          items: desktopFooters, phoneItems: phoneFooters,
-        },
+        "Alexis had to realign the title, copyright, and collapse button when she used our sidebar in a client prototype. **Five product families shared that sidebar.** I could save other teams the same work by fixing it in the library.",
       ],
       after: [
-        "Alexis liked the full row and asked me to try a centered version too. When I put all three layouts side by side, my eye went straight to “Leave” in the full-row version. That’s the one we chose for desktop.",
-        "We kept Chromatic to catch unexpected visual changes. At handoff, we’d chosen the dialog layout for a future release.",
+        "I lined everything up with the navigation icons, labels, and controls. Now if we changed the padding, the title and footer would move with the icons.",
+        "**We shipped the fix in November.** I added a browser test that checks the alignment with both regular and compact rows.",
       ],
     },
     {
-      id: "sidebar",
-      stage: "Product integration",
-      title: "Updating the shared sidebar",
+      id: "site-menu",
+      stage: "Site menu",
+      title: "A menu that could scale down",
       paragraphs: [
-        "We were already using the sidebar in our workforce products. When Alexis tried it in a client prototype, she moved the title and copyright over to line up with the navigation icons. She also adjusted the collapse button on the right and sent me her version.",
-        "The navigation rows already had the spacing we wanted. I set three vertical guides, called keylines, based on where the icons, labels, and controls sat. That way, **if we changed the padding later, the title and footer would move with the navigation**.",
+        "I was on the fence about adding the website menu to the library. Then the team showed me client sites where a simpler version could work.",
+        "On the Julius site, **Platform had to distinguish product suites from individual tools. Company only needed four links.** I made the headings, descriptions, and featured link optional.",
       ],
-      after: [
-        "That change shipped in our November library release. I added a browser check so we’d catch it if a future update moved anything out of line.",
-        "I came back to the sidebar when I worked on the accordion, too. I used the same rounded highlight when you hovered over a heading. On an open accordion, that left a little space between the highlight and the first line of text.",
-      ],
+      exhibits: [{
+        kind: "compare",
+        title: "The website navigation menu",
+        items: [
+          {
+            label: "Platform",
+            src: asset("nav-platform.webp"),
+            mobileSrc: asset("nav-platform-phone.webp"),
+            alt: "Platform groups Workforce Planning and Career Navigation under Suites, and Career Map and All modules under Modules. Industries we serve sits below both groups.",
+            caption: "After a review with Alexis, I took out the cards around each suite. I used spacing and type weight to show which links belonged together.",
+          },
+          {
+            label: "Company",
+            src: asset("nav-company.webp"),
+            mobileSrc: asset("nav-company-phone.webp"),
+            alt: "Company lists About Julius, How our data works, Responsible AI, and Contact.",
+            caption: "I kept the four links in one list. The arrows mark the two that lead to the public Julius site.",
+          },
+        ],
+      }],
     },
     {
       id: "color",
       stage: "Color",
-      title: "Indigo for primary actions",
+      title: "Why I brought Indigo back",
       paragraphs: [
-        "I audited 17 existing components to see which colors came from the system and which had been set by hand. The sidebar used white at a few different opacities. I replaced those values with **semantic tokens for subtle, default, and strong overlays on dark surfaces**. That way, I could adjust the subtle overlay everywhere we used it.",
-        "In Figma, the original components referred directly to swatches like Indigo or Gray. In code I could name a color for its job, like the primary action. I’d picked Slate for that role because we wanted Julius to feel more restrained. Then I saw “Request a demo” disappear into a page full of Slate. Alexis suggested Indigo, and it was much easier to pick out on Career Map.",
+        "Early on, Alexis pointed out that Slate and Indigo were competing for attention. I thought we could drop Indigo from the primary buttons. Then I saw how easily “Request a demo” could get lost on a page full of Slate.",
       ],
-      exhibits: [{
-        kind: "image", title: "The primary action on Career Map",
-        src: asset("website-action.webp"), mobileSrc: asset("website-action-detail.webp"),
-        alt: "The dark Career Map hero uses Indigo for Request a demo in the header and below the introduction.",
-        caption: "I used Indigo for “Request a demo” in the header and again below the Career Map introduction.",
-      }],
+      after: [
+        "Alexis had made a case for keeping Indigo. Seeing the button in context changed my mind. **Indigo earned its place on the primary action.** We kept Slate for neutral buttons.",
+        "I gave the color a name based on its job in the library. That let me update every primary button in one place.",
+      ],
     },
     {
       id: "checks",
-      stage: "Accessibility testing",
-      title: "Making disabled controls easier to recognize",
+      stage: "Fields",
+      title: "Making disabled controls easier to spot",
       paragraphs: [],
       examples: [{
-        text: "One of the automated checks I set up flagged the helper text under a disabled field. I darkened the text and the contrast check passed. Then I put the field next to an editable one in Storybook. **I could read both, but I could barely tell which one I could type in.**",
+        text: "A contrast check flagged the helper text under a disabled field. I darkened the text and the check passed. Then I put the field next to an editable one. **I could read both, but I could barely tell which one I could type in.**",
         trial: "fields",
       }, {
-        text: "We’d been fading the whole button when it was disabled, so the same label could be easy to read on one background and hard to make out on another. I gave disabled buttons their own colors for light and dark surfaces, then added a check to flag the old opacity rule if it came back.",
+        text: "We’d been fading the entire button when it was disabled. The label could be easy to read on one background and hard to make out on another. I gave disabled buttons their own colors for light and dark surfaces and added a check for the old rule.",
         trial: "disabled-buttons",
       }],
     },
     {
-      id: "shared-timing",
-      stage: "Motion design",
-      title: "Dropdown timing",
+      id: "dialog-review",
+      stage: "Review",
+      title: "A review form for component changes",
       paragraphs: [
-        "We’d been setting animation speeds in individual modules. I found nine different durations in the library alone. If someone was adding a dropdown, I wanted them to be able to look up how fast it should open without having to eyeball it again.",
-        "**I tried the timings side by side and settled on three.** A small change like an arrow turning could take 150 milliseconds, a menu opening or resizing could take 240, and a larger expansion could take 400. I documented how each movement should speed up or slow down, too.",
+        "Alexis had to dig through GitHub to find out what I wanted her eyes on. I built a review form in Claude so **she could see my question beside the options and leave a note.**",
+      ],
+      exhibits: [
+        {
+          kind: "compare", title: "Where the buttons should sit",
+          items: desktopFooters, phoneItems: phoneFooters,
+        },
+        {
+          kind: "image", title: "The question I sent Alexis",
+          src: asset("dialog-question.webp"), mobileSrc: asset("dialog-question-phone.webp"),
+          alt: "The form offers right alignment, a full row, or another suggestion, with space for a note.",
+          caption: "Alexis liked the full row and asked to see a centered pair, too.",
+          link: { label: "Open the review form", href: asset("dialog-review.html") },
+        },
       ],
       after: [
-        "By the time I left, the dropdown arrow already used the fast timing when it turned. I hadn’t animated the menu opening yet. The next person working on the dropdown could try the suggested timing and see the end states in the docs with reduced motion on.",
+        "I asked if the buttons should stay on the right or fill the row. Alexis suggested trying a centered pair, too. I liked how the full row put both choices right where I finished reading. **We chose it for a future release.**",
+        "For changes we shipped, I put the component and its usage notes up for review together. Chromatic compared screenshots so we could spot anything else that had moved.",
+      ],
+    },
+    {
+      id: "shared-timing",
+      stage: "Motion",
+      title: "Choosing how components move",
+      paragraphs: [
+        "I found nine different animation durations in the library. After trying them side by side, I settled on three durations and three easing curves the team could mix and match.",
+        "**Duration** sets how long a movement takes. **Easing** controls how it speeds up or slows down along the way.",
+      ],
+      after: [
+        "I wanted the dialog to slow down as it opened and speed up as it closed. **I changed the easing** and kept the duration at 240 milliseconds.",
       ],
     },
     {
       id: "docs-site",
-      stage: "Documentation",
-      title: "Building the docs site",
+      stage: "Handoff",
+      title: "A guide to the 22 components",
       paragraphs: [
-        "Toward the end of my internship, I built a docs site for the 22 components in our library. I wanted someone building a module to be able to **try a component and see when I’d use it**. I used the job search on the homepage to put a few of those components together.",
+        "I worked on roughly 30 components during my internship. **We published 22 across two releases.** I built a docs site where teammates could try each one and see when to use it.",
       ],
       after: [
-        "Before I left, I tested the docs build locally with our November 13 release, the same one the corporate website used for review. I checked the finished pages for private names and links. The team had a site ready to host.",
+        "The team used our second release for the website redesign. On my last day, November 13, I tested the docs against that release and handed over a site ready to host.",
       ],
     },
   ],
