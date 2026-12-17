@@ -23,9 +23,8 @@ const routes: RouteContract[] = [
     route: "fresh-greens",
     opening: {
       role: "Solo, design and engineering",
-      goal:
-        "Help Black drivers compare route conditions and find support when something goes wrong.",
-      outcome: "Working React Native prototype across 26+ screens.",
+      goal: "Compare routes before leaving and get help on the road.",
+      outcome: "Working React Native prototype across 26+ screens. After I fixed search at my thesis show, visitors found their addresses without help.",
     },
     recruiter: {
       timeline: "Sep 2025 – Jun 2026",

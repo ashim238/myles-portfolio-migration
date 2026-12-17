@@ -6,7 +6,7 @@
 import type { ReactNode } from "react";
 import { DrawOnView } from "@/components/draw-on-view";
 import { RouteSourceList } from "@/components/fresh-greens/route-source-list";
-import { RESERVED_LANES, type ReservedLane } from "@/lib/fresh-greens/palette";
+import { RESERVED_LANES, routeLight, type ReservedLane } from "@/lib/fresh-greens/palette";
 
 /* ──────────────────────────────────────────
    Phone frame
@@ -33,7 +33,7 @@ export function PhoneFrame({ children, variant = "default" }: PhoneFrameProps) {
 
 /* ──────────────────────────────────────────
    Hero device illustration — the route preview
-   with the daylight gradient + "Along this route" briefing.
+   with the daylight patterns + "Along this route" briefing.
    Placeholder-real: CSS draws the screen so it looks
    intentional now and a real screenshot drops in cleanly later.
    ────────────────────────────────────────── */
@@ -64,31 +64,16 @@ export function HeroRouteIllustration() {
             <line x1="220" y1="0" x2="220" y2="380" />
           </g>
 
-          {/* The daylight-graded route polyline.
-              4 segments: solid day (orange) → twilight dash → twilight dot → night dot */}
-          <g fill="none" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M40 340 L40 280 L100 280 L100 220" stroke="#FFB347" />
-            <path
-              d="M100 220 L160 220 L160 160"
-              stroke="#C4785A"
-              strokeDasharray="9 6"
-            />
-            <path
-              d="M160 160 L220 160 L220 100"
-              stroke="#7d6ba8"
-              strokeDasharray="2 6"
-            />
-            <path
-              d="M220 100 L260 100 L260 40"
-              stroke="#2D1B69"
-              strokeDasharray="2 6"
-            />
+          <g fill="none" strokeWidth="4" strokeLinejoin="round">
+            <path d="M40 340 L40 280 L100 280 L100 220" {...routeLight.daylight} />
+            <path d="M100 220 L160 220 L160 160 L220 160 L220 100" {...routeLight.dusk} />
+            <path d="M220 100 L260 100 L260 40" {...routeLight.night} />
           </g>
 
           {/* Start + end pins */}
           <circle cx="40" cy="340" r="6" fill="#f4f4f4" />
           <circle cx="40" cy="340" r="3" fill="#0a0a0a" />
-          <circle cx="260" cy="40" r="6" fill="#2D1B69" />
+          <circle cx="260" cy="40" r="6" fill={routeLight.night.stroke} />
           <circle cx="260" cy="40" r="3" fill="#f4f4f4" />
         </svg>
       </div>
@@ -108,44 +93,54 @@ export function HeroRouteIllustration() {
   );
 }
 
-const routeDataSources = [
-  { name: "OpenStreetMap", detail: "Lighting, land use, and parks" },
-  { name: "OSRM", detail: "Route geometry" },
-  { name: "SunCalc", detail: "Daylight along the route" },
-  { name: "Mapbox Search", detail: "Destinations" },
-  { name: "DOT-511", detail: "Demo adapter. Live feed unavailable in the prototype." },
-  { name: "Mapbox incidents", detail: "Traffic incidents" },
-  { name: "Open-Meteo", detail: "Weather and visibility" },
-  { name: "Community reports", detail: "Reports saved on the device first" },
-];
-
 export function ArchitectureDiagram() {
   return (
-    <figure className="fg-arch fg-route-scoring" aria-label="How Fresh Greens scores routes">
-      <ol className="fg-route-scoring-flow" role="list">
-        <li className="fg-route-scoring-step">
-          <RouteSourceList sources={routeDataSources} />
+    <figure className="fg-route-scoring" aria-label="How Fresh Greens scores routes">
+      <ol className="fg-illustrated-flow" role="list" aria-label="Steps in route scoring">
+        <li className="fg-flow-stage">
+          <svg viewBox="0 0 64 56" aria-hidden="true">
+            <path fill="#98bda2" d="m5 36 27-13 27 13-27 14Z" />
+            <path fill="#fffdf2" d="m5 27 27-13 27 13-27 14Z" />
+            <path fill="#98bda2" d="M5 18 32 5l27 13-27 14Z" />
+            <path fill="#fffdf2" d="m14 13 13 7 9-5 13 7-6 4-7-4-9 5-19-10Z" />
+            <path fill="#ffcf62" d="M50 11c0 6-8 13-8 13s-8-7-8-13a8 8 0 1 1 16 0Z" />
+            <circle cx="42" cy="11" r="2.5" fill="#fffdf2" />
+          </svg>
+          <span className="fg-flow-arrow" aria-hidden="true" />
+          <h3 className="fg-flow-stage-label">Map the conditions</h3>
+          <p className="fg-flow-stage-text">
+            Fresh Greens checks each route for things like streetlights and reports from drivers.
+          </p>
         </li>
-        <li className="fg-route-scoring-step">
-          <span className="fg-route-scoring-arrow" aria-hidden="true">↓</span>
-          <h3>Data adapters</h3>
-          <p>Each adapter translates its source data into a format the app can use.</p>
+        <li className="fg-flow-stage">
+          <svg viewBox="0 0 64 56" aria-hidden="true">
+            <rect x="7" y="7" width="50" height="42" rx="5" fill="#fffdf2" />
+            <path d="M15 18h34m-34 10h34m-34 10h34" />
+            <circle cx="24" cy="18" r="4.5" fill="#98bda2" />
+            <circle cx="41" cy="28" r="4.5" fill="#ffcf62" />
+            <circle cx="29" cy="38" r="4.5" fill="#98bda2" />
+          </svg>
+          <span className="fg-flow-arrow" aria-hidden="true" />
+          <h3 className="fg-flow-stage-label">Score each route</h3>
+          <p className="fg-flow-stage-text">
+            Street lighting can add points. A driver’s report can take points away.
+          </p>
         </li>
-        <li className="fg-route-scoring-step fg-route-scoring-step--score">
-          <span className="fg-route-scoring-arrow" aria-hidden="true">↓</span>
-          <h3>Route scoring</h3>
-          <p>The app scores each route using route and zone data. The same inputs always produce the same score.</p>
-        </li>
-        <li className="fg-route-scoring-step">
-          <span className="fg-route-scoring-arrow" aria-hidden="true">↓</span>
-          <h3>Route comparison</h3>
-          <p>Drivers see the ranked routes and the conditions flagged along each one.</p>
+        <li className="fg-flow-stage">
+          <svg viewBox="0 0 64 56" aria-hidden="true">
+            <path fill="#98bda2" d="M29 4h6v47h-6z" />
+            <path fill="#ffcf62" d="M10 9h39l10 8-10 8H10Z" />
+            <path fill="#fffdf2" d="M54 30H15L5 38l10 8h39Z" />
+            <path d="M19 17h24m-21 21h23M23 51h18" />
+          </svg>
+          <h3 className="fg-flow-stage-label">Compare routes</h3>
+          <p className="fg-flow-stage-text">
+            The app recommends the highest-scoring route. Drivers can see the conditions on each one.
+          </p>
         </li>
       </ol>
-      <figcaption className="fg-arch-caption">
-        Community reports stay on the device unless Supabase is configured.
-        The backend uses row-level security, device checks, and moderation.
-      </figcaption>
+      <p className="fg-flow-note">When ranking routes, the app doesn’t check whether different drivers reported the same concern.</p>
+      <RouteSourceList />
     </figure>
   );
 }
@@ -291,7 +286,7 @@ export function ProcessGraph() {
 /* ──────────────────────────────────────────
    Reserved palette — the §6 exhibit.
    Green stated once as the baseline, then the four
-   reserved colors plus the daylight gradient, each
+   reserved colors plus the daylight patterns, each
    grouped with its documented carve-outs. Static:
    no toggle, no gadget. Swatches are decorative; the
    color name carries the meaning.
@@ -313,9 +308,11 @@ export function ReservedPalette() {
               viewBox="0 0 28 28"
               aria-hidden="true"
             >
-              <line x1="4" y1="7" x2="24" y2="7" stroke="#FFB347" strokeWidth="3" strokeLinecap="round" />
-              <line x1="4" y1="14" x2="24" y2="14" stroke="#C4785A" strokeWidth="3" strokeLinecap="round" strokeDasharray="5 3" />
-              <line x1="4" y1="21" x2="24" y2="21" stroke="#2D1B69" strokeWidth="3" strokeLinecap="round" strokeDasharray="2 3" />
+              <g transform="scale(.5)" strokeWidth="5">
+                <line x1="6" y1="14" x2="50" y2="14" {...routeLight.daylight} />
+                <line x1="6" y1="28" x2="51" y2="28" {...routeLight.dusk} />
+                <line x1="4" y1="42" x2="52.1" y2="42" {...routeLight.night} />
+              </g>
             </svg>
           ) : (
             <span

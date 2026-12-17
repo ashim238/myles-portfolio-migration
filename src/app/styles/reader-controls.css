@@ -100,7 +100,7 @@
   border: 1px solid var(--m97-ink);
 }
 .reader-mode.reader-mode.fg-page :is(.fg-pulled-tab, .fg-synth-tab).reader-control {
-  min-height: 4.25rem;
+  min-height: var(--fg-tab-min-height, 4.25rem);
   border-radius: 3px 3px 0 0;
 }
 .reader-mode.reader-mode.fg-page .reader-control[role="tab"][aria-selected="true"] {
@@ -158,7 +158,7 @@
 }
 /* Native inputs retain their labels, interaction and system rendering in forced colors. */
 @media (forced-colors: none) {
-  :is(.myles97-display-preview input, .myles97-reminder-checkbox, .fg-pulled-answer-input) {
+  :is(.myles97-display-preview input, .myles97-reminder-checkbox) {
     appearance: none;
     display: inline-grid;
     place-content: center;
@@ -169,10 +169,10 @@
     color: var(--m97-ink);
     box-shadow: var(--m97-bevel-recessed);
   }
-  :is(.myles97-display-preview input, .fg-pulled-answer-input)[type="radio"] {
+  .myles97-display-preview input[type="radio"] {
     border-radius: 50%;
   }
-  :is(.myles97-display-preview input, .fg-pulled-answer-input)[type="radio"]:checked::after {
+  .myles97-display-preview input[type="radio"]:checked::after {
     content: "";
     width: 7px;
     height: 7px;

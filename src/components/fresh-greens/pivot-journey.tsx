@@ -51,10 +51,13 @@ export function PivotJourney() {
       className="fg-pivot"
       aria-label="From a Google Maps feature to a standalone app"
       ref={rootRef}
+      data-evidence-proof="fresh-greens-pivot-journey"
+      data-evidence-role="supporting"
+      data-evidence-kind="comparison"
+      data-evidence-chapter="fg-design"
     >
       <ol className="fg-pivot-steps" role="list">
         <li className="fg-pivot-step fg-pivot-step--v1">
-          <p className="fg-pivot-step-label">First pass</p>
           <div className="fg-pivot-phone">
             <PhoneFrame variant="screenshot">
               <ExpandableImage
@@ -63,34 +66,33 @@ export function PivotJourney() {
                 width={390}
                 height={844}
                 unoptimized
-                sizes="(max-width: 768px) 62vw, 300px"
+                sizes="(max-width: 640px) 44vw, 260px"
                 className="fg-feature-shot"
               />
             </PhoneFrame>
           </div>
           <p className="fg-pivot-caption">
-            I first put Fresh Greens inside Google Maps. The safety criteria
-            were there, but Google&apos;s route still controlled the screen.
+            <strong>Google Maps draft</strong>
+            During the drive, the Safety button sat beside the map.
           </p>
         </li>
 
         <li className="fg-pivot-step fg-pivot-step--v2">
-          <p className="fg-pivot-step-label">Standalone app</p>
           <div className="fg-pivot-phone">
             <PhoneFrame variant="screenshot">
               <ExpandableImage
                 src={arrivalLightSamples[0].src}
-                alt="The standalone Weeksville preview shows Daylight beside the arrival time, one road condition, three visible light-level line samples and a green Go button."
+                alt="The Weeksville preview shows a solid gold route, three patterns in the map key, and Daylight beside the arrival time."
                 width={1290}
                 height={2796}
-                sizes="(max-width: 768px) 62vw, 300px"
+                sizes="(max-width: 640px) 44vw, 260px"
                 className="fg-feature-shot"
               />
             </PhoneFrame>
           </div>
           <p className="fg-pivot-caption">
-            The standalone preview lets the driver compare daylight, route
-            conditions, and trusted places before choosing.
+            <strong>Standalone app</strong>
+            Before you choose a route, you can see if you’ll arrive in daylight.
           </p>
         </li>
       </ol>

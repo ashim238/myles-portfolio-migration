@@ -526,6 +526,25 @@ describe("ProjectToc", () => {
     await vi.waitFor(() => expect(toggle).toHaveFocus());
   });
 
+  it("highlights a chapter on normal scroll at its link landing position", () => {
+    vi.stubGlobal("IntersectionObserver", MockIntersectionObserver);
+    vi.stubGlobal("ResizeObserver", MockResizeObserver);
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      if (this.id === "frame") return mockRect(-600, -550) as DOMRect;
+      if (this.id === "research") return mockRect(168.25, 220) as DOMRect;
+      return mockRect(0, 48) as DOMRect;
+    });
+
+    const { container } = render(
+      <main className="project-page">
+        <ProjectToc sections={chapters.slice(0, 2)} trackHeadingOffset />
+        <h2 id="frame" style={{ scrollMarginTop: 168 }}>Frame</h2>
+        <h2 id="research" style={{ scrollMarginTop: 168 }}>Research</h2>
+      </main>,
+    );
+    expect(container.querySelector(".project-toc-link--active")).toHaveAttribute("href", "#research");
+  });
+
   it("can keep grouped navigation while measuring progress through a later section", async () => {
     vi.stubGlobal("IntersectionObserver", MockIntersectionObserver);
     vi.stubGlobal("ResizeObserver", MockResizeObserver);

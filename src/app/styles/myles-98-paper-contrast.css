@@ -200,7 +200,7 @@
   .fg-evidence-label,
   .fg-pulled-tab-number,
   .fg-pulled-state,
-  .fg-mod-stage-label
+  .fg-flow-stage-label
 ) {
   color: #3d6447;
 }
@@ -208,33 +208,20 @@
 .reader-mode.reader-mode.fg-page :is(
   .fg-pulled-reconstruction-title,
   .fg-reminder-copy h3,
-  .fg-reminder-permission strong,
   .fg-pulled-decision,
-  .fg-pulled-answer-legend,
-  .fg-mod-stage-text,
-  .fg-scope-label,
-  .fg-scope-list li,
+  .fg-flow-stage-text,
   .fg-evidence-boundary p:last-child
 ) {
   color: var(--m98-paper-text);
 }
 
 .reader-mode.reader-mode.fg-page :is(
-  .fg-pivot-step-label,
   .fg-pivot-caption,
-  .fg-reminder-copy p:last-child,
-  .fg-reminder-decision > p,
-  .fg-reminder-permission p,
-  .fg-reminder-evidence > figcaption,
+  .fg-reminder-copy p,
   .fg-pulled-reconstruction-note,
   .fg-pulled-detail,
   .fg-pulled-progress,
-  .fg-pulled-answer-status,
   .fg-pulled-contact-note,
-  .fg-mod-checks li,
-  .fg-scope-also-label,
-  .fg-scope-also-list,
-  .fg-scope-col:last-child .fg-scope-list li,
   .fg-safety-visual-caption
 ) {
   color: var(--m98-paper-muted);
@@ -243,12 +230,9 @@
 .reader-mode.reader-mode.fg-page :is(
   .fg-evidence-boundaries,
   .fg-illustrations,
-  .fg-reminder-evidence,
-  .fg-reminder-permission,
   .fg-pulled-tab,
   .fg-pulled-panel,
-  .fg-pulled-answer-choice,
-  .fg-mod-flow
+  .fg-illustrated-flow
 ) {
   border-color: var(--m98-paper-rule);
   background: var(--m98-paper-panel);
@@ -265,11 +249,6 @@
   border-color: var(--m98-paper-rule);
   background: transparent;
   color: var(--m98-paper-text);
-}
-
-.reader-mode.reader-mode.fg-page .fg-route-proof-controls button:disabled {
-  color: var(--m98-paper-muted);
-  opacity: 1;
 }
 
 /* Navi's system specimens and research board use readable paper surfaces.

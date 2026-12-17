@@ -159,7 +159,7 @@ describe("Myles 98 paper-surface contrast", () => {
     for (const selector of [
       ".project-work-jump-label",
       ".fg-pulled-reconstruction-note",
-      ".fg-reminder-evidence > figcaption",
+      ".fg-reminder-copy p",
       ".nv-ring-caption",
       ".uf-lock-palette-caption",
       ".tt-preview-process-lede",
@@ -170,7 +170,7 @@ describe("Myles 98 paper-surface contrast", () => {
     for (const selector of [
       ".fg-pulled-reconstruction-title",
       ".fg-pulled-decision",
-      ".fg-mod-stage-text",
+      ".fg-flow-stage-text",
       ".fg-reminder-copy h3",
       ".nv-ring-value",
       ".uf-lock-legend strong",
@@ -181,7 +181,7 @@ describe("Myles 98 paper-surface contrast", () => {
 
     for (const selector of [
       ".fg-pulled-detail",
-      ".fg-mod-checks li",
+      ".fg-flow-stage-label",
     ]) {
       expect(paperStyles).toContain(selector);
     }

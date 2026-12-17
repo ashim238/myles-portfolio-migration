@@ -64,7 +64,7 @@ describe("case-study chapter navigation contracts", () => {
       const source = readCaseStudy(caseStudy.path);
       const chapters = CASE_STUDY_CHAPTERS[caseStudy.mapKey];
 
-      expect(chapters.length).toBeLessThanOrEqual(6);
+      expect(chapters.length).toBeLessThanOrEqual(caseStudy.mapKey === "fresh-greens" ? 7 : 6);
       expect(source).toContain(`const chapters = ${mapAccess(caseStudy.mapKey)}`);
       expect(source).toMatch(/<ProjectToc[\s\S]*?sections=\{chapters\}/);
       expect(source).toContain("<ProjectChapter");

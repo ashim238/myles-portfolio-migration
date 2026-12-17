@@ -199,26 +199,18 @@ describe("ProjectChapter", () => {
     expect(screen.getByText(/Image compression reduced download weight/)).toBeVisible();
   });
 
-  it("extends proof-adjacent summaries to Fresh Greens and TikTok", () => {
+  it.each(["fg-design", "fg-trust"])("leaves the Fresh Greens explanation in the chapter for %s", id => {
+    const { container } = render(
+      <ProjectChapter entry={{ ...entry, id }} index={1} total={7} variant="fresh-greens">
+        <div>Inline evidence</div>
+      </ProjectChapter>,
+    );
+    expect(container.querySelector(".reader-evidence-summary")).toBeNull();
+    expect(container.querySelector(".project-chapter")).not.toHaveAttribute("aria-describedby");
+  });
+
+  it("places summaries beside the TikTok proofs", () => {
     const cases = [
-      {
-        variant: "fresh-greens",
-        id: "fg-design",
-        proof: "fresh-greens-route-comparison",
-        interpretation:
-          "Route cards show some of the reasons behind a recommendation. Fresh Greens waits until someone taps Schedule before asking for notification access.",
-        caveat:
-          "The prototype does not prove that a preferred route is safer. An earlier Safest route label overstated the evidence, and the reminder has not been shown to change behavior.",
-      },
-      {
-        variant: "fresh-greens",
-        id: "fg-trust",
-        proof: "fresh-greens-report-route-influence",
-        interpretation:
-          "Reports stay on the device first. With Supabase configured, they can enter the moderation path.",
-        caveat:
-          "One report can affect route ranking now. Corroboration from distinct contributors, visible provenance, and route-level trust tiers are not built yet.",
-      },
       {
         variant: "tiktok",
         id: "tt-system",

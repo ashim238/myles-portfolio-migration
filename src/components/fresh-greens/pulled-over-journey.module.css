@@ -1,0 +1,542 @@
+.copy {
+  min-width: 0;
+}
+
+.tabs:global(.fg-pulled-tabs) {
+  grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr));
+  scroll-margin-top: var(--project-heading-offset, 7rem);
+}
+
+@media (max-width: 45rem) {
+  .tabs:global(.fg-pulled-tabs) {
+    --fg-tab-min-height: 44px;
+    container: stop-steps / inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: .8125rem;
+    gap: 4px;
+  }
+
+  .tabs :global(.fg-pulled-tab) {
+    flex: 1 0 auto;
+    min-width: max-content;
+    padding: .375rem .125rem;
+    place-items: center;
+    font-size: inherit;
+    letter-spacing: normal;
+  }
+
+  .tabs :global(.fg-pulled-tab-number) { display: none; }
+
+  /* The five English labels and gaps take just under 22em. Keep Contact
+     and Review together when the labels need a second row. */
+  @container stop-steps (width < 22em) {
+    .tabs :global(.fg-pulled-tab) { flex-basis: 25%; }
+  }
+  @container stop-steps (width < 14em) {
+    .tabs :global(.fg-pulled-tab) {
+      padding-inline: 2px;
+      letter-spacing: -.015em;
+    }
+  }
+
+  :global([data-enhanced]) .copy :global(.fg-pulled-progress),
+  :global([data-enhanced]) .copy:not([data-review]) :global(.fg-pulled-decision),
+  :global([data-enhanced]) .copy:not([data-guidance]) :global(.fg-pulled-state) {
+    display: none;
+  }
+
+  .copy[data-review] :global(.fg-pulled-decision) {
+    font: 700 1.125rem/1.2 var(--font-sans);
+    color: var(--fg-accent);
+    letter-spacing: normal;
+  }
+
+  .copy :global(.fg-pulled-state) {
+    margin: 0 0 .2rem;
+    font: 650 .9375rem/1.3 var(--font-sans);
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  .copy :global(.fg-pulled-detail) {
+    margin: 0;
+    max-width: 42ch;
+    font-size: .9375rem;
+    line-height: 1.4;
+  }
+}
+
+/* Match the controls on the original 430 × 932 point iPhone captures.
+   The transparent buttons scale with the screen, including its bezel inset. */
+button.target {
+  /* The iOS sheets are white, even when the reader has a dark theme. */
+  --m98-context-focus: var(--m98-paper-focus, #263cb8);
+  position: relative;
+  display: block;
+  padding: 0;
+  border: none;
+  border-radius: 0.5rem;
+  min-height: 44px;
+  background: transparent;
+  color: #194428;
+  box-shadow: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button.pulledOver,
+button.continue,
+button.review {
+  position: absolute;
+}
+
+.pulledOver {
+  left: 5.5%;
+  width: 42%;
+  top: 22.8%;
+  height: 15%;
+}
+
+.answers {
+  position: absolute;
+  inset: 22.55% 4.5% 39.8%;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(44px, 1fr));
+  gap: 6.35%;
+}
+
+.continue,
+.review {
+  left: 5.5%;
+  width: 89%;
+  transform: translateY(-50%);
+  height: 6%;
+}
+
+.continue { top: 93.6%; }
+.review { top: 74%; }
+
+button.target[aria-current="true"] {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.target[aria-current="true"]::after {
+  content: "";
+  position: absolute;
+  right: 0.75rem;
+  width: 0.7rem;
+  height: 0.4rem;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: translateY(-70%) rotate(-45deg);
+}
+
+.target:focus-visible {
+  outline: 3px solid var(--m98-context-focus);
+  outline-offset: 1px;
+}
+
+@media (hover: hover) {
+  button.target:hover {
+    background: rgb(25 68 40 / 7%);
+    box-shadow: inset 0 0 0 2px currentColor;
+  }
+}
+
+button.target:active {
+  background: rgb(25 68 40 / 14%);
+}
+
+.enlarge:global(.reader-control) {
+  min-width: 44px;
+  padding: 0 0.875rem;
+  gap: 0.45rem;
+}
+
+@media (max-width: 45rem) {
+  .enlarge:global(.reader-control) {
+    margin-left: auto;
+    padding: 0;
+  }
+
+  .enlarge span {
+    display: none;
+  }
+
+  .interaction .controls {
+    margin-top: 0;
+  }
+
+  .interaction :global(.fg-pulled-contact-note) {
+    margin: 0 0 .5rem;
+  }
+}
+
+@media (max-width: 22.5rem) {
+  .tabs:global(.fg-pulled-tabs) {
+    font-size: .75rem;
+    /* Borrow up to 8px from each gutter at the largest text sizes
+       so selecting a longer label never pushes it to the next row. */
+    margin-inline: clamp(-8px, 50% - 6.5em, 0px);
+  }
+  .controls :global(.fg-pulled-control) { padding-inline: .5rem; }
+}
+
+.script {
+  margin: .875rem 0 0;
+  padding: 0;
+  font: 600 1.125rem/1.4 var(--font-sans);
+  color: var(--fg-accent);
+  text-align: center;
+}
+
+@media (max-width: 45rem) {
+  .script { margin-top: .375rem; font-size: .9375rem; }
+}
+
+/* Keep the page name and both directions together above the phone on mobile. */
+.copy[data-review] {
+  min-height: 11rem;
+  align-content: start;
+  grid-auto-rows: max-content;
+}
+.copy[data-review] .example {
+  margin: .625rem 0 0;
+  text-align: center;
+  font: 500 .9375rem/1.35 var(--font-sans);
+  text-wrap: balance;
+}
+.pager {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: .5rem;
+  text-align: center;
+}
+
+.pager > div { grid-column: 2; }
+.pager button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  padding: 0;
+  cursor: pointer;
+}
+.pager button[aria-disabled="true"] { opacity: .45; cursor: default; }
+.pager span {
+  color: var(--fg-accent);
+  font: 600 .875rem/1.35 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+.copy .pager :global(.fg-pulled-decision) {
+  font: 700 clamp(1.1rem, 2.1vw, 1.625rem)/1.15 var(--font-sans);
+  margin: .2rem auto 0;
+  letter-spacing: -.02em;
+}
+.copy[data-review] :global(.fg-pulled-detail) {
+  max-width: 40ch;
+  justify-self: center;
+  margin-top: .65rem;
+  text-align: center;
+}
+.copy[data-review] + .reviewPhone + .interaction .controls { justify-content: center; }
+
+.viewer[open] {
+  position: static;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  overflow: visible;
+  color: inherit;
+}
+.viewer:modal {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  padding: 0 .5rem .5rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #203e32;
+  color: white;
+}
+.viewer:modal::backdrop { background: #203e32; }
+.viewer:modal :global(.fg-phone) {
+  max-width: clamp(15rem, 46dvh - 2.5rem, 27.875rem);
+}
+@media (max-width: 30rem) {
+  .returnLabel { display: none; }
+}
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: .6rem 0;
+  background: #203e32;
+  font: 600 .9375rem/1.35 var(--font-sans);
+}
+.toolbar small { display: block; font-weight: 400; }
+.toolbar button {
+  flex-shrink: 0;
+  padding: 0 .75rem;
+  cursor: pointer;
+}
+.toolbar button:focus-visible { outline-color: white; }
+
+/* Scroll just the native content (y=141…794). Join two iOS captures in
+   the white space below the illustration (y=510). Both are 430 × 932 pt. */
+.pageBody { height: 100%; }
+:global([data-enhanced]) .pageBody {
+  position: relative;
+  height: auto;
+  aspect-ratio: 430 / var(--body-end, 794);
+  overflow: hidden;
+}
+/* At small scales use the bottom whitespace below the last static
+   line (y=756) for controls. Longer pages still scroll to the end. */
+@container (width < 224px) {
+  .pageBody { --body-end: 764; }
+}
+.pageBody :global(img.fg-feature-shot) { object-position: top; }
+.scroll {
+  position: absolute;
+  inset: calc(141 / var(--body-end, 794) * 100%) 0 0;
+  overflow: hidden auto;
+  box-shadow: 0 1px 0 1px white;
+  scrollbar-width: thin;
+  scrollbar-color: #9ca9a0 transparent;
+  background: white;
+}
+/* Soften the partial line where a long page continues beneath the footer. */
+.scroll::after {
+  content: "";
+  position: sticky;
+  bottom: 0;
+  display: block;
+  height: 5%;
+  margin-top: -4%;
+  pointer-events: none;
+  background: linear-gradient(transparent, white);
+}
+.scroll:focus-visible {
+  outline: 2px solid #263cb8;
+  outline-offset: -2px;
+}
+.art, .words { position: relative; overflow: hidden; }
+.art { aspect-ratio: 430 / 369; }
+.art img, .words img {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: auto;
+  left: 0;
+  max-height: none;
+}
+.art img { top: 0; transform: translateY(calc(-141 / 932 * 100%)); }
+.words img { bottom: 0; transform: translateY(calc(138 / 932 * 100%)); }
+
+button.target[aria-disabled="true"] { cursor: default; box-shadow: none; background: transparent; }
+
+@media (max-width: 45rem) {
+  .copy[data-review] .example {
+    margin-top: .375rem;
+    font-size: .875rem;
+  }
+  .copy[data-review] { min-height: 7.375rem; }
+  .pager { min-height: 44px; }
+  .copy .pager :global(.fg-pulled-decision) { font-size: 1.0625rem; }
+  .copy[data-review] :global(.fg-pulled-detail) { margin-top: .375rem; }
+  .copy[data-review] + .reviewPhone {
+    max-width: 100%;
+    width: min(65vw, clamp(11.75rem, 29svh - 1.5rem, 17rem));
+  }
+  .toolbar { gap: .625rem; padding-block: .4rem; font-size: .875rem; }
+}
+
+@media (max-width: 45rem) and (max-height: 46rem) {
+  /* Give the destinations in the phone priority over demo controls. */
+  .copy[data-review] + .reviewPhone { width: clamp(9.875rem, 46svh - 8.625rem, 12.5rem); }
+  .tabs:global(.fg-pulled-tabs) {
+    margin-bottom: .25rem;
+    scroll-margin-top: calc(var(--project-heading-offset, 7rem) - 4px);
+  }
+  :global(.fg-pulled-panel):has(> .reviewPhone) { row-gap: .25rem; }
+  .copy[data-review] { min-height: 6.25rem; }
+  .pager > div { line-height: 1.15; }
+  .copy[data-review] :is(.script, :global(.fg-pulled-detail)) {
+    font-size: .875rem;
+    line-height: 1.25;
+    margin-top: .25rem;
+  }
+  .copy[data-review] .example {
+    margin-top: .125rem;
+    font-size: .8125rem;
+    line-height: 1.2;
+  }
+  .reviewPhone :global(.fg-phone-bezel) { padding: 5px; border-radius: 27px; }
+  .reviewPhone :global(.fg-phone-screen) { border-radius: 21px; }
+}
+
+/* Match the 430pt sheet header. Preserve a readable label and a 44px
+   target even when the embedded phone is less than half its native size. */
+button.exit {
+  position: absolute;
+  top: 8.7%;
+  right: 0;
+  transform: translateY(-50%);
+  min-width: 44px;
+  min-height: 44px;
+  width: 17.8%;
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  color: #326936;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.exit span {
+  font: 600 0.8125rem/1.2 "Libre Franklin", var(--font-sans);
+  background: white;
+  border-radius: 6px;
+  padding: 2px 4px;
+}
+.exit:hover span, .exit:active span { background: #e9f1e5; }
+.exit:focus-visible { outline: none; }
+.exit:focus-visible span, .exitPrompt button:focus-visible {
+  outline: 2px solid #263cb8;
+  outline-offset: 2px;
+}
+
+.exitPrompt {
+  position: fixed;
+  inset: 0;
+  width: min(21rem, 100% - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: auto;
+  padding: 1.375rem 1rem 1rem;
+  border: 1px solid white;
+  border-radius: 1.875rem;
+  background: #f5f6f6;
+  box-shadow: 0 10px 38px rgb(0 0 0 / 16%);
+  font: 400 1rem/1.35 system-ui, sans-serif;
+  color: #171717;
+  text-align: left;
+}
+.exitPrompt::backdrop { background: rgb(0 0 0 / 38%); }
+.exitPrompt strong, .exitPrompt p, .exitPrompt small {
+  display: block;
+  margin: 0 .625rem;
+  font: inherit;
+  color: inherit;
+}
+.exitPrompt strong { font-size: 1.075rem; font-weight: 600; }
+.exitPrompt p { margin-block: .375rem; }
+.exitPrompt small { font-size: .8125rem; color: #535656; margin-bottom: 1.125rem; }
+.exitPrompt button {
+  display: block;
+  width: 100%;
+  padding: .625rem 1rem;
+  min-height: 48px;
+  border: none;
+  border-radius: 2rem;
+  color: inherit;
+  background: #e3e5e5;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.exitPrompt button + button { margin-top: .5rem; }
+.exitPrompt button.discard { color: #af1f1c; }
+.exitPrompt button:is(:hover, :active) { background: #d7dada; }
+
+/* Use the original iOS arrow strip at its captured scale. Only the white
+   space around it grows when the phone is smaller than the capture. */
+:global([data-enhanced]) .reviewPhone :global(.fg-phone-screen) {
+  aspect-ratio: auto;
+  container-type: inline-size;
+  background: white;
+}
+.phonePager {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+}
+.phonePager span {
+  width: 100%;
+  aspect-ratio: 430 / 44;
+  background-size: 100% auto;
+  /* The 44pt pager starts at y=794 in the 932pt capture. */
+  background-position: center calc(794 / (932 - 44) * 100%);
+}
+button.prev,
+button.next {
+  position: absolute;
+  min-width: 44px;
+  width: 14%;
+  height: 100%;
+  top: 0;
+  transform: translateX(-50%);
+}
+button.prev { left: 30%; }
+button.next { left: 70%; }
+
+.reviewActions {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  min-height: 21.5cqw;
+  position: relative;
+  color: #326936;
+}
+.reviewActions::before {
+  content: "";
+  position: absolute;
+  inset: 0 4% auto;
+  border-top: 1px solid #e2e4e1;
+  pointer-events: none;
+}
+.reviewActions > button {
+  position: static;
+  transform: none;
+  min-height: max(44px, 13cqw);
+  width: auto;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 3%;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.reviewActions > button span {
+  background: transparent;
+  padding: 2px;
+  font: 600 clamp(.75rem, 3.02cqw, .8125rem)/1.25 "Libre Franklin", var(--font-sans);
+}
+@container (width < 154px) {
+  .reviewActions > button { padding-inline: 1.5%; }
+}
+.reviewActions > button:is(:hover, :active) span {
+  border-radius: 4px;
+  background: #e9f1e5;
+}
+.contactLink:focus-visible { outline: none; }
+.contactLink:focus-visible span {
+  outline: 2px solid #263cb8;
+  outline-offset: 1px;
+}

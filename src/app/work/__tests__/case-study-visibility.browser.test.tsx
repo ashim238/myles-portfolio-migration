@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { chromium, type Browser, type Locator } from "playwright";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { HeatmapExplorer } from "@/components/navi";
-import { RouteComparisonEvidence } from "@/components/fresh-greens/route-decision-evidence";
+import { ReportRouteInfluenceEvidence } from "@/components/fresh-greens/route-decision-evidence";
 import { FigmaMailchimpPair, NewsletterComposer } from "@/components/understandingfafsa";
 import { ProjectToc } from "@/components/project-toc";
 
@@ -14,7 +14,7 @@ const styles = [...imports.map(match => readFileSync(resolve("src/app", match[1]
 const markup = renderToStaticMarkup(<>
   <main className="reader-mode fg-page">
     <ProjectToc sections={[{ id: "chapter", title: "Design", stage: "Build" }]} />
-    <RouteComparisonEvidence />
+    <ReportRouteInfluenceEvidence />
   </main>
   <section className="reader-mode nv-page"><HeatmapExplorer /></section>
   <section className="reader-mode uf-page"><NewsletterComposer /><FigmaMailchimpPair /></section>
@@ -51,7 +51,7 @@ async function contrast(target: Locator, property: "color" | "stroke" = "color",
 
 for (const theme of ["light", "dark"]) for (const width of [375, 1440]) {
   describe(`Case-study visibility: ${theme}, ${width}px`, () => {
-    it("keeps paper-backed labels, disabled arrows, and interactive map boundaries legible", async () => {
+    it("keeps paper-backed labels, route reports, and interactive map boundaries legible", async () => {
       const page = await browser.newPage({ viewport: { width, height: 1000 }, reducedMotion: "reduce" });
       try {
         await page.setContent(`<html data-theme="${theme}"><head><style>${styles}</style></head><body>${markup}</body></html>`);
@@ -60,9 +60,18 @@ for (const theme of ["light", "dark"]) for (const width of [375, 1440]) {
           for (let i = 0; i < await elements.count(); i++) expect(await contrast(elements.nth(i)), selector).toBeGreaterThanOrEqual(4.5);
         }
         if (width === 375) expect(await contrast(page.locator(".project-toc-toggle .project-toc-num"))).toBeGreaterThanOrEqual(4.5);
-        const arrow = page.locator(".fg-route-proof-controls button:disabled");
-        expect(await arrow.evaluate(e => getComputedStyle(e).opacity)).toBe("1");
-        expect(await contrast(arrow)).toBeGreaterThanOrEqual(3);
+        const report = page.locator(".fg-report-route-evidence");
+        for (const [selector, count] of [
+          [".fg-flow-stage-label", 3],
+          [".fg-flow-stage-text", 3],
+          [".fg-report-route-card p", 2],
+          [".fg-report-conditions > span", 3],
+          ["figcaption", 1],
+        ] as const) {
+          const labels = await report.locator(selector).all();
+          expect(labels).toHaveLength(count);
+          for (const label of labels) expect(await contrast(label), selector).toBeGreaterThanOrEqual(4.5);
+        }
         const region = page.locator('.nv-heatmap-region[role="button"]').first();
         expect(await contrast(region, "stroke", ".nv-heatmap-silhouette")).toBeGreaterThanOrEqual(3);
         await region.hover();

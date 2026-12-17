@@ -8,6 +8,8 @@ import { ArchitectureDiagram } from "@/components/fresh-greens";
 
 const styles = [
   "src/app/styles/base.css",
+  "src/app/styles/late-polish.css",
+  "src/app/styles/case-study-exhibits.css",
   "src/app/styles/portfolio-surfaces.css",
   "src/app/styles/myles-97.css",
   "src/app/styles/myles-98-paper-contrast.css",
@@ -69,13 +71,14 @@ describe("Fresh Greens architecture diagram geometry", () => {
     { width: 820, height: 1180 },
     { width: 1050, height: 900 },
     { width: 1280, height: 900 },
-  ])("keeps all eight sources readable without panning at $width px", async (viewport) => {
+  ])("keeps the illustrated steps and all nine sources readable without panning at $width px", async (viewport) => {
     const page = await renderedArchitecture(viewport);
     try {
+      await page.locator("summary").click();
       const geometry = await page.locator(".fg-route-scoring").evaluate((diagram) => {
         const diagramBox = diagram.getBoundingClientRect();
         const labels = Array.from(diagram.querySelectorAll("dt, dd"));
-        const steps = Array.from(diagram.querySelectorAll(".fg-route-scoring-step"));
+        const steps = Array.from(diagram.querySelectorAll(".fg-flow-stage"));
         return {
           scrollWidth: diagram.scrollWidth,
           clientWidth: diagram.clientWidth,
@@ -95,7 +98,13 @@ describe("Fresh Greens architecture diagram geometry", () => {
       expect(geometry.right).toBeLessThanOrEqual(viewport.width);
       expect(geometry.labelsFit).toBe(true);
       expect(geometry.smallestLabelSize).toBeGreaterThanOrEqual(15);
-      expect(geometry.stepTops).toHaveLength(4);
+      expect(geometry.stepTops).toHaveLength(3);
+      if (viewport.width <= 390) {
+        expect(geometry.stepTops[1]).toBeGreaterThan(geometry.stepTops[0]);
+        expect(geometry.stepTops[2]).toBeGreaterThan(geometry.stepTops[1]);
+      } else {
+        expect(new Set(geometry.stepTops).size).toBe(1);
+      }
       expect(geometry.stepTops).toEqual([...geometry.stepTops].sort((a, b) => a - b));
     } finally {
       await page.close();
@@ -105,15 +114,17 @@ describe("Fresh Greens architecture diagram geometry", () => {
   it("uses paper text colors when the global theme is dark", async () => {
     const page = await renderedArchitecture({ width: 390, height: 844 }, "dark");
     try {
+      await page.locator("summary").click();
       const colors = await page.locator(".fg-route-scoring").evaluate((diagram) =>
-        Array.from(diagram.querySelectorAll("h3, dd, figcaption"), (label) => ({
+        Array.from(diagram.querySelectorAll(".fg-flow-stage-label, .fg-flow-stage-text, dd"), (label) => ({
           tag: label.tagName,
           color: getComputedStyle(label).color,
         })),
       );
-      expect(colors).toHaveLength(13);
+      expect(colors).toHaveLength(12);
       for (const label of colors) {
-        expect(label.color).toBe(label.tag === "H3" ? "rgb(23, 23, 23)" : "rgb(91, 89, 83)");
+        expect(label.color).toBe(label.tag === "H3" ? "rgb(61, 100, 71)" :
+          label.tag === "DD" ? "rgb(91, 89, 83)" : "rgb(23, 23, 23)");
       }
     } finally {
       await page.close();

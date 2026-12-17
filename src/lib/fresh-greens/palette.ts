@@ -1,7 +1,15 @@
 // Reserved-color palette for the Fresh Greens case study, §6.
-// Swatch hexes are the app's real reserved palette from theme/colors.ts.
+// Safety swatches follow the app's reserved palette in theme/colors.ts.
 // The 12 carve-outs are the documented reserved-color exceptions from the
 // app's .cursorrules, grouped by color.
+
+// Keep the illustrated routes and keys paired. Each light condition has
+// one stroke color and one pattern, even when the trip spans sunset.
+export const routeLight = {
+  daylight: { stroke: "#D18000", strokeLinecap: "round" },
+  dusk: { stroke: "#9176BB", strokeDasharray: "11 6", strokeLinecap: "butt" },
+  night: { stroke: "#2D1B69", strokeDasharray: "0.1 11.9", strokeLinecap: "round" },
+} as const;
 
 export type CarveOut = { tag: string; note: string };
 
@@ -95,7 +103,7 @@ export const RESERVED_LANES: ReservedLane[] = [
     family: "daylight",
     name: "Daylight",
     role: "Route grade",
-    swatch: "linear-gradient(135deg, #FFB347, #C4785A, #2D1B69)",
+    swatch: `linear-gradient(135deg, ${routeLight.daylight.stroke} 33%, ${routeLight.dusk.stroke} 33% 67%, ${routeLight.night.stroke} 67%)`,
     carveOuts: [
       {
         tag: "Daylight polyline",

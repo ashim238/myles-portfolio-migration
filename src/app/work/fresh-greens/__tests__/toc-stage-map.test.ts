@@ -9,8 +9,14 @@ const pageSource = readFileSync(
 );
 
 describe("Fresh Greens TOC stage map", () => {
-  it("uses the shared six-chapter map through the scope reading boundary", () => {
-    expect(CASE_STUDY_CHAPTERS["fresh-greens"]).toHaveLength(6);
+  it("uses the chapter count as the only numbering in the heading", () => {
+    for (const chapter of CASE_STUDY_CHAPTERS["fresh-greens"]) {
+      expect(chapter.title).not.toMatch(/^\d+\./);
+    }
+  });
+
+  it("uses the shared seven-chapter map through the scope reading boundary", () => {
+    expect(CASE_STUDY_CHAPTERS["fresh-greens"]).toHaveLength(7);
     expect(pageSource).toContain(
       'const chapters = CASE_STUDY_CHAPTERS["fresh-greens"];',
     );
