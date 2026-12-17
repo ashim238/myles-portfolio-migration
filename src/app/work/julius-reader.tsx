@@ -13,6 +13,7 @@ import { LibraryAudit, LibraryInventory } from "./julius-design-system/library-i
 import { ComponentTrial } from "./julius-design-system/docs-trial";
 import type { Exhibit, JuliusStudy } from "./julius-study-types";
 import "./julius-reader.css";
+import "./julius-chapters.css";
 
 export async function SizedExhibit({ exhibit, priority = false }: { exhibit: Exhibit; priority?: boolean }) {
   const urls = new Set<string>();

@@ -1,16 +1,16 @@
 .reader-mode .jw-board-spread {
-  --board-navy:#101e32;
+  --board-navy:var(--jul-platform-ground);
   container-type:inline-size;
   margin:clamp(20px,3vw,38px) 0;
   min-width:0;
 }
 .jw-board-nav {
-  display:flex;margin:0;padding:0;border:0;border-bottom:1px solid #b6c0c0;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:100%;margin:0;padding:0;border:0;border-bottom:1px solid #b6c0c0;min-inline-size:0;
 }
 .jw-board-nav label { position:relative;cursor:pointer;scroll-margin-top:var(--project-heading-offset,8rem); }
 .jw-board-nav input { position:absolute;width:1px;height:1px;clip-path:inset(50%); }
 .jw-board-nav label span {
-  display:grid;place-items:center;min-height:46px;padding:8px clamp(12px,2.4cqw,30px);
+  display:grid;place-items:center;min-height:46px;padding:8px 3px;
   border-bottom:3px solid transparent;color:#415158;
   font:500 clamp(14px,1.6cqw,17px)/1.25 var(--m97-ui-font);
 }
@@ -30,7 +30,7 @@
   letter-spacing:-.03em;text-wrap:balance;
 }
 .reader-mode .jw-board-task p {
-  margin:10px 0 0;max-width:40ch;color:#cbd7df;font:400 clamp(15px,1.7cqw,17px)/1.48 var(--m97-ui-font);
+  margin:10px 0 0;max-width:40ch;text-wrap:pretty;color:#cbd7df;font:400 clamp(15px,1.7cqw,17px)/1.48 var(--m97-ui-font);
 }
 .jw-board-panel iframe { display:block;width:100%;min-width:0;border:0; }
 .jw-board-routes { display:block;min-width:0; }
@@ -49,8 +49,8 @@
   @keyframes jw-board-window-in { from { opacity:.78; transform:translateY(4px); } }
 }
 @container(max-width: 35rem) {
-  .jw-board-nav label { flex:1; }
-  .jw-board-nav label span { padding-inline:3px; }
+  .jw-board-nav { grid-template-columns: 1fr 1.22fr .92fr .96fr; }
+  .jw-board-nav label span {padding-inline:0;font-size:clamp(12px,4cqw,14px)}
   .jw-board-panel { grid-template-columns:1fr; gap:16px;align-content:start;padding:18px; }
   /* Hidden windows retain their width, so the next frame is already measured. */
   .jw-board-stage { position:relative; }
@@ -58,9 +58,6 @@
   .reader-mode .jw-board-task h3 { font-size:24px; }
   .reader-mode .jw-board-task p { margin-top:6px; }
   .reader-mode .jw-board-spread figcaption { font-size:12px; }
-}
-@media(max-width:500px) {
-  .reader-mode.jw-reader .jw-board-spread { margin-inline:-12px; }
 }
 @media(forced-colors:active) {
   .jw-board-nav input:checked + span { border-color:Highlight; }

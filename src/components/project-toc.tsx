@@ -24,10 +24,10 @@ function chapterIdForHash(sections: readonly ProjectTocItem[], hash: string) {
 const WORDS_PER_MIN = 225;
 
 function formatReadout(progress: number, totalMin: number): string {
-  const pct = Math.round(progress * 100);
+  if (progress >= 1) return "Finished";
+  const pct = Math.min(99, Math.round(progress * 100));
   if (pct <= 0) return `${Math.max(1, totalMin)} min read`;
   const left = Math.max(0, Math.ceil(totalMin * (1 - progress)));
-  if (pct >= 100 || left === 0) return "Finished";
   return `${pct}% · ${left} min left`;
 }
 
@@ -260,7 +260,8 @@ export function ProjectToc({ sections, readingEndId }: ProjectTocProps) {
         0,
         document.documentElement.scrollHeight - window.innerHeight,
       );
-      if (maxScroll > 2 && window.scrollY >= maxScroll - 2) {
+      const atBottom = maxScroll > 2 && window.scrollY >= maxScroll - 2;
+      if (atBottom) {
         currentChapterIndex = starts.length - 1;
       }
       const hashId = chapterIdForHash(sections, window.location.hash);
@@ -288,15 +289,16 @@ export function ProjectToc({ sections, readingEndId }: ProjectTocProps) {
         commitActiveId(anchorIds[currentChapterIndex] ?? "");
       }
 
-      const span = Math.max(1, regionEnd - regionStart);
-      const overall = Math.min(1, Math.max(0, (playhead - regionStart) / span));
+      // The last paragraph may never reach the sticky header on tall screens.
+      const end = maxScroll > 2 ? Math.min(regionEnd, maxScroll + navH + 8) : regionEnd;
+      const progressBetween = (start: number, stop: number) =>
+        atBottom ? 1 : Math.min(1, Math.max(0, (playhead - start) / Math.max(1, stop - start)));
+      const overall = progressBetween(regionStart, end);
       nav.style.setProperty("--toc-progress", overall.toFixed(4));
 
       for (let i = 0; i < items.length; i++) {
         const a = starts[i];
-        const b = i + 1 < starts.length ? starts[i + 1] : regionEnd;
-        const segSpan = Math.max(1, b - a);
-        const fill = Math.min(1, Math.max(0, (playhead - a) / segSpan));
+        const fill = progressBetween(a, starts[i + 1] ?? end);
         const item = items[i];
         item.style.setProperty("--seg-fill", fill.toFixed(4));
         item.classList.toggle("project-toc-item--read", fill >= 0.999);

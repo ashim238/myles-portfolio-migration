@@ -1,32 +1,34 @@
 "use client";
 
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { jobDisc, jobTitleDisc } from "./job-disc";
 import sectors from "./handoff-sectors.json";
-import { fieldCore } from "./live-home/field";
 import "./draft-exhibits.css";
 
 const base = "/projects/julius-website/";
 const titles = ["Pipefitter", "Plumber", "Steamfitter", "Sprinkler Fitter", "Marine Pipefitter"];
+// The original Home B sample counts are for Pipefitter only.
 const counties = [
-  { id: "37021", name: "Buncombe", x: 743.9, y: 358.5 },
-  { id: "37119", name: "Mecklenburg", x: 774.7, y: 361.5 },
-  { id: "37183", name: "Wake", x: 812, y: 341.4 },
+  { id: "37021", name: "Buncombe", x: 743.9, y: 358.5, postings: 121, employer: "Mechanical contractor" },
+  { id: "37119", name: "Mecklenburg", x: 774.7, y: 361.5, postings: 90, employer: "Industrial contractor" },
+  { id: "37183", name: "Wake", x: 812, y: 341.4, postings: 95, employer: "Mechanical contractor" },
 ];
 
-// Interleave the five job clusters on the original draft’s sunflower spiral.
-// Moving their centers preserves every dot as the federal count splits.
-const dotsPerTitle = 54;
-const fieldRandom = fieldCore.fieldRandom(41);
-const ringOffsets = Array.from({ length: dotsPerTitle }, () => Math.floor(fieldRandom() * titles.length));
-const jobClouds = titles.map((_, titleIndex) => Array.from({ length: dotsPerTitle }, (_, dotIndex) => {
-  const index = dotIndex * titles.length + (titleIndex + ringOffsets[dotIndex]) % titles.length;
-  const radius = 24 * Math.sqrt((index + 0.5) / (dotsPerTitle * titles.length));
-  const angle = index * 2.399963 + 0.045 * Math.sin(index * 1.7);
+const mostPostings = Math.max(...counties.map(place => place.postings));
+
+// One evenly spaced disc breaks into five smaller discs. Interleave the jobs
+// so the mint dots start throughout the group and no points are duplicated.
+// 185 points in both views (5 titles × 37 dots).
+const combined = jobDisc([1, 6, 11, 16, 21, 25, 30, 35, 40], 3.1);
+const jobClouds = titles.map((_, index) => jobTitleDisc.map((point, i) => {
+  const start = combined[i * titles.length + index];
   return {
-    x: +(Math.cos(angle) * radius).toFixed(2),
-    y: +(Math.sin(angle) * radius).toFixed(2),
-    radius: dotIndex % 5 === 0 ? 1.7 : 1.25,
-    opacity: 0.6 + (dotIndex % 5) * 0.1,
+    x: start.x, y: start.y,
+    style: {
+      "--dx": (point.x - start.x).toFixed(2) + "px",
+      "--dy": (point.y - start.y).toFixed(2) + "px",
+      "--light": start.light, "--split-light": point.light,
+    } as CSSProperties,
   };
 }));
 
@@ -37,7 +39,7 @@ function JobCode() {
   return <div className="jd-stage jd-code-exhibit">
     <div className="jd-intro">
       <h4>Five job titles share one federal code.</h4>
-      <p>Switch views to find Pipefitter among the jobs in this group.</p>
+      <p>Switch views to see how Julius counts each job separately.</p>
       <fieldset className="jd-code-switch">
         <legend className="sr-only">View jobs by</legend>
         {["Federal code", "Job titles"].map((label, index) => <label key={label}>
@@ -55,7 +57,7 @@ function JobCode() {
       <div className="jd-code-tree">
         <svg viewBox="0 0 80 200" preserveAspectRatio="none" className="jd-code-plot" aria-hidden="true">
           <g className="jd-bundled-lines">
-            <path d="M12 0 V100 H16 M66 100 H74 M80 20 H74 V180 H80" />
+            <path d="M12 0 V100 H21 M71 100 H80" />
           </g>
           <g className="jd-branch-lines">
             <path d="M12 0 V180" />
@@ -68,7 +70,7 @@ function JobCode() {
           {jobClouds.map((cloud, index) => <g key={titles[index]} className="jd-job-cloud"
             data-pipefitter={titles[index] === "Pipefitter"}
             style={{"--row-y": (20 + index * 40) + "px"} as CSSProperties}>
-            {cloud.map((dot, i) => <circle key={i} cx={dot.x} cy={dot.y} r={dot.radius} opacity={dot.opacity} />)}
+            {cloud.map((dot, i) => <circle key={i} cx={dot.x} cy={dot.y} r={1.1} style={dot.style} />)}
           </g>)}
         </svg>
         <ol className="jd-job-names" role="list" aria-labelledby={id + "-source"}>
@@ -123,21 +125,26 @@ function CountyMap() {
   const geography = base + "draft-counties.svg#";
   const id = useId();
   return <div className="jd-stage jd-county-exhibit">
-    <div className="jd-intro"><h4>Your region, down to the county.</h4>
-      <label className="jd-picker">
-        North Carolina county
-        <span className="jd-select-wrap">
-          <select aria-controls={id} value={selected} onChange={e => setSelected(Number(e.target.value))}>
-            {counties.map((place, i) => <option value={i} key={place.id}>{place.name}</option>)}
-          </select>
-        </span>
-      </label></div>
+    <div className="jd-intro"><h4>Hiring data, down to the county.</h4>
+      <fieldset className="jd-counties">
+        <legend>Pipefitter postings in North Carolina</legend>
+        {counties.map((place, index) => <label key={place.id}>
+          <input type="radio" name={id} checked={selected === index} aria-controls={id}
+            aria-label={`${place.name} County, ${place.postings} pipefitter postings`}
+            onChange={() => setSelected(index)} />
+          <span>{place.name}</span>
+          <span className="jd-bar" aria-hidden="true" style={{width: (place.postings / mostPostings * 100) + "%"}} />
+          <strong>{place.postings}</strong>
+        </label>)}
+      </fieldset>
+      <span className="jd-sample">Employers and postings are samples.</span>
+    </div>
     <div className="jd-region" id={id}>
       <div className="jd-atlas" role="group" aria-label="Explore the three North Carolina counties">
         <svg viewBox="704 304 174 94" aria-hidden="true">
-          <use href={geography + "hb-nc"} fill="#203d55" stroke="#9db7c7" strokeWidth=".48" />
-          <use href={geography + "hb-counties"} fill="none" stroke="#6f8c9e" strokeWidth=".23" />
-          <use href={geography + "hb-c-" + county.id} fill="#58c6a3" stroke="#adedd6" strokeWidth=".4" />
+          <use href={geography + "hb-nc"} fill="var(--jul-platform-raised)" stroke="var(--jul-platform-subtitle)" strokeWidth=".48" />
+          <use href={geography + "hb-counties"} fill="none" stroke="var(--jul-platform-caption)" strokeWidth=".23" />
+          <use href={geography + "hb-c-" + county.id} fill="var(--jul-platform-mint)" stroke="var(--jul-platform-data-text)" strokeWidth=".4" />
         </svg>
         <svg ref={leader} className="jd-map-route" aria-hidden="true">
           <path key={county.id} className="jd-map-leader" pathLength="1" />
@@ -152,8 +159,14 @@ function CountyMap() {
         </button>)}
       </div>
       <div ref={result} className="jd-result" id={id + "-detail"} aria-live="polite" aria-atomic="true">
-        <strong className="jd-result-title">{county.name} County</strong>
-        <div className="jd-employer"><span>Example role</span><strong>Pipefitter</strong></div>
+        <div>
+          <strong className="jd-result-title">{county.name} County</strong>
+          <span>{county.employer}</span>
+        </div>
+        <div className="jd-postings">
+          <strong key={county.id}>{county.postings}</strong>
+          <span><span className="jd-role-name">Pipefitter </span>postings</span>
+        </div>
       </div>
     </div>
   </div>;
@@ -175,12 +188,12 @@ export function HomeDirections() {
       <div className="jw-draft-panel" id={id + "-draft-1"} inert={draft !== 1} aria-hidden={draft !== 1}><CountyMap/></div>
     </div>
     {draft === 1 && <details className="jw-capture" onToggle={event=>setOpenOriginal(event.currentTarget.open)}>
-      <summary>Watch the Home B walkthrough</summary>
+      <summary>Watch the earlier map interaction</summary>
       {openOriginal && <video
         className="jw-draft-film"
         controls playsInline muted preload="metadata"
         width={1152} height={702}
-        aria-label="Home B edited walkthrough"
+        aria-label="Home B earlier map interaction"
         aria-describedby={id + "-recording"}
         poster={base + "review-county.webp"}
         src={base + "review-county.mp4"}

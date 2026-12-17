@@ -7,17 +7,17 @@ import "./board-windows.css";
 const boardSource = "/projects/julius-website/board-page";
 
 const sections = [
-  { anchor: "board-training-gaps", label: "Opening", task: "Find a gap in local training",
-    line: "In this county, employers needed pipefitters, but no local program trained them. The board could use that gap to consider an apprenticeship.",
+  { anchor: "board-training-gaps", label: "Demand", task: "Decide where to add training",
+    line: "Riverton had more than twice as many postings for pipefitters as for wind turbine technicians. The board could propose a local pipefitting apprenticeship.",
     file: "wb-gaps", tool: "Supply and Demand Analyzer" },
-  { anchor: "board-career-map", label: "Employers", task: "Discuss what a job requires",
-    line: "A board preparing to meet an employer could look up the education, training, and skills an electrical apprentice needed.",
+  { anchor: "board-career-map", label: "Employers", task: "Prepare for an employer meeting",
+    line: "The board could ask an electrical contractor whether apprentices need wiring experience or learn it on the job.",
     file: "wb-role", tool: "Career Map" },
-  { anchor: "board-career-options", label: "Careers", task: "Show where a role can lead",
-    line: "A counselor could trace a path from electrical apprentice to journey electrician and see what the next job paid.",
+  { anchor: "board-career-options", label: "Careers", task: "Show the next step",
+    line: "A counselor could trace the path from Electrical Apprentice to Journey Electrician and show what the next job pays.",
     file: null, tool: "Career Map" },
   { anchor: "board-training-catalog", label: "Training", task: "Find a local program",
-    line: "For someone interested in electrical work, a counselor could compare a pre-apprenticeship with a safety course and see who offered each one.",
+    line: "The six-week program prepares people for an electrical apprenticeship. The four-day course focuses on job site safety.",
     file: "wb-catalog", tool: "Training Catalog" },
 ];
 
@@ -132,6 +132,6 @@ export function BoardWindows() {
             </picture>}
       </section>)}
     </div>
-    <figcaption>Workforce Boards · Sample county data</figcaption>
+    <figcaption>Workforce Boards · Sample data for Riverton County</figcaption>
   </figure>;
 }

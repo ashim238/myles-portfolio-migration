@@ -4,27 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Workforce Planning</title>
+<link rel="stylesheet" href="../board-windows/review-windows.css">
 <style>
-@font-face { font-family: "Julius Inter"; src: url("/projects/julius-website/career-map-action/inter-400.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; }
-@font-face { font-family: "Julius Inter"; src: url("/projects/julius-website/career-map-action/inter-500.woff2") format("woff2"); font-style: normal; font-weight: 500; font-display: swap; }
-@font-face { font-family: "Julius Inter"; src: url("/projects/julius-website/career-map-action/inter-600.woff2") format("woff2"); font-style: normal; font-weight: 600; font-display: swap; }
-* { box-sizing: border-box; }
-html { color-scheme: light; }
+html {
+  color-scheme: light;
+  --julius-amber-100: #fff1e5;
+  --julius-amber-800: #762c00;
+}
 body {
   margin: 0;
-  color: #0f172a;
-  font: 400 16px/1.5 "Julius Inter", system-ui, sans-serif;
+  padding: 0;
+  color: var(--julius-neutral-text-body);
+  font: 400 16px/1.5 var(--julius-font-family-text);
 }
 .wp-county {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 4px 12px;
 }
-.wp-county h1 { margin: 0; color: #f8fafc; font: 600 18px/1.3 "Julius Inter", system-ui, sans-serif; letter-spacing: -.016em; }
-.wp-county span { color: #cbd5e1; font-size: 13px; }
+.wp-county h1 { margin: 0; color: var(--julius-slate-100); font: 500 var(--julius-font-size-medium)/1.3 var(--julius-font-family-text); letter-spacing: -.016em; }
+.wp-county span { color: var(--julius-slate-400); font-size: 14px; }
 .wp-windows {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 19.5rem), 1fr));
@@ -35,29 +37,29 @@ body {
   --wp-gutter: 20px;
   container: wp-window / inline-size;
   min-width: 0;
-  border: 1px solid #34445a;
-  border-radius: 10px;
+  border: 1px solid var(--julius-slate-700);
+  border-radius: var(--julius-radius-xl);
   overflow: hidden;
-  background: #fff;
-  color: #0f172a;
+  background: var(--julius-white);
+  color: var(--julius-neutral-text-body);
 }
 .wp-window h2 {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--julius-spacing-16);
   margin: 0;
-  padding: 12px var(--wp-gutter);
-  background: #15233a;
-  color: #f8fafc;
-  font: 600 15px/1.35 "Julius Inter", system-ui, sans-serif;
+  padding: var(--julius-spacing-12) var(--julius-spacing-16);
+  border-bottom: 1px solid var(--julius-neutral-border-subtle);
+  background: var(--julius-slate-800);
+  color: var(--julius-slate-100);
+  font: var(--julius-font-weight-semibold) var(--julius-font-size-small)/var(--julius-line-height-snug) var(--julius-font-family-text);
 }
-.wp-lights { display: inline-flex; align-items: center; gap: 6px; flex: none; }
-.wp-lights i { width: 6px; height: 6px; border-radius: 50%; background: #94a9bf; }
-.wp-content { padding: 20px var(--wp-gutter) 22px; min-width: 0; }
-.wp-stage { background: #10192c; padding: clamp(16px, 3.5vw, 32px); }
+.wp-lights { display: inline-flex; align-items: center; gap: var(--julius-spacing-8); flex: none; }
+.wp-lights i { width: 8px; height: 8px; border-radius: 50%; background: var(--julius-slate-400); }
+.wp-content { padding: 16px var(--wp-gutter) 24px; min-width: 0; }
+.wp-stage { background: var(--julius-slate-900); padding: clamp(16px, 3.5vw, 32px); }
 @container wp-window (max-width: 350px) {
-  .wp-window h2, .wp-content { --wp-gutter: 16px; }
-  .wp-content { padding-block: 16px; }
+  .wp-content { --wp-gutter: 16px; padding-block: 16px; }
 }
 @media (max-width:450px) {
   .wp-county { margin-bottom: 12px; }
@@ -70,7 +72,7 @@ body {
   --ledger-inset: 20px;
   width: 100%;
   border-collapse: collapse;
-  color: #0f172a;
+  color: var(--julius-neutral-text-body);
   text-align: start;
   line-height: 1.35;
 }
@@ -83,37 +85,36 @@ body {
 }
 .hiring-ledger thead th {
   padding-block: 8px;
-  border-bottom: 1px solid #cbd5e1;
-  background: #f8fafc;
-  color: #475569;
+  border-bottom: 1px solid var(--julius-slate-400);
+  background: var(--julius-slate-100);
+  color: var(--julius-neutral-text-subtitle);
   font-size: 12px;
   font-weight: 600;
   vertical-align: bottom;
 }
 .hiring-ledger tbody :is(th, td) {
-  padding-block: 14px;
+  padding-block: 16px;
   vertical-align: baseline;
 }
-.hiring-ledger tbody tr + tr > * { border-top: 1px solid #e2e8f0; }
-.hiring-ledger tbody th { font-size: 16px; font-weight: 600; }
+.hiring-ledger tbody tr + tr > * { border-top: 1px solid var(--julius-neutral-border-default); }
+.hiring-ledger tbody th { font-size: 14px; font-weight: 500; }
 .hiring-ledger .hiring-name { text-wrap: balance; }
 .hiring-ledger .hiring-city {
   display: block;
-  margin-top: 3px;
-  color: #526175;
-  font-size: 13px;
+  margin-top: 4px;
+  color: var(--julius-neutral-text-subtitle);
+  font-size: 14px;
   font-weight: 400;
 }
 .hiring-ledger tbody td {
-  font-size: 18px;
-  font-weight: 600;
+  font-size: var(--julius-font-size-medium);
+  font-weight: 500;
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
 @container hiring-table (max-width: 340px) {
   .hiring-ledger { --ledger-inset: 16px; }
   .hiring-ledger tbody :is(th, td) { padding-block: 12px; }
-  .hiring-ledger tbody th { font-size: 15px; }
 }
 @container hiring-table (max-width: 290px) {
   .hiring-ledger .hiring-unit { display: block; }
@@ -128,44 +129,44 @@ body {
   --threshold: calc(100% * var(--living-wage) / var(--wage-limit));
   container: quality-wages / inline-size;
   margin: 0;
-  color: #0f172a;
+  color: var(--julius-neutral-text-body);
   font-variant-numeric: tabular-nums;
 }
-.quality-wages figcaption { font-size: 18px; font-weight: 600; line-height: 1.3; margin: 0 0 18px; }
+.quality-wages figcaption { font-size: var(--julius-font-size-medium); font-weight: 500; line-height: 1.3; margin: 0 0 16px; }
 .quality-wages ul { margin: 0; padding: 0; list-style: none; }
 .quality-wages li + li { margin-top: 16px; }
 .quality-wages .qw-reading {
-  display: grid; grid-template-columns: auto 1fr auto; column-gap: 8px; row-gap: 3px;
+  display: grid; grid-template-columns: auto 1fr auto; column-gap: 8px; row-gap: 4px;
   align-items: baseline; line-height: 1.3;
 }
-.quality-wages strong { font-size: 15px; font-weight: 600; }
-.quality-wages .qw-reading b { grid-column: 3; grid-row: 1; font-size: 16px; font-weight: 600; }
-.quality-wages .qw-status { justify-self: start; align-self: center; border-radius: 4px; padding: 2px 6px; font-size: 12px; font-weight: 500; }
-.quality-wages .qw-near { background: #fff1e5; color: #762c00; }
-.quality-wages .qw-good { background: #dcf8eb; color: #075a40; }
+.quality-wages strong { font-size: 14px; font-weight: 500; }
+.quality-wages .qw-reading b { grid-column: 3; grid-row: 1; font-size: var(--julius-font-size-medium); font-weight: 500; }
+.quality-wages .qw-status { justify-self: start; align-self: center; border-radius: var(--julius-radius-default); padding: 4px 8px; font-size: 12px; font-weight: 600; }
+.quality-wages .qw-near { background: var(--julius-amber-100); color: var(--julius-amber-800); }
+.quality-wages .qw-good { background: var(--julius-mint-100); color: var(--julius-mint-800); }
 .quality-wages .qw-track {
-  position: relative; height: 20px; margin-top: 5px;
-  background: linear-gradient(#cbd5e1,#cbd5e1) center / 100% 1px no-repeat;
+  position: relative; height: 20px; margin-top: 4px;
+  background: linear-gradient(var(--julius-slate-400),var(--julius-slate-400)) center / 100% 1px no-repeat;
 }
 .quality-wages .qw-track::before {
   content: ""; position: absolute; left: var(--threshold); top: 0; bottom: 0;
-  border-left: 1px dashed #64748b;
+  border-left: 1px dashed var(--julius-slate-600);
 }
 .quality-wages .qw-track i {
   position: absolute; top: 50%; left: calc(100% * var(--median) / var(--wage-limit));
-  width: 10px; height: 10px; background: #3c6dd0; border-radius: 50%; transform: translate(-50%, -50%);
+  width: 10px; height: 10px; background: var(--julius-mint-600); border-radius: 50%; transform: translate(-50%, -50%);
 }
 .quality-wages .qw-axis {
   position: relative; display: flex; justify-content: space-between;
-  margin: 0; min-height: 36px; color: #475569; font-size: 12px; line-height: 1.35;
+  margin: 0; min-height: 36px; color: var(--julius-neutral-text-subtitle); font-size: 12px; line-height: 1.35;
 }
 .quality-wages .qw-reference {
   position: absolute; top: 0; left: var(--threshold); transform: translateX(-50%);
   display: grid; justify-items: center; white-space: nowrap;
 }
-.quality-wages .qw-reference b { color: #334155; font-weight: 600; }
+.quality-wages .qw-reference b { color: var(--julius-slate-700); font-weight: 600; }
 .quality-wages .qw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-@container quality-wages (max-width: 320px) {
+@container quality-wages (max-width: 332px) {
   .quality-wages .qw-reading { grid-template-columns: 1fr auto; }
   .quality-wages .qw-reading b { grid-column: 2; }
   .quality-wages .qw-status { grid-column: 1; grid-row: 2; }

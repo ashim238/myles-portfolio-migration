@@ -12,15 +12,27 @@
   <div class="win focused window-workforce" data-theme="light">
     <div class="bar"><i></i><i></i><i></i><b>Training Catalog</b></div>
     <div class="st">
-      <section class="board-program" aria-labelledby="first-program">
-        <h2 class="board-heading" id="first-program">Electrical <span class="board-term">Pre-Apprenticeship</span></h2>
-        <p class="board-provider">Trades center <span>·</span> 6 weeks</p>
-        <p class="board-destination">Leads to <strong>Electrical Apprentice</strong></p>
-      </section>
-      <section class="board-program" aria-labelledby="second-program">
-        <h2 class="board-heading" id="second-program">Construction safety</h2>
-        <p class="board-provider">Safety training provider <span>·</span> 4 days</p>
-      </section>
+      <h2 class="board-heading" id="program-heading"><span>Riverton County</span>Training for electrical work</h2>
+      <fieldset class="board-programs" aria-labelledby="program-heading">
+        <label class="board-program">
+          <input type="radio" name="course" value="electrical" checked aria-describedby="electrical-path">
+          <span class="program-body">
+            <strong>Electrical <span class="board-term">Pre-Apprenticeship</span></strong>
+            <span class="board-provider">Riverton Trades Center</span>
+          </span>
+          <span class="board-length">6 weeks</span>
+          <span class="board-destination" id="electrical-path">Path to <strong>Electrical Apprentice</strong></span>
+        </label>
+        <label class="board-program">
+          <input type="radio" name="course" value="safety" aria-describedby="safety-path">
+          <span class="program-body">
+            <strong>Construction Safety</strong>
+            <span class="board-provider">Northline Safety Training</span>
+          </span>
+          <span class="board-length">4 days</span>
+          <span class="board-destination" id="safety-path">Covers <strong>Job site safety</strong></span>
+        </label>
+      </fieldset>
     </div>
   </div>
   <!--/win:wb-catalog-->
