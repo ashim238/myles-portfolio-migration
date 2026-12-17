@@ -26,8 +26,6 @@ type ProjectChapterProps = {
 const FEATURED_EVIDENCE_PLACEMENTS = new Map<string, number>([
   ["navi-research-artifacts", 0],
   ["navi-booking-demo", 1],
-  ["fresh-greens-route-comparison", 0],
-  ["fresh-greens-report-route-influence", 0],
   ["fafsa-composer-demo", 0],
   ["tiktok-template-system", 0],
   ["tiktok-light-academia-sequence", 0],

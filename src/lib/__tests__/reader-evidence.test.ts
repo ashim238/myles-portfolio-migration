@@ -40,7 +40,7 @@ describe("Reader evidence maps", () => {
       expect(READER_EVIDENCE_MAPS[project].portfolioSignal.trim()).not.toBe("");
     }
 
-    expect(allChapters()).toHaveLength(20);
+    expect(allChapters()).toHaveLength(21);
   });
 
   it("keeps every dominant claim, proof, and interpretation inspectable", () => {
@@ -96,20 +96,21 @@ describe("Reader evidence maps", () => {
     );
   });
 
-  it("registers the Fresh Greens recording as supporting built-product proof", () => {
+  it("separates the route design, report flow and observed address retry", () => {
+    const plan = getChapterEvidence("fresh-greens", "fg-design");
+    expect(plan.dominantProof).toMatchObject({ id: "fresh-greens-en-route-video", kind: "interaction" });
+    expect(plan.supportingProofs).toEqual(expect.arrayContaining([
+      expect.objectContaining({ id: "fresh-greens-zone-sketch", kind: "comparison" }),
+    ]));
+    expect(getChapterEvidence("fresh-greens", "fg-identity").dominantProof).toMatchObject({
+      id: "fresh-greens-onboarding", kind: "sequence",
+    });
+    expect(getChapterEvidence("fresh-greens", "fg-trust").supportingProofs).toContainEqual(
+      expect.objectContaining({ id: "fresh-greens-architecture", kind: "diagram" }),
+    );
     expect(getChapterEvidence("fresh-greens", "fg-scope")).toMatchObject({
-      supportingProofs: [
-        {
-          id: "fresh-greens-architecture",
-          label: "Public and community data architecture",
-          kind: "diagram",
-        },
-        {
-          id: "fresh-greens-en-route-video",
-          label: "Working en-route prototype recording",
-          kind: "interaction",
-        },
-      ],
+      evidenceState: "observed",
+      dominantProof: { id: "fresh-greens-address-retry", kind: "outcome-note" },
     });
   });
 

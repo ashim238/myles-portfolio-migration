@@ -3,12 +3,14 @@ import sharp from "sharp";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
+import { comparisonCaptures } from "@/lib/fresh-greens/daylight-captures";
+import { routeLight } from "@/lib/fresh-greens/palette";
 import { EarlyProductWalkthrough } from "../early-product-walkthrough";
 
 describe("Captured iOS route comparison", () => {
   it.each([1, 2])("keeps the blue location dot visible on route %i at inline phone size", async number => {
-    const jpg = join(process.cwd(), "public/projects/fresh-greens/route-comparison", "ios-route-" + number + ".jpg");
-    const { data, info } = await sharp(jpg).resize({ width: 280 }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+    const preview = join(process.cwd(), "public", comparisonCaptures, number + "-preview.png");
+    const { data, info } = await sharp(preview).resize({ width: 280 }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
     let blueMapPixels = 0;
     // Inspect the open map between the search bar and the bottom sheet.
     for (let y = 100; y < 300; y++) {
@@ -18,6 +20,21 @@ describe("Captured iOS route comparison", () => {
       }
     }
     expect(blueMapPixels).toBeGreaterThan(35);
+  });
+
+  it.each([1, 2])("shows the same dusk color before and after Go on route %i", async number => {
+    const [r, g, b] = Buffer.from(routeLight.dusk.stroke.slice(1), "hex");
+    for (const state of ["preview", "navigation"]) {
+      const file = join(process.cwd(), "public", comparisonCaptures, number + "-" + state + ".png");
+      const { data } = await sharp(file).resize({ width: 280 }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+      // Exclude the legend, so a correct key can't conceal an outdated route.
+      const bottom = state === "preview" ? 289 : 406;
+      let duskPixels = 0;
+      for (let i = 130 * 280 * 3; i < bottom * 280 * 3; i += 3) {
+        if (Math.abs(data[i] - r) < 8 && Math.abs(data[i + 1] - g) < 8 && Math.abs(data[i + 2] - b) < 8) duskPixels++;
+      }
+      expect(duskPixels, state).toBeGreaterThan(70);
+    }
   });
 
   it("switches the real capture and announces the corresponding route", async () => {

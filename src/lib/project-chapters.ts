@@ -25,22 +25,27 @@ export const CASE_STUDY_CHAPTERS = {
     {
       id: "fg-design",
       stage: "Plan",
-      title: "1. Compare route conditions before choosing",
+      title: "Comparing routes by daylight",
+    },
+    {
+      id: "fg-identity",
+      stage: "Identity",
+      title: "From the book cover to the map",
     },
     {
       id: "fg-pulled-over",
       stage: "Respond",
-      title: "2. Keep four support paths one tap away during a stressful moment",
+      title: "Getting help during a traffic stop",
     },
     {
       id: "fg-trust",
       stage: "Trust",
-      title: "3. Show what influenced a route recommendation",
+      title: "What a Community flag tells you",
     },
     {
       id: "fg-scope",
       stage: "Validate",
-      title: "What I built and what I still need to test",
+      title: "Fixing address search at my thesis show",
     },
   ],
   navi: [

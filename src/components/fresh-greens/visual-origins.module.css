@@ -1,4 +1,4 @@
-.quote, .palette, .gallery {
+.quote, .gallery {
   margin: clamp(1.5rem, 4vw, 3rem) 0;
   color: var(--text);
 }
@@ -38,65 +38,100 @@
 }
 .palette {
   display: grid;
-  grid-template-columns: minmax(9rem, 12.5rem) minmax(0, 1fr);
+  grid-template-areas: "cover intro" "cover colors";
+  grid-template-columns: minmax(9rem, 11rem) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
   align-items: start;
-  gap: clamp(1rem, 3.5vw, 2.5rem);
-  padding-block: clamp(1rem, 2vw, 1.75rem);
-  border-block: 1px solid var(--line);
+  gap: 1.25rem clamp(1rem, 3.5vw, 2.5rem);
+  padding-bottom: clamp(1rem, 2vw, 1.75rem);
+  border-bottom: 1px solid var(--line);
 }
+.cover { grid-area: cover; }
+.paletteText { grid-area: intro; }
 .cover, .gallery figure { margin: 0; }
 .cover button { display: block; width: 100%; }
 .cover img { display: block; width: 100%; height: auto; }
-.cover a { text-decoration: underline; text-underline-offset: .15em; }
-.paletteText h3, .gallery h3 {
+.cover a { display: inline-block; text-decoration: underline; text-underline-offset: .15em; }
+.reasoning h3, .gallery h3 {
   margin: 0;
   font: 600 clamp(1.25rem, 2.3vw, 1.65rem)/1.18 var(--font-sans, system-ui), sans-serif;
   text-wrap: balance;
 }
-.paletteText p, .gallery > p {
+.reasoning p, .gallery > p {
   margin: .7rem 0 1.1rem;
   max-width: 59ch;
   font: 400 1.05rem/1.55 var(--font-sans, system-ui), sans-serif;
   text-wrap: pretty;
 }
-.swatches { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .9rem 1rem; list-style: none; padding: 0; margin: 0; }
+.paletteText p { margin: 0; }
+.swatches { grid-area: colors; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .9rem 1rem; list-style: none; padding: 0; margin: 0; }
 .swatches li { display: grid; grid-template-columns: 1.5rem 1fr; align-items: center; column-gap: .5rem; font: 500 .86rem/1.25 system-ui, sans-serif; }
 .chip { grid-row: span 2; height: 2rem; border: 1px solid var(--line); }
 .swatches code { font-size: .74rem; margin-top: .2rem; color: var(--text-muted, currentColor); }
 .gallery {
   --art-gutter: clamp(.75rem, 1.6vw, 1.25rem);
 }
-.proofFolder {
-  --paper-stock: #faf5e7;
-  padding: clamp(.75rem, 2.4vw, 1.65rem);
-  padding-inline-start: clamp(1rem, 3vw, 2.15rem);
-  background: linear-gradient(90deg, #182e29 0 .42rem, #b2bc87 .42rem .55rem, #293e36 .55rem .73rem, #254238 .73rem);
-  border: 1px solid #132b20;
-  box-shadow: 2px 3px 0 rgb(24 39 27 / 17%);
+.viewSwitch {
+  display: inline-flex;
+  max-width: 100%;
+  margin-bottom: 1rem;
+  padding: 3px;
+  border: 1px solid #a3b1a1;
+  background: #e2e8dd;
+  border-radius: .5rem;
 }
-.proofFolder figure {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  padding: clamp(.4rem, .9vw, .7rem);
-  background: var(--paper-stock);
-  color: #21392c;
-  box-shadow: 1px 2px 0 rgb(0 0 0 / 28%);
+.viewSwitch button {
+  padding: .5rem clamp(.7rem, 2vw, 1.25rem);
+  min-height: 2.5rem;
+  font: 600 .92rem/1.2 var(--font-sans, system-ui), sans-serif;
+  color: #173e30;
+  background: transparent;
+  border: none;
+  border-radius: .32rem;
+  cursor: pointer;
 }
-.proofFolder figcaption {
-  margin: 0;
-  padding: .6rem .15rem .1rem;
-  text-align: start;
-  font: 550 .875rem/1.35 var(--font-family-sans, sans-serif);
-}
-.proofFolder .plate { border: 1px solid rgb(31 66 48 / 25%); }
+.viewSwitch button[aria-pressed="true"] { color: #fff; background: #184233; }
+.viewSwitch button[aria-pressed="false"]:hover { background: #eef3e9; }
+.viewSwitch button:focus-visible { outline: 2px solid #17291e; outline-offset: 2px; }
 .panels, .carArt {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--art-gutter);
 }
 .panels { margin: 0; padding: 0; list-style: none; }
+.panels li {
+  container-type: inline-size;
+  min-width: 0;
+}
+.panels figure {
+  display: grid;
+  place-items: center;
+  position: relative;
+  aspect-ratio: 390 / 630;
+}
+.panels figcaption {
+  position: absolute;
+  margin: 0;
+  inset: 7% 6% auto 8%;
+  color: white;
+  font: 650 8cqw/1.12 "FG Franklin", system-ui, sans-serif;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  pointer-events: none;
+}
+.panels[data-screens="true"] {
+  background: linear-gradient(155deg, #e2e9d9, #c5d9c7);
+}
+.device {
+  width: 66%;
+  aspect-ratio: 1290 / 2796;
+  border-radius: 13% / 6%;
+  box-shadow: 0 0 0 1.55cqw #191b16, 0 0 0 1.9cqw #666963, 0 5cqw 7cqw -2cqw #17291e65;
+}
+.device button { border-radius: inherit; }
+.device img { width: 100%; }
 .carArt { margin-top: var(--art-gutter); }
+.carArt figcaption { margin-top: .5rem; }
 .carArt figure:first-child { grid-column: span 2; }
 
 .plate { position: relative; }
@@ -110,11 +145,11 @@
   cursor: zoom-in;
 }
 .plate img { display: block; height: auto; }
-.panel { aspect-ratio: 390 / 565; background: #326936; }
+.panel { width: 100%; height: 100%; background: #326936; }
 .panel button { align-items: end; }
 .panel img { width: 100%; }
 
-.horizon, .permissionCar { height: clamp(8.5rem, 15vw, 12rem); }
+.horizon, .permissionCar { height: clamp(7rem, 15vw, 12rem); }
 .horizon {
   --road: 52%;
   background: linear-gradient(to bottom, #326936 var(--road), #003f04 var(--road));
@@ -126,6 +161,8 @@
   top: var(--road);
   /* The wheel hubs sit one third of the way down this transparent export. */
   transform: translateY(-33%);
+  /* Keep the detached puff at the bottom of the export out of the frame. */
+  clip-path: inset(0 0 35%);
 }
 .permissionCar {
   --car-width: clamp(3.25rem, 5.3vw, 4.5rem);
@@ -151,7 +188,7 @@
 .openIcon {
   position: absolute;
   right: .5rem;
-  top: .5rem;
+  bottom: .5rem;
   display: grid;
   width: 1.5rem;
   height: 1.5rem;
@@ -170,13 +207,19 @@
   outline-offset: -4px;
   box-shadow: inset 0 0 0 6px white;
 }
-.gallery .galleryHint { margin-block: .75rem .85rem; font-size: .875rem; }
+.device .openIcon { display: none; }
 
 @media (max-width: 600px) {
   .participants { grid-template-columns: 1fr auto; }
   .participants > div:first-child { grid-column: 1 / -1; }
-  .palette { grid-template-columns: minmax(0,1fr); }
+  .palette {
+    grid-template-areas: "intro intro" "cover colors";
+    grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
+    column-gap: .95rem;
+  }
   .cover { max-width: 10.25rem; }
+  .swatches { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  .swatches li { grid-template-columns: 1.25rem minmax(0, 1fr); overflow-wrap: anywhere; }
   .panels {
     grid-auto-flow: column;
     grid-auto-columns: 75%;
@@ -186,6 +229,7 @@
     padding-bottom: .65rem;
   }
   .panels li { scroll-snap-align: start; }
-  .carArt { grid-template-columns: 1fr; gap: 1.25rem; }
-  .carArt figure:first-child { grid-column: auto; }
+  .carArt figcaption { font-size: .8rem; }
+  .carArt .openIcon { display: none; }
+  .permissionCar { --car-width: 2.7rem; }
 }

@@ -19,10 +19,6 @@ const portfolioStylesPath = resolve(
   process.cwd(),
   "src/app/styles/portfolio-surfaces.css",
 );
-const latePolishStylesPath = resolve(
-  process.cwd(),
-  "src/app/styles/late-polish.css",
-);
 const baseStylesPath = resolve(process.cwd(), "src/app/styles/base.css");
 const pulledOverPath = resolve(
   process.cwd(),
@@ -243,7 +239,6 @@ describe("Fresh Greens prose structure", () => {
 
     for (const component of [
       "PivotJourney",
-      "RouteComparisonEvidence",
       "ArchitectureDiagram",
       "PulledOverJourney",
       "ReportRouteInfluenceEvidence",
@@ -254,6 +249,7 @@ describe("Fresh Greens prose structure", () => {
     }
     for (const retired of [
       "ResearchSynthesis",
+      "RouteComparisonEvidence",
       "OnboardingIllustrationSequence",
       "TokenExhibit",
       "ReservedPalette",
@@ -265,10 +261,7 @@ describe("Fresh Greens prose structure", () => {
     expect(source).not.toContain('name="en-route"');
     expect(source).not.toContain('name="route-preview"');
     expect(source).not.toContain("thesis-zone-flow.png");
-    expect(source).toMatch(
-      /<LeadVideo[\s\S]*?clip="\/projects\/fresh-greens\/daylight-key\/weeksville-drive\.mp4"[\s\S]*?poster="\/projects\/fresh-greens\/daylight-key\/weeksville-drive\.webp"[\s\S]*?width=\{1290\}[\s\S]*?height=\{2796\}/,
-    );
-    expect(source).toContain("simulated Weeksville drive");
+    expect(source).toContain("sample caution zone on a simulated Weeksville drive");
   });
 
   it("names the second route-planning state without portfolio shorthand", () => {
@@ -296,32 +289,13 @@ describe("Fresh Greens prose structure", () => {
     expect(source).not.toMatch(/Claude designed/i);
   });
 
-  it("connects moderation stages without rotated text glyphs", () => {
-    const source = readPage();
-    const styles = readFileSync(latePolishStylesPath, "utf8");
-    const moderationStart = source.indexOf('className="fg-moderation"');
-    const moderationEnd = source.indexOf("</ProjectChapter>", moderationStart);
-    const moderationMarkup =
-      moderationStart >= 0 && moderationEnd > moderationStart
-        ? source.slice(moderationStart, moderationEnd)
-        : undefined;
-
-    expect(moderationMarkup).toBeDefined();
-    expect(moderationMarkup).not.toContain("→");
-    expect(moderationMarkup).toMatch(
-      /<span className="fg-mod-arrow" aria-hidden="true"\s*\/>/g,
+  it("keeps the moderation example optional and separate from the route flag", () => {
+    expect(readPage()).toMatch(
+      /<ReportRouteInfluenceEvidence \/>\s*<ProjectEvidenceDisclosure summary="How reports are reviewed">\s*<ModerationPath \/>\s*<\/ProjectEvidenceDisclosure>/,
     );
-    expect(styles).toMatch(
-      /\.fg-mod-arrow\s*\{[\s\S]*?align-self:\s*stretch;[\s\S]*?font-size:\s*0;/,
-    );
-    expect(styles).toMatch(/\.fg-mod-arrow::before\s*\{/);
-    expect(styles).toMatch(/\.fg-mod-arrow::after\s*\{/);
-    expect(styles).toMatch(
-      /@media \(max-width: 620px\)[\s\S]*?\.fg-mod-arrow::before\s*\{[\s\S]*?height:\s*auto;/,
-    );
-    expect(styles).not.toMatch(
-      /\.fg-mod-arrow\s*\{[^}]*transform:\s*rotate\(90deg\)/,
-    );
+    const evidence = readFileSync(resolve(process.cwd(), "src/lib/reader-evidence.ts"), "utf8");
+    expect(evidence).toContain("With Supabase configured, moderators can review synced reports.");
+    expect(readPage()).not.toContain("With Supabase configured");
   });
 
   it("keeps house punctuation out of composed reserved-palette copy", () => {
@@ -337,8 +311,10 @@ describe("Fresh Greens prose structure", () => {
 
     expect(component).not.toContain("eight public data sources");
     expect(component).not.toMatch(/eight data inputs pass/i);
-    expect(component).toContain("Demo adapter. Live feed unavailable in the prototype.");
-    expect(component).toContain("Community reports stay on the device unless Supabase is configured.");
+    const sources = readFileSync(resolve(process.cwd(), "src/components/fresh-greens/route-source-list.tsx"), "utf8");
+    expect(sources).toContain("DOT-511 (demo only)");
+    expect(sources).toContain("Mapbox Directions");
+    expect(sources).toContain("Driver reports");
     expect(component).not.toContain("the only non-reserved color");
     expect(component).not.toContain("Postgres + RLS");
     expect(component).not.toContain("held in Postgres under row-level security");
@@ -350,7 +326,7 @@ describe("Fresh Greens prose structure", () => {
     const source = readPage();
     const copy = normalizeCopy(source);
 
-    expect(copy).toContain("Inspired by the Green Book, I built a navigation app for Black drivers.");
+    expect(copy).toContain("Inspired by the Green Book, I built a navigation prototype for Black drivers.");
     expect(copy).toContain("In 1936, Victor H. Green published");
     expect(copy).toContain("I moved from Brooklyn to South Jersey");
     expect(source).toContain('href="https://www.loc.gov/item/2016298176/"');
@@ -366,25 +342,23 @@ describe("Fresh Greens prose structure", () => {
     const copy = normalizeCopy(readPage());
 
     expect(readFileSync(projectChaptersPath, "utf8")).toContain("The Green Book and the drive home");
-    expect(copy).toContain("My first pass put a daylight overlay inside Google Maps.");
-    expect(copy).toContain("I kept the information architecture");
-    expect(copy).toContain("Chicago to rural Georgia");
+    expect(copy).toContain("I first tried adding Fresh Greens to Google Maps.");
+    expect(copy).toContain("I kept the familiar search and directions");
+    expect(copy).not.toContain("Chicago to rural Georgia");
+    expect(copy).toContain("drivers wouldn’t have to rely on color alone");
     expect(copy).toContain("I didn't want someone scrolling during a stop to find what applied.");
     expect(copy).toContain(
-      "People just need transparency into how the app is doing what it claims it does.",
+      "one report near a route can add a Community flag.",
     );
-    expect(copy).toContain(
-      'I changed the label to',
-    );
-    expect(copy).toContain("The full score and its weights aren't exposed yet.");
-    expect(copy).toContain(
-      "I used Figma for the first pass to work out how I wanted Fresh Greens to look.",
-    );
-    expect(copy).toContain("My own address was sitting in Recent");
-    expect(copy).toContain("I added street addresses");
-    expect(copy).toContain(
-      "where it asks for too much, and what I need to change.",
-    );
+    expect(readFileSync(routeDecisionPath, "utf8")).not.toContain("Portfolio revision");
+    expect(copy).toContain("You can’t tell from the flag whether anyone reviewed it.");
+    expect(copy).toContain("My address was already in Recent");
+    expect(copy).toContain("search only worked for place names");
+    expect(copy).toContain("added street addresses to search");
+    expect(copy).toContain("When they tried again a few minutes later, they found their addresses without help.");
+    expect(copy).toContain("Black drivers 55 and older");
+    expect(copy).toContain("choose between two routes home");
+    expect(copy).toContain("assume someone verified the report");
 
     expect(copy).not.toContain(
       "Roadside help, location sharing, guidance, and emergency steps work offline.",
@@ -392,7 +366,6 @@ describe("Fresh Greens prose structure", () => {
     expect(copy).not.toContain(
       "Fresh Greens shows uncertainty where coverage is thin.",
     );
-    expect(copy).toContain("With Supabase configured");
   });
 
   it("retires the four-tab taxonomy from the primary research path", () => {
@@ -410,17 +383,6 @@ describe("Fresh Greens prose structure", () => {
     expect(labelRule).toBeDefined();
     expect(labelRule).not.toMatch(/text-transform:\s*uppercase/);
     expect(labelRule).not.toMatch(/font-family:\s*var\(--font-mono\)/);
-  });
-
-  it("gives the prototype-limit label an explicit optical gap before its copy", () => {
-    const source = readPage();
-    const styles = readFileSync(portfolioStylesPath, "utf8");
-    const labelRule = styles.match(
-      /\.fg-prototype-limit-label\s*\{([^}]+)\}/,
-    )?.[1];
-
-    expect(source).toContain('className="fg-prototype-limit-label"');
-    expect(labelRule).toContain("margin-right: 0.32em");
   });
 
   it("gives the three research problems enough horizontal measure", () => {

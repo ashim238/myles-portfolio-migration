@@ -15,6 +15,11 @@ export type PlaceCard = {
   kind: string;
   location: string;
   detail: string;
+  rating?: number;
+  reviewCount?: number;
+  priceTier?: string;
+  isOpen: boolean;
+  hoursLabel: string;
   icon: string;
 };
 

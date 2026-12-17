@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { routeLight } from "@/lib/fresh-greens/palette";
 
 const stylesheet = readFileSync(
   resolve(process.cwd(), "src/app/styles/late-polish.css"),
@@ -26,18 +27,18 @@ describe("Fresh Greens TOC daylight arc", () => {
     );
   });
 
-  it("uses the app daylight anchors with an accessible dark-mode night substitute", () => {
+  it("matches the illustrated route colors with a dark-mode night substitute", () => {
     const arc = getDaylightArc();
 
-    expect(arc).toMatch(/--fg-toc-dawn:\s*#FFB347;/);
-    expect(arc).toMatch(/--fg-toc-dusk:\s*#C4785A;/);
+    expect(arc).toContain(`--fg-toc-dawn: ${routeLight.daylight.stroke};`);
+    expect(arc).toContain(`--fg-toc-dusk: ${routeLight.dusk.stroke};`);
     expect(arc).toMatch(/\.fg-page\s*\{[\s\S]*--fg-toc-night:\s*#5559A8;/);
     expect(arc).toMatch(
       /:root\[data-theme="light"\]\s+\.fg-page\s*\{\s*--fg-toc-night:\s*#2D1B69;/,
     );
   });
 
-  it("maps the six chapters across the daylight arc", () => {
+  it("maps the seven chapters across the daylight arc", () => {
     const colors = Array.from(
       getDaylightArc().matchAll(
         /\.project-toc-item:nth-child\((\d+)\)\s*\{\s*--seg-color:\s*(#[0-9A-F]{6}|var\(--fg-toc-(?:dawn|dusk|night)\));\s*\}/g,
@@ -50,12 +51,13 @@ describe("Fresh Greens TOC daylight arc", () => {
       { stage: 2, color: "var(--fg-toc-dawn)" },
       { stage: 3, color: "var(--fg-toc-dusk)" },
       { stage: 4, color: "var(--fg-toc-dusk)" },
-      { stage: 5, color: "var(--fg-toc-night)" },
+      { stage: 5, color: "var(--fg-toc-dusk)" },
       { stage: 6, color: "var(--fg-toc-night)" },
+      { stage: 7, color: "var(--fg-toc-night)" },
     ]);
   });
 
-  it("uses six contiguous chapter ranges in the mobile gradient", () => {
+  it("carries the same two, three and two chapter ranges into the mobile gradient", () => {
     const background = getDaylightArc().match(
       /\.project-toc-progress\s*\{[\s\S]*?background:\s*linear-gradient\(\s*to right,([\s\S]*?)\);/,
     );
@@ -69,20 +71,9 @@ describe("Fresh Greens TOC daylight arc", () => {
         ([, color, start, end]) => ({ color, start, end }),
       ),
     ).toEqual([
-      { color: "var(--fg-toc-dawn)", start: "0%", end: "16.667%" },
-      { color: "var(--fg-toc-dawn)", start: "16.667%", end: "33.333%" },
-      { color: "var(--fg-toc-dusk)", start: "33.333%", end: "50%" },
-      { color: "var(--fg-toc-dusk)", start: "50%", end: "66.667%" },
-      {
-        color: "var(--fg-toc-night)",
-        start: "66.667%",
-        end: "83.333%",
-      },
-      {
-        color: "var(--fg-toc-night)",
-        start: "83.333%",
-        end: "100%",
-      },
+      { color: "var(--fg-toc-dawn)", start: "0%", end: "28.571%" },
+      { color: "var(--fg-toc-dusk)", start: "28.571%", end: "71.429%" },
+      { color: "var(--fg-toc-night)", start: "71.429%", end: "100%" },
     ]);
   });
 
@@ -99,8 +90,9 @@ describe("Fresh Greens TOC daylight arc", () => {
       { chapter: 2, color: "var(--fg-toc-dawn)" },
       { chapter: 3, color: "var(--fg-toc-dusk)" },
       { chapter: 4, color: "var(--fg-toc-dusk)" },
-      { chapter: 5, color: "var(--fg-toc-night)" },
+      { chapter: 5, color: "var(--fg-toc-dusk)" },
       { chapter: 6, color: "var(--fg-toc-night)" },
+      { chapter: 7, color: "var(--fg-toc-night)" },
     ]);
   });
 });

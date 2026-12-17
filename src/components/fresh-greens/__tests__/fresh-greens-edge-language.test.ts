@@ -45,11 +45,10 @@ describe("Fresh Greens edge language", () => {
       ".fg-synth-community",
       ".fg-pulled-tab",
       ".fg-pulled-panel",
-      ".fg-pulled-answer-choice",
       ".fg-pulled-control",
       ".fg-lofi img",
       ".fg-swatch-chip",
-      ".fg-mod-flow",
+      ".fg-illustrated-flow",
     ]) {
       expect(rule(exhibitStyles, selector)).toMatch(
         /border-radius:\s*var\(--fg-editorial-radius\);/,
@@ -60,8 +59,6 @@ describe("Fresh Greens edge language", () => {
   it("keeps rounded corners only for device and product-native geometry", () => {
     expect(rule(caseStyles, ".fg-phone-bezel")).toMatch(/border-radius:\s*34px;/);
     expect(rule(caseStyles, ".fg-phone-screen")).toMatch(/border-radius:\s*27px;/);
-    expect(rule(caseStyles, ".fg-page .fg-reminder-notification")).toMatch(
-      /border-radius:\s*var\(--rounded-md\);/,
-    );
+    expect(caseStyles).not.toContain(".fg-reminder-notification");
   });
 });

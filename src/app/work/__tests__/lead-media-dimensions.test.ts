@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { sampleZoneDrive } from "@/lib/fresh-greens/daylight-captures";
 
 function routeSource(path: string) {
   return readFileSync(resolve(process.cwd(), path), "utf8");
@@ -25,8 +26,10 @@ describe("case-study lead-media geometry", () => {
 
   it("serves the simulator recording and a poster at the declared phone dimensions", async () => {
     const media = routeSource("src/app/work/fresh-greens/page.tsx").match(/<LeadVideo[\s\S]*?\/>/)![0];
-    const clip = media.match(/clip="([^"]+)"/)![1];
-    const poster = media.match(/poster="([^"]+)"/)![1];
+    const clip = sampleZoneDrive + ".mp4";
+    const poster = sampleZoneDrive + ".webp";
+    expect(media).toContain('clip={sampleZoneDrive + ".mp4"}');
+    expect(media).toContain('poster={sampleZoneDrive + ".webp"}');
     const { default: sharp } = await import("sharp");
     const info = await sharp(resolve(process.cwd(), "public" + poster)).metadata();
     expect(existsSync(resolve(process.cwd(), "public" + clip))).toBe(true);

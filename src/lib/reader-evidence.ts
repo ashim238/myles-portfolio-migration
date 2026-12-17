@@ -240,6 +240,13 @@ export const READER_EVIDENCE_MAPS = {
           label: "Plan, Respond, Trust evidence boundaries",
           kind: "structured-data",
         },
+        supportingProofs: [
+          {
+            id: "fresh-greens-backroads",
+            label: "Illustrative trip comparing backroads and main roads with sample data",
+            kind: "interaction",
+          },
+        ],
         interpretation:
           "Drivers already paired navigation with daylight, road conditions, and advice from people they trusted.",
         emphasis: "daylight, road conditions, and advice from people they trusted",
@@ -252,26 +259,52 @@ export const READER_EVIDENCE_MAPS = {
         claimClass: "behavioral",
         evidenceState: "built",
         dominantProof: {
-          id: "fresh-greens-route-comparison",
-          label: "Portfolio reconstruction of the pre-drive route comparison",
+          id: "fresh-greens-en-route-video",
+          label: "Simulated Weeksville drive in the prototype",
           kind: "interaction",
         },
         supportingProofs: [
           {
+            id: "fresh-greens-zone-sketch",
+            label: "Original overlapping zone sketch and a single-alert Figma wireframe",
+            kind: "comparison",
+          },
+          {
             id: "fresh-greens-pivot-journey",
-            label: "Route-planning pivot journey",
-            kind: "sequence",
+            label: "Google Maps concept and standalone route preview",
+            kind: "comparison",
           },
           {
             id: "fg-departure-reminder",
-            label: "Implemented daylight departure reminder",
-            kind: "interaction",
+            label: "Illustrated daylight departure reminder",
+            kind: "sequence",
           },
         ],
         interpretation:
-          "Route cards show some of the reasons behind a recommendation. Fresh Greens waits until someone taps Schedule before asking for notification access.",
+          "The line pattern changes as daylight fades. On the Weeksville drive, the speed limit sign matches the yellow caution marker.",
         caveat:
-          "The prototype does not prove that a preferred route is safer. An earlier Safest route label overstated the evidence, and the reminder has not been shown to change behavior.",
+          "I could show drivers how much of the trip they’d spend in daylight. I couldn’t tell them which route was safest.",
+      },
+      {
+        chapterId: "fg-identity",
+        dominantClaim:
+          "The onboarding illustrations show how Black drivers share what they notice on the road.",
+        claimClass: "descriptive",
+        evidenceState: "built",
+        dominantProof: {
+          id: "fresh-greens-onboarding",
+          label: "Original onboarding illustrations and iOS screens",
+          kind: "sequence",
+        },
+        supportingProofs: [
+          {
+            id: "fresh-greens-palette",
+            label: "Green Book cover and map colors",
+            kind: "comparison",
+          },
+        ],
+        interpretation:
+          "I drew a driver calling out a poorly lit street to show how one person’s input can help another plan a drive.",
       },
       {
         chapterId: "fg-pulled-over",
@@ -285,43 +318,20 @@ export const READER_EVIDENCE_MAPS = {
           kind: "sequence",
         },
         interpretation:
-          "The response flow reduces searching, requests microphone access after the driver answers, records when available, and keeps trusted-contact actions visible.",
+          "The driver’s answer changes which guidance appears. The app can start recording with microphone access and shows options to reach a trusted contact.",
         caveat:
           "Prototype behavior is not evidence that the flow improves a real encounter.",
       },
       {
         chapterId: "fg-trust",
         dominantClaim:
-          "Each report stays tied to a place and category. Sensitive reports omit attribution, while other reports retain only current-account ownership. Route ranking does not yet weigh corroboration from distinct contributors or show contributor provenance and trust tiers.",
+          "The Routes comparison groups concerns along a route under one Community flag. Each report stays tied to a place and category. Sensitive reports omit attribution, while other reports retain only current-account ownership. Route ranking does not yet weigh corroboration from distinct contributors or show contributor provenance and trust tiers.",
         claimClass: "behavioral",
         evidenceState: "needs-proof",
         dominantProof: {
           id: "fresh-greens-report-route-influence",
-          label: "Community report to route-preview sequence",
+          label: "Community flag in the Routes comparison",
           kind: "sequence",
-        },
-        supportingProofs: [
-          {
-            id: "fresh-greens-report-moderation",
-            label: "Configured moderation flow",
-            kind: "sequence",
-          },
-        ],
-        interpretation:
-          "Reports stay on the device first. With Supabase configured, they can enter the moderation path.",
-        caveat:
-          "One report can affect route ranking now. Corroboration from distinct contributors, visible provenance, and route-level trust tiers are not built yet.",
-      },
-      {
-        chapterId: "fg-scope",
-        dominantClaim:
-          "Fresh Greens is a working React Native prototype across more than 26 screens. It hasn't shown that routes are safer, that the support flow holds up under stress, or that the explanations earn trust.",
-        claimClass: "outcome",
-        evidenceState: "needs-proof",
-        dominantProof: {
-          id: "fresh-greens-scope-ledger",
-          label: "Built-now and remaining-work ledger",
-          kind: "outcome-note",
         },
         supportingProofs: [
           {
@@ -330,15 +340,31 @@ export const READER_EVIDENCE_MAPS = {
             kind: "diagram",
           },
           {
-            id: "fresh-greens-en-route-video",
-            label: "Working en-route prototype recording",
-            kind: "interaction",
+            id: "fresh-greens-report-moderation",
+            label: "Configured moderation flow",
+            kind: "sequence",
           },
         ],
         interpretation:
-          "The browser recording shows the current navigation flow. The ledger separates what is working from what I still need to test.",
+          "Fresh Greens saves each report on the phone first. With Supabase configured, moderators can review synced reports.",
         caveat:
-          "It does not establish safer routes or improved outcomes.",
+          "When ranking routes, the app doesn’t check whether different drivers reported the same concern.",
+      },
+      {
+        chapterId: "fg-scope",
+        dominantClaim:
+          "At the thesis show, visitors who had trouble finding their addresses tried the revised search and found them without help.",
+        claimClass: "outcome",
+        evidenceState: "observed",
+        dominantProof: {
+          id: "fresh-greens-address-retry",
+          label: "Address search retry at the thesis show",
+          kind: "outcome-note",
+        },
+        interpretation:
+          "A saved address in Recent had masked the limits of place-name search.",
+        caveat:
+          "The retry covered address search only. It does not establish how drivers interpret a Community flag or whether a route is safer.",
       },
     ],
   },

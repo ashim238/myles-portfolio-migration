@@ -1,15 +1,16 @@
 "use client";
 
 import Image from "next/image";
+import { comparisonCaptures } from "@/lib/fresh-greens/daylight-captures";
 import styles from "./captured-route-comparison.module.css";
-
-const captureDirectory = "/projects/fresh-greens/route-comparison";
 
 // Control centers are measured on the native 430 × 932 point screen.
 export const routes = [
   { via: "Rochester Avenue", arrival: "4:34 PM", light: "After dark", minutes: 7, arrow: [142, 646], closeY: 579 },
   { via: "Rochester Avenue", arrival: "4:33 PM", light: "Dusk", minutes: 6, arrow: [46, 646], closeY: 579 },
 ] as const;
+
+export const firstTurn = "Head out on Eastern Parkway Service Road.";
 
 export type RouteIndex = 0 | 1;
 
@@ -32,7 +33,7 @@ export function CapturedRouteComparison({ index, driving, onSelect, onToggleTrip
           key={position}
           className={styles.capture}
           aria-hidden={position !== index}
-          src={captureDirectory + "/ios-" + (driving ? "drive-" : "route-") + (position + 1) + ".jpg"}
+          src={comparisonCaptures + "/" + (position + 1) + (driving ? "-navigation.png" : "-preview.png")}
           width={1290}
           height={2796}
           unoptimized
@@ -59,7 +60,7 @@ export function CapturedRouteComparison({ index, driving, onSelect, onToggleTrip
       <button type="button" className={styles.trip} data-driving={driving} onClick={onToggleTrip}
         aria-label={driving ? "End trip" : "Go, start route via " + route.via} />
       <span className="sr-only" role="status" aria-atomic="true">
-        {driving ? "Driving to Weeksville via " + route.via + ". Head out on Eastern Parkway Service Road." : "Route " + (index + 1) + " of 2. Via " + route.via + ". " + route.minutes + " minutes, 1 mile. One reported road condition. Arrive at " + route.arrival + ", " + route.light + "."}
+        {driving ? "Driving to Weeksville via " + route.via + ". " + firstTurn + " Arrive at " + route.arrival + "." : "Route " + (index + 1) + " of 2. Via " + route.via + ". " + route.minutes + " minutes, 1 mile. One road condition. Arrive at " + route.arrival + ", " + route.light + "."}
       </span>
     </div>
   );

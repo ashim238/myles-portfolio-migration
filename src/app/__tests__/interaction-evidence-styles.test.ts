@@ -36,27 +36,23 @@ describe("interaction evidence styling", () => {
   });
 
   it("keeps Fresh Greens choices equal-weight and touch-ready", () => {
-    const choices = declarationBlock(
-      latePolishStyles,
-      ".fg-pulled-answer-options",
+    const phoneStyles = readFileSync(
+      resolve(process.cwd(), "src/components/fresh-greens/pulled-over-journey.module.css"),
+      "utf8",
     );
-    const choice = declarationBlock(
-      latePolishStyles,
-      ".fg-pulled-answer-choice",
-    );
-    const label = declarationBlock(latePolishStyles, ".fg-pulled-answer-label");
+    const choices = declarationBlock(phoneStyles, ".answers");
+    const choice = declarationBlock(phoneStyles, "button.target");
     const control = declarationBlock(latePolishStyles, ".fg-pulled-control");
     const hidden = declarationBlock(
       latePolishStyles,
       ".fg-pulled-interaction[hidden]",
     );
 
-    expect(choices).toContain("grid-template-columns: repeat(3, minmax(7.25rem, 1fr))");
-    expect(choice).toContain("justify-content: flex-start");
+    expect(choices).toContain("grid-template-rows: repeat(3, minmax(44px, 1fr))");
     expect(choice).toContain("min-height: 44px");
-    expect(choice).toContain("border-radius: var(--fg-editorial-radius)");
-    expect(choice).toContain("font-size: 0.85rem");
-    expect(label).toContain("overflow-wrap: anywhere");
+    expect(choice).toContain("touch-action: manipulation");
+    expect(choice).toContain("--m98-context-focus: var(--m98-paper-focus");
+    expect(declarationBlock(phoneStyles, ".target:focus-visible")).toContain("outline:");
     expect(control).toContain("min-height: 44px");
     expect(control).toContain("border-radius: var(--fg-editorial-radius)");
     expect(control).toContain("font-size: 0.85rem");

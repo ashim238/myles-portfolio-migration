@@ -357,11 +357,10 @@ describe("portfolio artifact accessibility styles", () => {
     expect(resumeLinkTargets).toContain("align-items: center");
   });
 
-  it("uses a complete boundary instead of a colored side stripe on the reminder permission", () => {
-    const permission = declarationBlock(".fg-page .fg-reminder-permission");
-
-    expect(permission).toContain("border: 1px solid var(--fg-accent-line)");
-    expect(permission).not.toContain("border-left");
+  it("separates the reminder diagram from the earlier phone screens with a single top rule", () => {
+    const reminder = declarationBlock(".fg-page .fg-reminder-evidence");
+    expect(reminder).toContain("border-top: 1px solid");
+    expect(reminder).not.toContain("border-left");
   });
 
   it("keeps pullquotes centered and contrast-critical labels fully opaque", () => {

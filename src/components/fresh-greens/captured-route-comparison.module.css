@@ -42,7 +42,7 @@ button.trip, button.search {
   position: absolute;
   left: 5.5%;
   width: 89%;
-  height: max(5%, 32px);
+  height: max(5%, 44px);
   padding: 0;
   border: 0;
   border-radius: 999px;
@@ -54,5 +54,5 @@ button.trip, button.search {
 }
 button.trip { top: 93.1%; }
 button.trip[data-driving="true"] { top: 93.6%; left: 4%; width: 92%; }
-button.search { top: 11.8%; left: 2%; width: 96%; height: 6%; }
+button.search { top: 11.8%; left: 2%; width: 96%; height: max(6%, 44px); }
 button.trip:focus-visible, button.search:focus-visible { outline: 2px solid #173f2e; outline-offset: 1px; }

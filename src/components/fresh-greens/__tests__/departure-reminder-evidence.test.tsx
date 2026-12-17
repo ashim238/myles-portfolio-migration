@@ -1,70 +1,33 @@
 import { render, screen } from "@testing-library/react";
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { DepartureReminderEvidence } from "@/components/fresh-greens/departure-reminder-evidence";
 import { getChapterEvidence } from "@/lib/reader-evidence";
 
-vi.mock("@/components/expandable-image", () => ({
-  ExpandableImage: ({
-    alt,
-    src,
-    className,
-  }: {
-    alt: string;
-    src: string;
-    className?: string;
-  }) => {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img alt={alt} src={src} className={className} />;
-  },
-}));
-
-const styles = readFileSync(
-  resolve(process.cwd(), "src/app/styles/portfolio-surfaces.css"),
-  "utf8",
-);
-
 describe("Fresh Greens departure reminder evidence", () => {
-  it("connects the interview insight to the implemented reminder decision", () => {
+  it("labels the morning example and connects its timing to the interviews", () => {
     render(<DepartureReminderEvidence />);
 
-    expect(
-      screen.getByRole("heading", {
-        name: "A reminder to leave before dark",
-      }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/Concerns about daylight came up in all six interviews\./),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/a reminder drivers could set/i),
-    ).toBeInTheDocument();
-    expect(screen.getByText("Time to head out")).toBeInTheDocument();
-    expect(
-      screen.getByText("Leaving now gives you more daylight."),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/until someone tapped Schedule to ask for permission/i),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/know what the alert was for/i),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/screens recreate the prototype/i),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/didn’t measure whether the reminder changed/i),
-    ).toBeInTheDocument();
+    const example = screen.getByRole("figure", { name: "A morning reminder" });
+    expect(example).toHaveTextContent("In this example");
+    expect(example).toHaveTextContent("Daylight came up in all six interviews.");
+    expect(example).toHaveTextContent("suggests leaving 15 minutes after sunrise");
+    expect(example).toHaveTextContent("asked for permission when you tapped Schedule");
   });
 
-  it("shows the schedule, permission, and delivered-notification states without repeating the route preview", () => {
-    const { container } = render(<DepartureReminderEvidence />);
+  it("shows the suggested departure before the first permission request and the alert at that time", () => {
+    render(<DepartureReminderEvidence />);
 
-    expect(screen.getByText("Schedule")).toBeInTheDocument();
-    expect(screen.getByText("Allow notifications?")).toBeInTheDocument();
-    expect(screen.getByText("Time to head out")).toBeInTheDocument();
-    expect(container.querySelector('img[src*="route-preview"]')).toBeNull();
+    const stages = screen.getAllByRole("listitem");
+    expect(stages).toHaveLength(3);
+    expect(stages[0]).toHaveTextContent("Sunrise at 6:30 AM");
+    expect(stages[1]).toHaveTextContent("Schedule for 6:45 AM");
+    expect(stages[2]).toHaveTextContent("Time to head out");
+    expect(stages[2]).toHaveTextContent("If you allow notifications, you get this reminder at 6:45 AM");
+    expect(screen.getAllByRole("heading", { level: 4 })).toHaveLength(3);
+    for (const stage of stages) {
+      expect(stage.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+    }
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 
   it("matches the supporting proof declared in the Reader evidence map", () => {
@@ -76,19 +39,12 @@ describe("Fresh Greens departure reminder evidence", () => {
 
     expect(proof).toMatchObject({
       id: "fg-departure-reminder",
-      label: "Implemented daylight departure reminder",
-      kind: "interaction",
+      label: "Illustrated daylight departure reminder",
+      kind: "sequence",
     });
     expect(surface).toHaveAttribute("data-evidence-proof", proof?.id);
     expect(surface).toHaveAttribute("data-evidence-role", "supporting");
     expect(surface).toHaveAttribute("data-evidence-kind", proof?.kind);
     expect(surface).toHaveAttribute("data-evidence-chapter", "fg-design");
-  });
-
-  it("stacks the reminder states on phones", () => {
-    expect(styles).toMatch(
-      /@media \(max-width: 720px\)[\s\S]*?\.fg-page \.fg-reminder-layout[\s\S]*?grid-template-columns:\s*minmax\(0, 1fr\);/,
-    );
-    expect(styles).toMatch(/\.fg-reminder-state-strip\s*\{/);
   });
 });

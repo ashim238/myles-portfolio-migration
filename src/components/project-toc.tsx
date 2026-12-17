@@ -12,6 +12,7 @@ type ProjectTocItem = Pick<ProjectChapterEntry, "id" | "title"> & {
 type ProjectTocProps = {
   sections: readonly ProjectTocItem[];
   readingEndId?: string;
+  trackHeadingOffset?: boolean;
 };
 
 // An old bookmark should select and position the current chapter, too.
@@ -44,7 +45,7 @@ function displayChapterTitle(title: string) {
   return title.replace(/^\d+\.\s+/, "");
 }
 
-export function ProjectToc({ sections, readingEndId }: ProjectTocProps) {
+export function ProjectToc({ sections, readingEndId, trackHeadingOffset = false }: ProjectTocProps) {
   const [activeId, setActiveId] = useState<string>("");
   const [isOpen, setIsOpen] = useState(false);
   const [isSticky, setIsSticky] = useState(false);
@@ -197,6 +198,7 @@ export function ProjectToc({ sections, readingEndId }: ProjectTocProps) {
     // Section anchors, in document order. Bounds are remeasured whenever the
     // layout changes (image loads, font swaps, viewport resize).
     let starts: number[] = [];
+    let headingOffset = 0;
     let anchorIds: string[] = [];
     let regionStart = 0;
     let regionEnd = 1;
@@ -215,6 +217,10 @@ export function ProjectToc({ sections, readingEndId }: ProjectTocProps) {
       const pageY = window.scrollY;
       starts = anchors.map((el) => el.getBoundingClientRect().top + pageY);
       anchorIds = anchors.map((el) => el.id);
+      // Match the landing position of a chapter jump when scrolling by hand.
+      headingOffset = trackHeadingOffset
+        ? parseFloat(getComputedStyle(anchors[0]).scrollMarginTop) || 0
+        : 0;
 
       // The reading region can extend past the last visible TOC chapter when
       // several later sections are intentionally grouped under one chapter.
@@ -251,9 +257,10 @@ export function ProjectToc({ sections, readingEndId }: ProjectTocProps) {
       const navH = chromeHeight();
       const playhead = window.scrollY + navH + 8;
 
+      const activeLine = Math.max(playhead, window.scrollY + headingOffset + 1);
       let currentChapterIndex = 0;
       for (let index = 0; index < starts.length; index += 1) {
-        if (playhead < starts[index]) break;
+        if (activeLine < starts[index]) break;
         currentChapterIndex = index;
       }
       const maxScroll = Math.max(
@@ -377,7 +384,7 @@ export function ProjectToc({ sections, readingEndId }: ProjectTocProps) {
       if (frame) cancelAnimationFrame(frame);
       updateEnhancement("resize", false);
     };
-  }, [sections, readingEndId, updateEnhancement, commitActiveId]);
+  }, [sections, readingEndId, trackHeadingOffset, updateEnhancement, commitActiveId]);
 
   // On narrow screens enhancement collapses the initially visible chapter
   // list after native fragment positioning. Reconcile that one layout change

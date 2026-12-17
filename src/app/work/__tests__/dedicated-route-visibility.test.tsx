@@ -119,7 +119,7 @@ describe("dedicated project route visibility", () => {
       name: "Fresh Greens",
       slug: "fresh-greens",
       render: FreshGreensPage,
-      cta: "Compare two routes to Weeksville",
+      cta: "iOS prototype: Compare Weeksville routes",
       href: "#fg-app-walkthrough",
       artifactName: "Compare two routes to Weeksville",
       artifactRole: "heading" as const,
@@ -128,7 +128,7 @@ describe("dedicated project route visibility", () => {
       name: "UnderstandingFAFSA",
       slug: "understandingfafsa",
       render: () => UnderstandingFafsaPage({}),
-      cta: "Try the newsletter templates",
+      cta: "Open proof: Try the newsletter templates",
       href: "#uf-locked",
       artifactName: "Try the system",
       artifactRole: "button" as const,
@@ -140,7 +140,7 @@ describe("dedicated project route visibility", () => {
       const { container } = render(await surface.render());
 
       expect(
-        screen.getByRole("link", { name: `Open proof: ${surface.cta}` }),
+        screen.getByRole("link", { name: surface.cta }),
       ).toHaveAttribute("href", surface.href);
 
       const target = container.querySelector(surface.href);
@@ -167,6 +167,20 @@ describe("dedicated project route visibility", () => {
     expect(within(comparison!).getByRole("button", { name: "Previous route" })).toBeVisible();
     expect(within(comparison!).queryByRole("button", { name: /simulator|open the ios app/i })).toBeNull();
     expect(comparison?.querySelector("iframe")).toBeNull();
+    expect(within(comparison!).getByText("From the iOS app")).toBeVisible();
+    expect(within(comparison!).queryByRole("tablist")).toBeNull();
+    expect(within(comparison!).queryByText(/Sample data/i)).toBeNull();
+
+    const actions = container.querySelectorAll(".case-frontispiece a");
+    expect(actions).toHaveLength(1);
+    expect(actions[0]).toHaveAttribute("href", "#fg-app-walkthrough");
+    const research = container.querySelector('.project-chapter[aria-labelledby="fg-research"]');
+    const sample = research?.querySelector<HTMLElement>("#fg-backroads");
+    expect(sample).toBeInTheDocument();
+    expect(container.querySelectorAll("#fg-backroads")).toHaveLength(1);
+    expect(sample?.previousElementSibling).toHaveTextContent("where you’d be when the sun went down");
+    expect(sample).toHaveTextContent("Illustrative trip · Sample data");
+    expect(within(sample!).getByRole("checkbox", { name: "Leave 10 minutes earlier" })).toBeVisible();
   });
 
   it("renders Navi's canonical opening proof as a direct product-demo link", async () => {

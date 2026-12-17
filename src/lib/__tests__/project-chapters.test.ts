@@ -3,15 +3,14 @@ import { CASE_STUDY_CHAPTERS } from "@/lib/project-chapters";
 
 describe("case-study chapter maps", () => {
   it("uses the approved chapter counts", () => {
-    expect(CASE_STUDY_CHAPTERS["fresh-greens"]).toHaveLength(6);
+    expect(CASE_STUDY_CHAPTERS["fresh-greens"]).toHaveLength(7);
     expect(CASE_STUDY_CHAPTERS.navi).toHaveLength(5);
     expect(CASE_STUDY_CHAPTERS.tiktok).toHaveLength(4);
     expect(CASE_STUDY_CHAPTERS.understandingfafsa).toHaveLength(5);
   });
 
-  it("never exceeds six chapters and keeps IDs unique within each story", () => {
+  it("keeps chapter IDs unique within each story", () => {
     for (const chapters of Object.values(CASE_STUDY_CHAPTERS)) {
-      expect(chapters.length).toBeLessThanOrEqual(6);
       expect(new Set(chapters.map((chapter) => chapter.id)).size).toBe(
         chapters.length,
       );
@@ -28,6 +27,7 @@ describe("case-study chapter maps", () => {
       { id: "fg-problem", stage: "Frame" },
       { id: "fg-research", stage: "Research" },
       { id: "fg-design", stage: "Plan" },
+      { id: "fg-identity", stage: "Identity" },
       { id: "fg-pulled-over", stage: "Respond" },
       { id: "fg-trust", stage: "Trust" },
       { id: "fg-scope", stage: "Validate" },

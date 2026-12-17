@@ -7,12 +7,18 @@
 export type ColorToken = { name: string; hex: string; role: string };
 export type ColorGroup = { key: string; label: string; tokens: ColorToken[] };
 
+const freshgreen = "#41AD49";
+const yellow = "#FFCC00";
+const red = "#FF3B30";
+
+export const drivingConditionColors = { Good: freshgreen, Fair: yellow, Poor: red } as const;
+
 export const COLOR_GROUPS: ColorGroup[] = [
   {
     key: "brand",
     label: "Green carries the work",
     tokens: [
-      { name: "freshgreen", hex: "#41AD49", role: "primary CTA, in-flow links" },
+      { name: "freshgreen", hex: freshgreen, role: "primary CTA, in-flow links" },
       { name: "wiltedgreen", hex: "#326936", role: "secondary CTA, headers" },
       { name: "burntgreen", hex: "#003F04", role: "deep accents" },
     ],
@@ -22,8 +28,8 @@ export const COLOR_GROUPS: ColorGroup[] = [
     label: "Four reserved safety signals",
     tokens: [
       { name: "orange", hex: "#FF9500", role: "hazard" },
-      { name: "red", hex: "#FF3B30", role: "alert" },
-      { name: "yellow", hex: "#FFCC00", role: "caution" },
+      { name: "red", hex: red, role: "alert" },
+      { name: "yellow", hex: yellow, role: "caution" },
       { name: "navy", hex: "#041E49", role: "safety affordances" },
     ],
   },
