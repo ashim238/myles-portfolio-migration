@@ -90,6 +90,7 @@ beforeEach(() => {
 
 afterEach(() => {
   rects.clear();
+  Reflect.deleteProperty(document.documentElement, "scrollHeight");
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
@@ -585,6 +586,42 @@ describe("ProjectToc", () => {
     });
 
     expect(screen.queryByText("Finished")).not.toBeInTheDocument();
+  });
+
+  it("counts the full handoff and finishes only at its reachable end", async () => {
+    vi.stubGlobal("IntersectionObserver", MockIntersectionObserver);
+    vi.stubGlobal("ResizeObserver", MockResizeObserver);
+    let y = 1200;
+    Object.defineProperty(window, "scrollY", { configurable: true, get: () => y });
+    Object.defineProperty(window, "innerHeight", { configurable: true, value: 800 });
+    Object.defineProperty(document.documentElement, "scrollHeight", { configurable: true, value: 3800 });
+    rects.set("intro", { top: 200, bottom: 240 });
+    rects.set("handoff", { top: 1000, bottom: 1040 });
+    rects.set("november-handoff", { top: 2900, bottom: 3460 });
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(
+      function (this: HTMLElement) {
+        const rect = rects.get(this.id);
+        return (rect ? mockRect(rect.top, rect.bottom) : mockRect(0, 48)) as DOMRect;
+      },
+    );
+    const { container } = render(
+      <main className="project-page">
+        <ProjectToc sections={[{ id: "intro", title: "Intro" }, { id: "handoff", title: "Handoff" }]}
+          readingEndId="november-handoff" />
+        <article><h2 id="intro">First chapter</h2></article>
+        <article><h2 id="handoff">Last chapter</h2><section id="november-handoff">What I handed off</section></article>
+      </main>,
+    );
+    const nav = container.querySelector<HTMLElement>(".project-toc")!;
+    await vi.waitFor(() => expect(screen.getByText(/37% ·/)).toBeInTheDocument());
+    y = 2990;
+    fireEvent.scroll(window);
+    await vi.waitFor(() => expect(screen.getByText(/99% ·/)).toBeInTheDocument());
+    y = 3000;
+    fireEvent.scroll(window);
+    await vi.waitFor(() => expect(screen.getByText("Finished")).toBeInTheDocument());
+    expect(nav.style.getPropertyValue("--toc-progress")).toBe("1.0000");
+    expect(nav.querySelectorAll<HTMLElement>(".project-toc-item")[1].style.getPropertyValue("--seg-fill")).toBe("1.0000");
   });
 
   it("moves the active chapter backward when the playhead returns to the previous chapter body", async () => {

@@ -1,0 +1,92 @@
+@media (max-width: 767px), (pointer: coarse) {
+  .reader-mode.julius-reader .project-toc-list--open .project-toc-text {
+    display: block;
+    background: transparent;
+    text-align: start;
+  }
+  .reader-mode.julius-reader .project-toc-list--open :is(.project-toc-stage, .project-toc-separator, .project-toc-title) {
+    display: inline;
+  }
+}
+
+.reader-mode.julius-reader .case-book .project-chapter > .project-section-body {
+  margin-inline: 0;
+  max-width: 40.3rem;
+}
+.julius-reader .project-chapter .project-section-body + .project-section-body { margin-top: 1em; }
+
+/* The stage sits above the linked title. Leave both visible below the Reader controls. */
+.reader-mode.julius-reader .project-chapter-title[id] {
+  scroll-margin-top: calc(var(--project-heading-offset) + 3.5rem);
+}
+@media (768px <= width < 1200px) {
+  .reader-mode.julius-reader .project-chapter-title[id] {
+    scroll-margin-top: calc(var(--project-heading-offset) + 4.5rem);
+  }
+}
+
+@media (max-width:1079px) {
+  .reader-mode.julius-reader { padding-inline: 0; }
+}
+
+/* Align chapter copy with the other Reader books. Let small-screen exhibits
+   borrow the outer margin so the source is still readable before enlargement. */
+@media (min-width: 601px) and (max-width: 1079px) {
+  .reader-mode.julius-reader .case-book { margin-inline: 1.4rem; }
+}
+
+.reader-mode.jw-reader .case-book :is(.jw-after, .jw-handoff-summary p, .jw-film-note p, .jw-source-intro) {
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+.reader-mode.jw-reader .case-book :is(.jw-after, .jw-source-intro) {
+  max-width: 40.3rem;
+}
+@media (max-width: 600px) {
+  .reader-mode.julius-reader .case-book .project-chapter > :is(.chapter-opening, .project-section-body, .jw-after, .jw-handoff-summary),
+  .reader-mode.jw-reader .jw-film-note {
+    margin-inline: min(6vw, 1.4rem);
+  }
+  .reader-mode.jw-reader .case-book :is(.jw-after, .jw-handoff-summary p, .jw-film-note p, .jw-source-intro) {
+    font-size: 1.03125rem;
+    line-height: 1.68;
+  }
+}
+
+/* Keep the first example level with the contents pane and the section
+   number on the same line as its subject. */
+.reader-mode.julius-reader[data-reader-mode] {
+  & .book-pages > .project-chapter { margin-block-start: clamp(48px, 6vw, 84px); }
+  & .book-pages > .project-chapter:first-child { margin-block-start: 28px; }
+  & .case-book .chapter-opening {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: .65rem;
+    margin-block-end: clamp(18px, 2vw, 26px);
+  }
+  & .case-book .chapter-opening .project-chapter-meta {
+    flex-direction: row;
+    align-items: baseline;
+    gap: .65rem;
+    padding-top: 0;
+  }
+  & .case-book .chapter-opening .project-chapter-title {
+    max-width: 32ch;
+    font-size: clamp(31px, 3.4vw, 52px);
+    text-wrap: balance;
+  }
+  & .project-chapter > :is(.julius-exhibit, .ia-spread, .jw-comparison, .jw-film-spread, .jw-board-spread) { margin-block: clamp(22px, 2.25vw, 32px); }
+
+  @media (768px <= width < 1200px) and (pointer: fine) {
+    & .book-index .project-toc-list :is(.project-toc-separator, .project-toc-title) { display: none; }
+    & .book-index .project-toc-list a.project-toc-link { padding-inline: clamp(6px, calc(2vw - 9px), 11px); gap: 4px; }
+  }
+  @media (768px <= width < 830px) and (pointer: fine) {
+    & .book-index .project-toc-list .project-toc-num { display: none; }
+    & .book-index .project-toc-list a.project-toc-link { padding-inline: 11px; }
+  }
+
+  @media (min-width: 1200px) {
+    & .book-pages > .project-chapter:first-child { margin-block-start: 0; }
+  }
+
+}

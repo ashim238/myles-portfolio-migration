@@ -49,8 +49,8 @@ export function TransitionFilm() {
   }, []);
   return (
     <figure className="jw-original-film">
-      <video ref={videoRef} muted playsInline controls preload="none" src={src} poster="/projects/julius-website/review-map-transition.webp" aria-label="The homepage moves from its partner strip to the North Carolina map and highlights Wake County" aria-describedby="jw-film-caption" />
-      <figcaption id="jw-film-caption">An edited excerpt from the homepage transition into Wake County.</figcaption>
+      <video ref={videoRef} muted playsInline controls preload="metadata" src={src} poster="/projects/julius-website/review-map-transition.webp" aria-label="The homepage scrolls from five job titles under one federal code to a map and a card showing 530 skilled trades postings across five employers in Wake County" aria-describedby="jw-film-caption" />
+      <figcaption id="jw-film-caption">November homepage recording · Partner names hidden</figcaption>
     </figure>
   );
 }

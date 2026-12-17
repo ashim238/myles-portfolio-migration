@@ -17,12 +17,10 @@ export type HomeFieldCore = {
 // Home A's design space: the ribbon is drawn in 1440 by 836 and anchored at the top right.
 export const FIELD_W = 1440;
 
-// The clock, in milliseconds from the start of the sequence. Desktop: the field runs, the dots gather into the circle,
-// the circle holds a breath, then flattens into the box. Each dot starts its move after its own small delay (0 to 1,
-// scaled by STAGGER), so the gather reads as a flow rather than a jump.
-export const DESKTOP = { gatherAt: 2600, gatherMs: 2200, stagger: 700, boxAt: 6200, boxMs: 1700, boxStagger: 250, end: 8300 };
-// The phone gather (decided): the field is still, one gather of about four seconds plays once, then the end frame rests.
-export const PHONE = { gatherAt: 300, gatherMs: 1700, stagger: 500, boxAt: 2600, boxMs: 1300, boxStagger: 150, end: 4000 };
+// Portfolio playback in milliseconds. Keep the field, gather and sphere on the
+// original scene clock, with a shorter build-up to the interactive comparison.
+export const DESKTOP = { gatherAt: 650, gatherMs: 1000, stagger: 300, boxAt: 2250, boxMs: 1000, boxStagger: 150, end: 3350 };
+export const PHONE = { gatherAt: 500, gatherMs: 850, stagger: 250, boxAt: 1900, boxMs: 900, boxStagger: 100, end: 2850 };
 export type Clock = typeof DESKTOP;
 
 export const easeInOut = (x: number) => x <= 0 ? 0 : x >= 1 ? 1 : x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
@@ -85,7 +83,7 @@ export type Layout = {
 };
 export function measure(stage: HTMLElement, boxEl: HTMLElement, copyEl: HTMLElement | null, core: HomeFieldCore): Layout {
   const s = stage.getBoundingClientRect(), b = boxEl.getBoundingClientRect();
-  const W = s.width, H = s.height, scale = Math.max(W / FIELD_W, H / 836), narrow = W < 520;
+  const W = s.width, H = s.height, scale = Math.max(W / FIELD_W, H / 836), narrow = W <= 600;
   const [sourceX, sourceY] = core.cropShift(W, H, scale, narrow);
   // Art-direct the desktop ribbon for the wider, shallower portfolio plate.
   const ox = narrow ? sourceX : sourceX - W * 0.095;
@@ -99,7 +97,12 @@ export function measure(stage: HTMLElement, boxEl: HTMLElement, copyEl: HTMLElem
     if (!rs.length) rs.push(copyEl.getBoundingClientRect());
     copy = { l: Math.min(...rs.map(r => r.left)) - s.left, t: Math.min(...rs.map(r => r.top)) - s.top, r: Math.max(...rs.map(r => r.right)) - s.left, b: Math.max(...rs.map(r => r.bottom)) - s.top };
   }
-  return { W, H, scale, ox, oy, cx: box.l + box.w / 2, cy: box.t + box.h / 2, R: Math.min(box.w, box.h) * 0.42, box, copy, narrow };
+  const cx = box.l + box.w / 2, cy = box.t + box.h / 2;
+  // On phones, leave room for the actual wrapped headline above the sphere.
+  // Keep its center on the card so the disc can open without drifting.
+  const radius = Math.min(box.w, box.h) * 0.42;
+  const R = narrow && copy ? Math.min(radius, Math.max(1, cy - copy.b - 20)) : radius;
+  return { W, H, scale, ox, oy, cx, cy, R, box, copy, narrow };
 }
 
 // Dots under the copy keep 22% of their strength, as on Home A, so the headline stays readable.

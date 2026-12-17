@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
+import { useLightbox } from "@/components/lightbox-provider";
 import { ExhibitWindow } from "./board-windows";
 import "./design-comparisons.css";
 
@@ -15,6 +17,41 @@ const handoffPages = [
 ] as const;
 
 type HandoffPage = typeof handoffPages[number]["key"];
+
+const originalFrames = [
+  { key: "possible", label: "Possible moves", alt: "November page showing several dotted branches from Electrical Apprentice." },
+  { key: "verified", label: "Verified step", alt: "November page showing a solid route from Electrical Apprentice to Journey Electrician." },
+];
+
+// Keep the triggers in the reader so the viewer can cover the whole page.
+function CareerMapFrames() {
+  const { openLightbox } = useLightbox();
+  return <details className="jw-map-originals">
+    <summary>View the original November frames</summary>
+    <p>In November, only the verified step named the next job.</p>
+    <div className="jw-map-frames">
+      {originalFrames.map(({ key, label, alt }) => {
+        const base = website + "selected-pages/career-map-" + key;
+        return <button key={key} type="button" className="expandable-trigger" aria-label={"Enlarge " + label}
+          aria-haspopup="dialog" onClick={event => {
+            const image = event.currentTarget.querySelector("img")!;
+            event.currentTarget.focus({ preventScroll: true });
+            openLightbox(image.currentSrc || image.src, alt, image.naturalWidth || 1270, image.naturalHeight || 532, { unoptimized: true });
+          }}>
+          <span>{label}
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <path d="M9 2h5v5M14 2 9 7M7 14H2V9m0 5 5-5" />
+            </svg>
+          </span>
+          <picture>
+            <source media="(max-width: 580px)" srcSet={base + "-phone.webp"} width={351} height={481} />
+            <Image unoptimized src={base + "-desktop.webp"} width={1270} height={532} alt={alt} />
+          </picture>
+        </button>;
+      })}
+    </div>
+  </details>;
+}
 
 export function HandoffPages() {
   const [page, setPage] = useState<HandoffPage>("career-map");
@@ -53,6 +90,7 @@ export function HandoffPages() {
       {handoffPages.map(item => <div key={item.key} id={"exhibit-" + item.key} className="jw-selected-panel"
         aria-hidden={page !== item.key} inert={page !== item.key}>
         <ExhibitWindow name={item.label} src={website + "selected-pages/" + item.key + ".html"} />
+        {item.key === "career-map" && <CareerMapFrames />}
       </div>)}
     </div>
   </section>;
