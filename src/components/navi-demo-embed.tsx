@@ -50,7 +50,7 @@ export function NaviDemoEmbed() {
           <span />
           <span />
         </div>
-        <p className="nv-demo-embed-url">mylesdesignsthings.com/work/navi/demo</p>
+        <p className="nv-demo-embed-url">Navi · Sample reservation</p>
       </div>
       <div className="nv-demo-embed-viewport">
         {useIframe && !errored ? (
@@ -68,7 +68,7 @@ export function NaviDemoEmbed() {
             )}
             <iframe
               className="nv-demo-embed-frame"
-              src="/work/navi/demo"
+              src="/work/navi/demo/search?q=cooking+in+Astoria"
               title="Navi interactive demo"
               loading="lazy"
               tabIndex={loaded ? undefined : -1}
@@ -84,7 +84,7 @@ export function NaviDemoEmbed() {
       </div>
       <div className="nv-demo-embed-cta">
         <Link
-          href="/work/navi/demo"
+          href="/work/navi/demo/search?q=cooking+in+Astoria"
           className="nv-system-cta-link reader-control"
           target="_blank"
           rel="noopener noreferrer"

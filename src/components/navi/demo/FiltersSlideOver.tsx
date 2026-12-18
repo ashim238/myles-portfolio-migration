@@ -139,6 +139,7 @@ export function FiltersSlideOver({
   if (!open) return null;
 
   const count = matchCountFor(draft);
+  const filterCount = activeCount(draft);
 
   return createPortal(
     <OverlayRoot>
@@ -225,7 +226,7 @@ export function FiltersSlideOver({
             }}
           >
             Show {count} {count === 1 ? "experience" : "experiences"}
-            {activeCount(draft) > 0 ? ` (${activeCount(draft)} filters)` : ""}
+            {filterCount > 0 ? ` (${filterCount} ${filterCount === 1 ? "filter" : "filters"})` : ""}
           </button>
         </footer>
       </div>

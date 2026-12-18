@@ -1,0 +1,15 @@
+.caption, .caption::before {
+  position: absolute;
+  inset: 0;
+}
+
+.caption { background: white; }
+
+/* Bring the text inset from ~6 to ~12 px on the original artboard. */
+.caption::before {
+  content: "";
+  background: var(--poster) center / 100% 100% no-repeat;
+  clip-path: inherit;
+  transform-origin: inherit;
+  transform: scale(.924);
+}

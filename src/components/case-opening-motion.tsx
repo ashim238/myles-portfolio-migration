@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { loadPersistedWorkstation } from "@/lib/myles-97/persistence";
+import { NaviCardInsets } from "./navi/card-insets";
 import styles from "./case-opening-motion.module.css";
 
 const sources = {
@@ -83,8 +84,12 @@ export function CaseOpeningMotion({ variant, children }: { variant: Variant; chi
         </div>
       </div>
     </div>}
-    {animated && variant === "navi" && <span className={styles.insert}
-      style={{ backgroundImage: `url(${sources.navi[0]})` }} data-motion-end="true" aria-hidden="true" />}
+    {variant === "navi" && <NaviCardInsets />}
+    {animated && variant === "navi" && <span className={styles.insert} data-motion-end="true" aria-hidden="true">
+      <span className={styles.naviScreen}>
+        <span style={{ backgroundImage: `url(${sources.navi[0]})` }} />
+      </span>
+    </span>}
     {animated && played && <button type="button" className={styles.replay}
       aria-label={`Replay ${names[variant]} animation`}
       aria-disabled={playing} onClick={() => { if (!playing) setPlaying(true); }}>↻ Replay</button>}

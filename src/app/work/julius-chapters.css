@@ -1,10 +1,10 @@
 @media (max-width: 767px), (pointer: coarse) {
-  .reader-mode:is(.julius-reader, .fg-page) .project-toc-list--open .project-toc-text {
+  .reader-mode:is(.julius-reader, .fg-page, .nv-page) .project-toc-list--open .project-toc-text {
     display: block;
     background: transparent;
     text-align: start;
   }
-  .reader-mode:is(.julius-reader, .fg-page) .project-toc-list--open :is(.project-toc-stage, .project-toc-separator, .project-toc-title) {
+  .reader-mode:is(.julius-reader, .fg-page, .nv-page) .project-toc-list--open :is(.project-toc-stage, .project-toc-separator, .project-toc-title) {
     display: inline;
   }
 }
@@ -16,11 +16,11 @@
 .julius-reader .project-chapter .project-section-body + .project-section-body { margin-top: 1em; }
 
 /* The stage sits above the linked title. Leave both visible below the Reader controls. */
-.reader-mode:is(.julius-reader, .fg-page) .project-chapter-title[id] {
+.reader-mode:is(.julius-reader, .fg-page, .nv-page) .project-chapter-title[id] {
   scroll-margin-top: calc(var(--project-heading-offset) + 3.5rem);
 }
 @media (768px <= width < 1200px) {
-  .reader-mode:is(.julius-reader, .fg-page) .project-chapter-title[id] {
+  .reader-mode:is(.julius-reader, .fg-page, .nv-page) .project-chapter-title[id] {
     scroll-margin-top: calc(var(--project-heading-offset) + 4.5rem);
   }
 }
@@ -44,7 +44,7 @@
 }
 @media (max-width: 600px) {
   /* The contents bar spans the viewport here, so dock Back to top at its edge. */
-  .reader-mode:is(.julius-reader, .fg-page) .book-index .project-toc--sticky ~ .reading-top--show {
+  .reader-mode:is(.julius-reader, .fg-page, .nv-page) .book-index .project-toc--sticky ~ .reading-top--show {
     right: 0;
   }
   /* Fresh Greens keeps its original cover gutter. Only the book opens out
@@ -64,7 +64,7 @@
 
 /* Keep the first example level with the contents pane and the section
    number on the same line as its subject. */
-.reader-mode:is(.julius-reader, .fg-page)[data-reader-mode] {
+.reader-mode:is(.julius-reader, .fg-page, .nv-page)[data-reader-mode] {
   & .book-pages > .project-chapter { margin-block-start: clamp(48px, 6vw, 84px); }
   & .book-pages > .project-chapter:first-child { margin-block-start: 28px; }
   & .case-book .chapter-opening {
@@ -83,11 +83,12 @@
     font-size: clamp(31px, 3.4vw, 52px);
     text-wrap: balance;
   }
-  /* Fresh Greens nests both copy and exhibits in a section. Give each
+  /* Fresh Greens and Navi nest both copy and exhibits in a section. Give each
      transition a single gap, including in the final chapter's grid. */
-  & .project-chapter > .fg-section,
-  & .project-chapter > .fg-section > * { margin-block: 0; }
-  & .project-chapter > .fg-section > * + * { margin-block-start: clamp(22px, 2.25vw, 32px); }
+  & .project-chapter > :is(.fg-section, .nv-section),
+  & .project-chapter > :is(.fg-section, .nv-section) > * { margin-block: 0; }
+  & .project-chapter > :is(.fg-section, .nv-section) > * + * { margin-block-start: clamp(22px, 2.25vw, 32px); }
+  & .project-chapter > .nv-section + .nv-section { margin-block-start: clamp(22px, 2.25vw, 32px); }
   & .project-chapter > :is(.julius-exhibit, .ia-spread, .jw-comparison, .jw-film-spread, .jw-board-spread) { margin-block: clamp(22px, 2.25vw, 32px); }
 
   @media (768px <= width < 1200px) and (pointer: fine) {
@@ -103,4 +104,8 @@
     & .book-pages > .project-chapter:first-child { margin-block-start: 0; }
   }
 
+}
+
+@media (max-width: 600px) {
+  .reader-mode.nv-page .case-book { margin-inline: calc(-1 * var(--page-shell-gutter)); }
 }

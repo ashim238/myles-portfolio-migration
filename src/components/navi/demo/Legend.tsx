@@ -11,7 +11,7 @@ export function Legend() {
         </li>
         <li>
           <MapPin kind="location" />
-          <span>Current location</span>
+          <span>Sample location</span>
         </li>
       </ul>
     </div>

@@ -52,7 +52,7 @@ describe("release security headers", () => {
     );
     expect(contentSecurityPolicy).toContain("style-src 'self' 'unsafe-inline'");
     expect(contentSecurityPolicy).toContain("img-src 'self' data: blob:");
-    expect(contentSecurityPolicy).toContain("https://*.basemaps.cartocdn.com");
+    expect(contentSecurityPolicy).toContain("https://tile.openstreetmap.org");
     expect(contentSecurityPolicy).toContain("https://*.spotifycdn.com");
     expect(contentSecurityPolicy).toContain("https://i.scdn.co");
     expect(contentSecurityPolicy).toContain("media-src 'self' blob:");

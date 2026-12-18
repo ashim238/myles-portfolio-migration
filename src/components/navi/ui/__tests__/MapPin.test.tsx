@@ -13,9 +13,9 @@ describe("MapPin", () => {
     );
   });
 
-  it("renders the current-location blue dot, not a place pin", () => {
+  it("renders the sample location as a blue dot", () => {
     render(<MapPin kind="location" />);
-    expect(screen.getByRole("img", { name: /current location/i })).toHaveClass("nv-loc-dot");
+    expect(screen.getByRole("img", { name: /sample location/i })).toHaveClass("nv-loc-dot");
     expect(document.querySelector(".nv-pin")).not.toBeInTheDocument();
   });
 });

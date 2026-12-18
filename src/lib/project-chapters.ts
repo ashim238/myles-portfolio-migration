@@ -52,27 +52,27 @@ export const CASE_STUDY_CHAPTERS = {
     {
       id: "nv-intro",
       stage: "Frame",
-      title: "An early heatmap showed where to go",
+      title: "What the heatmap left out",
     },
     {
       id: "nv-insights",
       stage: "Research",
-      title: "People wanted to know what a neighborhood had to offer",
+      title: "How people found places to visit",
     },
     {
       id: "nv-framework",
       stage: "Define",
-      title: "How Learn, Plan, Go addressed the research",
+      title: "Learn, Plan, Go",
     },
     {
       id: "nv-build",
       stage: "Build",
-      title: "I rebuilt the booking flow in React",
+      title: "Designing the cards and booking flow",
     },
     {
       id: "nv-outcome",
       stage: "Validate",
-      title: "What works now and what still needs testing",
+      title: "What I’d test next",
     },
   ],
   tiktok: [

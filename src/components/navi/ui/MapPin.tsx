@@ -12,8 +12,8 @@ export function MapPin({
   filled?: boolean;
 }) {
   if (kind === "location") {
-    // Current location uses the universal blue dot, not a place pin.
-    return <span className="nv-loc-dot" role="img" aria-label="Current location" />;
+    // Sample location uses the universal blue dot, not a place pin.
+    return <span className="nv-loc-dot" role="img" aria-label="Sample location" />;
   }
 
   return (

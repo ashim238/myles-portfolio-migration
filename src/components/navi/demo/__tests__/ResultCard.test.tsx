@@ -20,7 +20,7 @@ describe("ResultCard", () => {
     render(<ResultCard experience={e} href="#" />);
     expect(screen.getByRole("img")).toHaveAttribute(
       "sizes",
-      "(max-width: 720px) calc(100vw - 32px), 160px",
+      "160px",
     );
   });
 

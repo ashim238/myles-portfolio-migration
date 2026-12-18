@@ -1,5 +1,7 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
+import { resultsLink } from "@/components/navi/demo/result-links";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Accordion, Avatar, Rating, ImpactSignal, PillRow } from "@/components/navi/ui";
@@ -34,6 +36,7 @@ export function ExperienceView({
   // sticky nav. A scroll handler beats IntersectionObserver here because the
   // sections are short enough that an "activation band" can sit between two
   // headings and never fire a callback.
+  const params = useSearchParams();
   const [active, setActive] = useState<string>("learn");
   useEffect(() => {
     const offset = 90; // sticky nav height plus a few pixels of breathing room
@@ -75,7 +78,7 @@ export function ExperienceView({
   return (
     <article className="nv-detail">
       <p className="nv-detail-back">
-        <Link href="/work/navi/demo/search">← Back to results</Link>
+        <Link href={resultsLink(params, e.slug)}>← Back to results</Link>
       </p>
       <div className="nv-detail-jacket">
         <header className="nv-detail-head">

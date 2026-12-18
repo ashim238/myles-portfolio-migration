@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Jost, Lato } from "next/font/google";
+import Image from "next/image";
 import Link from "next/link";
+import "../julius-chapters.css";
+import "./case-study.css";
 import { notFound } from "next/navigation";
 import { CaseOpeningMotion } from "@/components/case-opening-motion";
 import { LeadMedia } from "@/components/lead-media";
@@ -8,6 +11,7 @@ import { ReaderShell } from "@/components/myles-97/reader-shell";
 import { ProjectOpeningFacts } from "@/components/project-opening-facts";
 import { RecruiterCut } from "@/components/recruiter-cut";
 import { TransitionLink } from "@/components/transition-link";
+import { ProjectEvidenceDisclosure } from "@/components/project-evidence-disclosure";
 import { ProjectChapter } from "@/components/project-chapter";
 import { ProjectToc } from "@/components/project-toc";
 import { ProjectWorkJump } from "@/components/project-work-jump";
@@ -101,7 +105,7 @@ export default async function NaviPage() {
           <CaseOpeningMotion variant="navi" />
         </LeadMedia>
         <ProjectOpeningFacts
-          role="UI/UX Designer"
+          role="UI/UX designer. I built the team’s design system."
           goal="Help visitors find and book experiences with local businesses in NYC."
           outcome="A functional team Figma prototype, followed by my solo React portfolio demo."
           proof={naviProof}
@@ -110,16 +114,12 @@ export default async function NaviPage() {
       <RecruiterCut
         timeline="January 2025 – June 2025"
         tools="Figma, FigJam, React, TypeScript"
-        moves={[
-          "Tested: Other design students reviewed the homepage and search. We aligned card heights and cut copy and tags.",
-          "Untested: The semester ended before Learn, Plan, Go or booking could be tested.",
-          "Current demo: Plan's full cost breakdown and Go's routing are not built.",
-        ]}
+        moves={[]}
       />
 
       <div className="case-book">
         <aside className="book-index" aria-label="Chapter index">
-          <ProjectToc sections={chapters} />
+          <ProjectToc sections={chapters} readingEndId="nv-scope" trackHeadingOffset />
         </aside>
         <div className="book-pages">
           <ProjectChapter
@@ -131,18 +131,39 @@ export default async function NaviPage() {
             <section className="project-section nv-section" aria-labelledby="nv-heatmap">
               <div className="project-section-body">
                 <p>
-                  The brief asked how regenerative tourism could be participatory
-                  and contributive for visitors, local businesses and artisans,
-                  and longtime residents. The Manhattan heatmap was our first idea.
+                  Our studio brief on regenerative tourism asked how visitors
+                  could support local businesses, artisans and longtime residents
+                  in New York. The Manhattan heatmap was our first idea.
+                </p>
+                <p>
+                  You could go somewhere less crowded and still have no idea
+                  what was there. I wanted you to be able to look for <strong>a
+                  cooking class in Astoria</strong> and find a bakery you’d never
+                  heard of.
                 </p>
               </div>
-              <h3 className="project-evidence-heading" id="nv-heatmap">
-                The first prototype: a Manhattan heatmap
-              </h3>
+              <div className="nv-booking-example">
+                <Image
+                  src="/projects/navi-demo/greek-baking-1.jpg"
+                  alt="Rolling pin and dough on a floured table"
+                  width={420}
+                  height={320}
+                  sizes="(max-width: 600px) 90vw, 275px"
+                />
+                <div>
+                  <h3>Book a pastry class</h3>
+                  <p>In my React demo, pick a date and reserve a spot.
+                  You’ll see a sample confirmation without being charged.</p>
+                  <Link href="/work/navi/demo/search?q=cooking+in+Astoria">
+                    See results for “cooking in Astoria” <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </div>
+              <h3 className="project-evidence-heading" id="nv-heatmap">Our first prototype</h3>
               <div className="project-section-body">
                 <p>
-                  The regions reflect early emphasis.{" "}<strong>We had no live
-                  tourist-density or geo-analytics data.</strong>
+                  We chose the areas to highlight ourselves.{" "}
+                  <strong>We had no live tourist-density or geo-analytics data.</strong>
                 </p>
               </div>
               <HeatmapExplorer />
@@ -151,14 +172,42 @@ export default async function NaviPage() {
 
           <ProjectChapter entry={chapters[1]} index={2} total={chapters.length} variant="navi">
             <section className="project-section nv-section nv-section--audit" aria-labelledby="nv-research">
-              <h3 className="project-evidence-heading" id="nv-research">Platform audits and resident research</h3>
               <div className="project-section-body">
                 <p>
-                  Finding interview participants was hard, so we relied on surveys.{" "}<strong>I collected 14 resident and stakeholder responses,</strong>{" "}
-                  including two from Manhattan businesses, and spoke with NYC Tourism.
+                  <strong>I collected 14 resident and stakeholder responses,</strong>{" "}
+                  including two from Manhattan businesses.
                   The sample included longtime residents and many college-aged
                   people, so it doesn&apos;t stand in for all NYC residents.
                 </p>
+                <p>
+                  Asked how they picked places to visit, <strong>13 of 14
+                  chose social media</strong> and nine chose recommendations from
+                  friends. People could pick both.
+                </p>
+                <p>
+                  I remember local businesses talking about getting discovered
+                  outside of social media and getting people to come back.
+                  That’s why we paired neighborhood and activity in search.
+                </p>
+                <p className="nv-survey-note">
+                  {NAVI_SURVEY_META.source}.
+                </p>
+              </div>
+              <SurveyResponseChart />
+              <ProjectEvidenceDisclosure summary="What else came up in the research">
+                <p>
+                  {overcrowdingStat.count} of {NAVI_SURVEY_META.responseCount} responses (
+                  {overcrowdingStat.label}) named overcrowding and over-tourism.{" "}
+                  {authenticExperienceStat.count} of {NAVI_SURVEY_META.responseCount} (
+                  {authenticExperienceStat.label}) named a lack of authentic
+                  experiences.
+                </p>
+                <p>Survey responses mentioned rising costs, local-business displacement
+                  and repeat visitor relationships. Tourism professionals described
+                  regenerative work already happening across the city.</p>
+              </ProjectEvidenceDisclosure>
+              <h3 className="project-evidence-heading" id="nv-research">What travel platforms already offered</h3>
+              <div className="project-section-body">
                 <p>
                   The team audited six travel platforms. I evaluated Airbnb with
                   Kaori Ogawa and Amy Zhang against Nielsen&apos;s ten heuristics.
@@ -166,33 +215,6 @@ export default async function NaviPage() {
               </div>
               <HeuristicInsightCards />
             </section>
-
-            <div className="project-section nv-section">
-              <div className="project-section-body">
-                <p>
-                  Two survey concerns appeared most often.{" "}
-                  {overcrowdingStat.count} of {NAVI_SURVEY_META.responseCount} responses (
-                  {overcrowdingStat.label}) named overcrowding and over-tourism.{" "}
-                  {authenticExperienceStat.count} of {NAVI_SURVEY_META.responseCount} (
-                  {authenticExperienceStat.label}) named a lack of authentic
-                  experiences.
-                </p>
-                <p>
-                  Survey responses also raised rising costs, local-business
-                  displacement, repeat visitor relationships, and discovery outside
-                  traditional social platforms. Tourism professionals described
-                  regenerative work already happening citywide. From what I
-                  remember, people wanted deeper engagement with a neighborhood and
-                  its offerings.
-                </p>
-                <p className="nv-survey-note">
-                  Highlights from {NAVI_SURVEY_META.responseCount} responses,
-                  including {NAVI_SURVEY_META.localBusinessCount} local businesses:{" "}
-                  {NAVI_SURVEY_META.source}.
-                </p>
-              </div>
-              <SurveyResponseChart />
-            </div>
           </ProjectChapter>
 
           <ProjectChapter
@@ -200,18 +222,18 @@ export default async function NaviPage() {
             index={3}
             total={chapters.length}
             variant="navi"
+            showSummary={false}
           >
             <div className="project-section nv-section project-section--wide nv-section--wide">
               <div className="project-section-body">
                 <p>
-                  I grouped responses into three archetypes: <strong>digital nomads,
+                  I grouped responses into three archetypes. <strong>Digital nomads,
                   ethical travelers, and visitors already contributing to
-                  communities.</strong>{" "}These were early audience hypotheses, not validated
-                  market segments.
+                  communities</strong> were early audience hypotheses. We hadn’t validated those groups.
                 </p>
                 <p>
-                  I used <strong>Learn, Plan, Go</strong>{" "}
-                  to shape our studio prototype.
+                  I organized <strong>Learn, Plan, Go</strong> around who’s hosting,
+                  what to bring and how to get there.
                 </p>
               </div>
               <figure className="nv-field-guide" aria-label="Learn, Plan, Go">
@@ -232,73 +254,81 @@ export default async function NaviPage() {
               </figure>
               <div className="project-section-body">
                 <p>
-                  In Figma, visitors could book directly with a partner in a
-                  separate module. My React demo covers individual booking and lists
-                  travel options. The full cost breakdown and live directions are
-                  still on my list.
-                </p>
-                <p>
-                  Cost, location, and event type were non-negotiable.{" "}
-                  <strong>Time-sensitive statuses came first.</strong>{" "}Going Fast reflected remaining
-                  availability. Popular was meant to compare tickets booked within
-                  a set window against other events. I didn&apos;t wire that logic into
-                  React. In another course, my team noticed Airbnb used Featured
-                  so often that it lost value. I kept that in mind here.
+                  Visitors could book directly with a partner in a separate
+                  module in Figma. My demo lists travel options. Live directions
+                  and the full cost breakdown are still on my list.
                 </p>
               </div>
               <NaviResearchArtifacts />
             </div>
           </ProjectChapter>
 
-          <ProjectChapter entry={chapters[3]} index={4} total={chapters.length} variant="navi">
+          <ProjectChapter
+            entry={chapters[3]}
+            index={4}
+            total={chapters.length}
+            variant="navi"
+            showSummary={false}
+          >
             <section
               className="project-section nv-section project-section--wide nv-section--wide"
               aria-labelledby="nv-system"
             >
-              <h3 className="project-evidence-heading" id="nv-system">Rebuilding Navi as a working system</h3>
               <div className="project-section-body">
                 <p>
                   We didn&apos;t have engineering resources or a budget, so the
                   project stayed in Figma. My teammate proposed the original
-                  information architecture. I tweaked it to match the personas and
-                  journey maps. The team had trouble working together. Our
-                  experience with design tools and schedules didn&apos;t line up.{" "}<strong>I
-                  created the design system from head to toe,</strong>{" "}saving time on
-                  aesthetic decisions and refocusing us on resident and
-                  business-owner insights. The journeys and flows were internal
-                  planning artifacts with no engineering handoff.
+                  information architecture. I adapted it to our journey maps.
+                  Those were internal planning artifacts with no engineering handoff.
                 </p>
                 <p>
-                  The homepage was sort of a first pass at whether the system held
-                  up. Other design students tested the homepage and search, so it
-                  makes sense that feedback centered on layout.{" "}<strong>We matched heights,
-                  then cut tags and copy</strong>{" "}to lessen visual load.
-                </p>
-                <p>
-                  By the time the semester ended, we didn&apos;t have an opportunity to
-                  test Learn, Plan, Go or the booking flow. The functional Figma
-                  prototype included events that felt native to each neighborhood,
-                  a booking widget, and a profile of the event host. I had plans for
-                  group event coordination, but I was comfortable with that as a V1.
-                </p>
-                <p>
-                  After the semester,{" "}<strong>I rebuilt the system in React and TypeScript
-                  on my own.</strong>{" "}I wanted to see how the design system held up once
-                  you could pick an activity, choose a date, and book it.
-                </p>
-                <p className="nv-system-proof-links">
-                  The <Link href="/work/navi/system">system page</Link> and{" "}
-                  <Link href="/work/navi/demo">booking demo</Link> share components.
+                  We had trouble coordinating across different schedules and
+                  levels of experience with design tools.{" "}
+                  <strong>I created the design system from head to toe</strong> so
+                  we could reuse components and spend more time on resident
+                  and business-owner insights.
                 </p>
               </div>
-              <CompositionStrip />
+              <h3 className="project-evidence-heading" id="nv-system">What classmates noticed</h3>
+              <div className="project-section-body">
+                <p>
+                  Other design students reviewed the homepage and search in Figma.
+                  Based on their layout feedback, <strong>we matched card heights,
+                  then cut tags and copy</strong> to make the cards easier to compare.
+                </p>
+                <p>
+                  Cost, location, and event type were non-negotiable. Time-sensitive
+                  statuses came first. “Going Fast” reflected remaining availability.
+                  “Popular” was meant to compare tickets booked across events in the
+                  same time frame. I didn&apos;t wire that logic into React.
+                </p>
+                <p className="nv-system-proof-links">
+                  <Link href="/work/navi/demo">Compare the cards</Link>
+                  <Link href="/work/navi/system">Explore the design system</Link>
+                </p>
+              </div>
+              <ProjectEvidenceDisclosure summary="Explore the homepage layout">
+                <CompositionStrip />
+              </ProjectEvidenceDisclosure>
             </section>
 
             <section
               className="project-section nv-section project-section--wide nv-section--wide"
               aria-labelledby="nv-screens"
             >
-              <h3 className="project-evidence-heading" id="nv-screens">A working booking flow</h3>
+              <h3 className="project-evidence-heading" id="nv-screens">From Figma to a working reservation</h3>
+              <div className="project-section-body">
+                <p>
+                  Our functional Figma prototype included a booking widget and a
+                  profile of the event host. I had plans for group event coordination,
+                  but I was comfortable with that as a V1.
+                </p>
+                <p>
+                  After the semester, <strong>I rebuilt the system in React and TypeScript
+                  on my own.</strong> I wanted to see how it held up from
+                  search through confirmation.
+                </p>
+              </div>
               <NaviDemoEmbed />
             </section>
           </ProjectChapter>
@@ -312,18 +342,27 @@ export default async function NaviPage() {
             <div className="project-section nv-section nv-closing">
               <div className="project-section-body">
                 <p>
-                  I could see NYC Tourism as a future partner, but that partnership
-                  hasn&apos;t happened. The browser demo supports the individual flow. I{" "}
-                  <strong>still need to test it with residents, travelers, and local hosts.</strong>
+                  The semester ended before we could test Learn, Plan, Go or
+                  booking. <strong>I still need to test the React demo with
+                  visitors and local hosts.</strong>
+                </p>
+                <p>
+                  I’d ask someone to find a cooking class in Astoria without
+                  naming the bakery. Before they reserve, I’d ask them to tell
+                  me the price and who’s hosting.
+                </p>
+                <p>
+                  I could see NYC Tourism as a future partner. We spoke during
+                  the project, but that partnership hasn&apos;t happened.
                 </p>
               </div>
               <div className="nv-validation-ledger">
                 <section aria-labelledby="nv-current-rebuild">
                   <h3 id="nv-current-rebuild">Working now</h3>
                   <ul>
-                    <li>Live component system and editable variants</li>
+                    <li>Editable components</li>
                     <li>Neighborhood exploration and filters</li>
-                    <li>Working individual booking flow</li>
+                    <li>Individual reservations</li>
                   </ul>
                 </section>
                 <section aria-labelledby="nv-next-research">
@@ -331,11 +370,11 @@ export default async function NaviPage() {
                   <ul>
                     <li>Deeper Learn pages</li>
                     <li>Local host and business onboarding</li>
-                    <li>{"Group booking remains a future opportunity and is not wired into this demo."}</li>
+                    <li>Group reservations with friends</li>
                   </ul>
                 </section>
               </div>
-              <div className="nv-closing-links" aria-label="Explore the working Navi demo">
+              <div id="nv-scope" className="nv-closing-links" aria-label="Explore the working Navi demo">
                 <Link href="/work/navi/demo">Open the demo</Link>
                 <Link href="/work/navi/system">View the design system</Link>
               </div>

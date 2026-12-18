@@ -1,5 +1,17 @@
 .overlay { position: absolute; inset: 0; pointer-events: none; }
-.insert { position: absolute; inset: 0; background-size: 100% 100%; background-repeat: no-repeat; opacity: 0; }
+.insert, .naviScreen, .naviScreen > span { position: absolute; inset: 0; }
+.insert { opacity: 0; }
+/* Keep the screen fixed to the tablet corners while the activity page
+   gets about 20 extra source pixels of space along each side. */
+.naviScreen {
+  clip-path: polygon(16.52% 29.61%, 77.36% 22.61%, 83.47% 75.95%, 18.89% 83.84%);
+  background: white;
+}
+.naviScreen > span {
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  transform: scaleX(.953);
+}
 .plates { position: relative; isolation: isolate; overflow: hidden; }
 .replay {
   position: absolute; z-index: 2; bottom: .5rem; right: .5rem; pointer-events: auto;
