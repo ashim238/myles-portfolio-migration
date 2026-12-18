@@ -54,14 +54,10 @@ export default function MapClient({
       center,
       zoom,
     );
-    // CARTO Voyager: a cleaner basemap than the OSM default, and {r}+detectRetina
-    // request @2x tiles so the map stays crisp on high-DPI screens.
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-      subdomains: "abcd",
-      maxZoom: 20,
-      detectRetina: true,
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
       attribution:
-        '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions">CARTO</a>',
+        '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(map);
     mapRef.current = map;
 
@@ -164,7 +160,7 @@ export default function MapClient({
     if (currentLocation) {
       const locIcon = L.divIcon({
         className: "nv-pin-leaflet",
-        html: `<span class="nv-loc-dot" role="img" aria-label="Current location"></span>`,
+        html: `<span class="nv-loc-dot" role="img" aria-label="Sample location"></span>`,
         iconSize: [22, 22],
         iconAnchor: [11, 11],
       });
@@ -172,15 +168,29 @@ export default function MapClient({
         locLayer,
       );
     }
+  }, [markers, onSelect, currentLocation]);
 
-    // Frame every result (plus the location dot) so off-screen pins aren't lost
-    // and the list count matches what's on the map.
-    if (fitToMarkers && markers.length > 0) {
-      const pts: [number, number][] = markers.map((m) => [m.lat, m.lng]);
-      if (currentLocation) pts.push(currentLocation);
-      mapRef.current?.fitBounds(L.latLngBounds(pts), { padding: [48, 48], maxZoom: 14 });
-    }
-  }, [markers, onSelect, currentLocation, fitToMarkers]);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !fitToMarkers || markers.length === 0) return;
+
+    const bounds = L.latLngBounds(markers.map((m) => [m.lat, m.lng]));
+    if (currentLocation) bounds.extend(currentLocation);
+
+    // A shorter result list can shrink the map. Fit to the new dimensions and
+    // avoid overlapping zoom animations while the visitor is still typing.
+    const fitResults = () => map.fitBounds(bounds, {
+      padding: [48, 48],
+      maxZoom: 14,
+      animate: false,
+    });
+    map.invalidateSize();
+    fitResults();
+    map.on("resize", fitResults);
+    return () => {
+      map.off("resize", fitResults);
+    };
+  }, [markers, currentLocation, fitToMarkers]);
 
   // Selection toggles a class and raises the pin. A clustered (hidden) marker
   // has no element yet, so guard for null.

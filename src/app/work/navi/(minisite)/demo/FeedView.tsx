@@ -1,16 +1,18 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
+import { useReturnedCard } from "@/components/navi/demo/use-returned-card";
+import { PAGE_SIZE, listingNavigation, readVisibleCount, readSelection, type SortKey } from "@/components/navi/demo/result-links";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Button, SearchInput } from "@/components/navi/ui";
 import { ExperienceCard } from "@/components/navi/demo/ExperienceCard";
 import { CategoryIcon } from "@/components/navi/demo/CategoryIcon";
 import { FiltersSlideOver } from "@/components/navi/demo/FiltersSlideOver";
 import { DEFAULT_FILTERS, activeCount, type Filters } from "@/components/navi/demo/filters";
+import { experienceMatcher } from "@/lib/navi/experience-search";
 import type { ExperienceSummary } from "@/lib/navi/experience-summary";
 import { motionSafeScrollBehavior } from "@/lib/navi/motion";
 
-type SortKey = "recommended" | "rating" | "price-asc" | "price-desc";
-const PAGE_SIZE = 12;
 
 const PRICE_TEST: Record<Filters["price"], (p: number) => boolean> = {
   any: () => true,
@@ -57,12 +59,11 @@ export function FeedView({
   experiences: ExperienceSummary[];
   categories: string[];
 }) {
-  const [query, setQuery] = useState("");
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
-  const [sort, setSort] = useState<SortKey>("recommended");
-  const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
+  const params = useSearchParams();
+  useReturnedCard(params?.get("at"));
+  const [query, setQuery] = useState(params?.get("q") ?? "");
   const [slideOverOpen, setSlideOverOpen] = useState(false);
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [visibleCount, setVisibleCount] = useState(() => readVisibleCount(params, experiences.length));
 
   const allLanguages = useMemo(
     () => Array.from(new Set(experiences.map((e) => e.language))).sort(),
@@ -74,9 +75,14 @@ export function FeedView({
     [experiences],
   );
 
+  const [initial] = useState(() => readSelection(params, categories, allLanguages, allNeighborhoods));
+  const [activeCategory, setActiveCategory] = useState(initial.activeCategory);
+  const [sort, setSort] = useState<SortKey>(initial.sort);
+  const [filters, setFilters] = useState<Filters>(initial.filters);
+
+  const matchesQuery = useMemo(() => experienceMatcher(query), [query]);
   const applyFilters = useCallback(
     (list: ExperienceSummary[], f: Filters) => {
-      const q = query.toLowerCase();
       const inPrice = PRICE_TEST[f.price];
       return list.filter((e) => {
         if (activeCategory && e.category !== activeCategory) return false;
@@ -87,12 +93,10 @@ export function FeedView({
         if (f.neighborhoods.length > 0 && !f.neighborhoods.includes(e.neighborhood)) {
           return false;
         }
-        const haystack = `${e.title} ${e.neighborhood}`;
-        if (q && !haystack.toLowerCase().includes(q)) return false;
-        return true;
+        return matchesQuery(e);
       });
     },
-    [query, activeCategory],
+    [matchesQuery, activeCategory],
   );
 
   const filtered = useMemo(() => {
@@ -106,7 +110,7 @@ export function FeedView({
   const hasFilters =
     activeCategory !== null ||
     activeCount(filters) > 0 ||
-    query !== "" ||
+    query.trim() !== "" ||
     sort !== "recommended";
 
   const clearFilters = () => {
@@ -158,7 +162,7 @@ export function FeedView({
   return (
     <div className="nv-feed">
       <header className="nv-feed-head">
-        <h1>Find your next neighborhood-led experience</h1>
+        <h1>Things to do in NYC</h1>
         <SearchInput
           label="Search experiences"
           value={query}
@@ -265,19 +269,19 @@ export function FeedView({
               </span>
             )}
           </button>
-          {hasFilters && (
-            <button type="button" className="nv-feed-clear" onClick={clearFilters}>
-              Clear filters
-            </button>
-          )}
         </div>
       </div>
 
-      <p className="nv-feed-count" role="status">
-        Showing {Math.min(visibleCount, filtered.length)} of {filtered.length}{" "}
-        {filtered.length === 1 ? "experience" : "experiences"}
-        {activeCategory ? ` in ${activeCategory}` : ""}
-      </p>
+      <div className="nv-feed-summary">
+        <p className="nv-feed-count" role="status">
+          {filtered.length > PAGE_SIZE && `Showing ${Math.min(visibleCount, filtered.length)} of `}
+          {filtered.length} {filtered.length === 1 ? "experience" : "experiences"}
+          {activeCategory ? ` in ${activeCategory}` : ""}
+        </p>
+        {hasFilters && filtered.length > 0 && (
+          <button type="button" className="nv-feed-clear" onClick={clearFilters}>Clear filters</button>
+        )}
+      </div>
 
       {filtered.length === 0 ? (
         <p className="nv-feed-empty">
@@ -289,10 +293,10 @@ export function FeedView({
       ) : (
         <ul className="nv-feed-grid">
           {filtered.slice(0, visibleCount).map((e, i) => (
-            <li key={e.slug} style={{ "--i": i } as CSSProperties}>
+            <li key={e.slug} id={`search-result-${e.slug}`} style={{ "--i": i } as CSSProperties}>
               <ExperienceCard
                 experience={e}
-                href={`/work/navi/demo/experience/${e.slug}`}
+                {...listingNavigation(e.slug, query, visibleCount, { activeCategory, sort, filters })}
                 headingLevel={2}
                 preload={i === 0}
               />

@@ -154,11 +154,19 @@ describe("Navi case-study structure", () => {
     );
 
     expect(headings).toEqual([
-      { id: "nv-heatmap", title: "The first prototype: a Manhattan heatmap" },
-      { id: "nv-research", title: "Platform audits and resident research" },
-      { id: "nv-system", title: "Rebuilding Navi as a working system" },
-      { id: "nv-screens", title: "A working booking flow" },
+      { id: "nv-heatmap", title: "Our first prototype" },
+      { id: "nv-research", title: "What travel platforms already offered" },
+      { id: "nv-system", title: "What classmates noticed" },
+      { id: "nv-screens", title: "From Figma to a working reservation" },
     ]);
+  });
+
+  it("connects the first chapter to the working sample before the heatmap", () => {
+    const start = prose.indexOf('href="/work/navi/demo/search?q=cooking+in+Astoria"');
+    expect(start).toBeGreaterThan(prose.indexOf("The Manhattan heatmap was our first idea"));
+    expect(start).toBeLessThan(prose.indexOf("<HeatmapExplorer"));
+    expect(prose).toContain("sample confirmation without being charged");
+    expect(page).toContain('id="nv-scope"');
   });
 
   it("keeps each evidence section labelled by its own H3", () => {
@@ -206,7 +214,7 @@ describe("Navi case-study structure", () => {
     expect(prose).toContain("internal planning artifacts");
     expect(prose).toContain("with no engineering handoff");
     expect(prose).toContain("Cost, location, and event type were non-negotiable");
-    expect(prose).toContain("Going Fast reflected remaining availability");
+    expect(prose).toContain("“Going Fast” reflected remaining availability");
     expect(prose).not.toContain(
       "A Manhattan heatmap turned the routing premise into an exploratory artifact.",
     );
@@ -222,21 +230,17 @@ describe("Navi case-study structure", () => {
     expect(prose).not.toContain(
       "The current demo makes the interaction model clickable.",
     );
-    expect(prose).toContain("The browser demo supports the individual flow.");
+    expect(prose).toContain("Individual reservations");
     expect(page).toContain("I could see NYC Tourism as a future partner");
-    expect(
-      page.indexOf("I could see NYC Tourism as a future partner"),
-    ).toBeLessThan(
-      page.indexOf("The browser demo supports the individual flow"),
-    );
+    expect(prose).toMatch(/still need to test the React demo with visitors and local hosts/i);
+    expect(prose).toMatch(/I’d ask someone to find a cooking class in Astoria without naming the bakery/);
     expect(prose).not.toContain("The portfolio rebuild makes the concept easier to inspect");
     expect(prose).not.toContain("The graduate-studio concept did not ship");
     expect(prose).toContain("Working now");
     expect(prose).toContain("Next research");
     expect(prose).toContain("Deeper Learn pages");
     expect(prose).toContain("Local host and business onboarding");
-    expect(prose).toMatch(/Group booking.{0,100}future opportunity/);
-    expect(prose).toContain("not wired into this demo");
+    expect(prose.indexOf("Group reservations")).toBeGreaterThan(prose.indexOf("Next research"));
     expect(prose).not.toContain("Current rebuild");
     expect(prose).toContain('href="/work/navi/demo"');
     expect(prose).toContain('href="/work/navi/system"');

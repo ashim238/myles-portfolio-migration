@@ -20,7 +20,7 @@ describe("Navi chapter chronology", () => {
       { id: "nv-outcome", stage: "Validate" },
     ]);
     expect(pageSource).toContain("const chapters = CASE_STUDY_CHAPTERS.navi;");
-    expect(pageSource).toMatch(/<ProjectToc\s+sections=\{chapters\}\s*\/>/);
+    expect(pageSource).toMatch(/<ProjectToc\s+sections=\{chapters\}\s+readingEndId="nv-scope"\s+trackHeadingOffset\s*\/>/);
     expect(
       Array.from(
         pageSource.matchAll(

@@ -15,6 +15,13 @@ describe("ExperienceCard", () => {
     expect(screen.getByText(e.impactPhrase)).toBeInTheDocument();
   });
 
+  it("shows a category tag, duration, group size and a separate price for browsing", () => {
+    render(<ExperienceCard experience={{ ...e, price: 0 }} href="#" />);
+    expect(screen.getByText(e.category)).toHaveClass("nv-tag");
+    expect(screen.getByText(`${e.duration} · ${e.groupSize}`)).toBeInTheDocument();
+    expect(screen.getByText("Free")).toHaveClass("nv-exp-card-price");
+  });
+
   it("the cover image has descriptive alt text", () => {
     render(<ExperienceCard experience={e} href="#" />);
     const img = screen.getByRole("img");

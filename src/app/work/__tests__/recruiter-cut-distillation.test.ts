@@ -54,7 +54,7 @@ const routes: RouteContract[] = [
   {
     route: "navi",
     opening: {
-      role: "UI/UX Designer",
+      role: "UI/UX designer. I built the team’s design system.",
       goal:
         "Help visitors find and book experiences with local businesses in NYC.",
       outcome:
@@ -63,11 +63,7 @@ const routes: RouteContract[] = [
     recruiter: {
       timeline: "January 2025 – June 2025",
       tools: "Figma, FigJam, React, TypeScript",
-      moves: [
-        "Tested: Other design students reviewed the homepage and search. We aligned card heights and cut copy and tags.",
-        "Untested: The semester ended before Learn, Plan, Go or booking could be tested.",
-        "Current demo: Plan's full cost breakdown and Go's routing are not built.",
-      ],
+      moves: [],
     },
   },
   {

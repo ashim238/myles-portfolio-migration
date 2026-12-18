@@ -20,6 +20,7 @@ describe("NaviDemoEmbed", () => {
     render(<NaviDemoEmbed />);
 
     const iframe = screen.getByTitle("Navi interactive demo");
+    expect(iframe).toHaveAttribute("src", "/work/navi/demo/search?q=cooking+in+Astoria");
     expect(iframe).toHaveAttribute("tabindex", "-1");
     expect(iframe).toHaveAttribute("aria-hidden", "true");
     expect(screen.getByRole("status")).toHaveTextContent(
@@ -44,6 +45,7 @@ describe("NaviDemoEmbed", () => {
     const link = screen.getByRole("link", {
       name: /open full demo in a new tab/i,
     });
+    expect(link).toHaveAttribute("href", "/work/navi/demo/search?q=cooking+in+Astoria");
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener noreferrer");
   });

@@ -72,6 +72,31 @@ describe("Feed page", () => {
     expect(after).toBeLessThan(before);
   });
 
+  it("finds the example search, combines the query with filters and clears them together", async () => {
+    const user = userEvent.setup();
+    render(<FeedPage />);
+    const box = screen.getByRole("searchbox");
+    await user.type(box, "cooking in Bed-Stuy");
+    expect(screen.getAllByRole("link")).toHaveLength(1);
+    expect(screen.getByRole("link", { name: /Bed-Stuy Soul Food Cooking Class/ })).toBeVisible();
+
+    await user.clear(box);
+    await user.type(box, "cooking");
+    expect(screen.getAllByRole("link")).toHaveLength(2);
+    await user.click(screen.getByRole("button", { name: "Filters" }));
+    await user.click(screen.getByRole("button", { name: "Astoria" }));
+    await user.click(screen.getByRole("button", { name: "Show 1 experience (1 filter)" }));
+    expect(screen.getByRole("link", { name: /Greek Pastry Baking Class/ })).toBeVisible();
+    expect(screen.getAllByRole("link")).toHaveLength(1);
+
+    await user.click(screen.getByRole("button", { name: "Food tours" }));
+    expect(screen.queryByRole("link")).toBeNull();
+    await user.click(screen.getAllByRole("button", { name: "Clear filters" })[0]);
+    expect(box).toHaveValue("");
+    expect(screen.getByRole("button", { name: "All" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getAllByRole("link")).toHaveLength(12);
+  });
+
   it("filters by category button", async () => {
     render(<FeedPage />);
     const before = screen.getAllByRole("link").length;

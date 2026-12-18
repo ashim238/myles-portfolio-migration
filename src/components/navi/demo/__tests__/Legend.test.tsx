@@ -7,6 +7,6 @@ describe("Legend", () => {
     render(<Legend />);
     expect(screen.getByRole("group", { name: /legend/i })).toBeInTheDocument();
     expect(screen.getByText(/price per person/i)).toBeInTheDocument();
-    expect(screen.getByText(/current location/i)).toBeInTheDocument();
+    expect(screen.getByText(/sample location/i)).toBeInTheDocument();
   });
 });

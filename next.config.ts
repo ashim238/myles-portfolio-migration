@@ -9,7 +9,7 @@ const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${developmentEvalSource}${impeccableLiveDevSource} https://cdnjs.cloudflare.com https://open.spotify.com https://embed-cdn.spotifycdn.com`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://cdn.prod.website-files.com https://placehold.co https://*.basemaps.cartocdn.com https://*.spotifycdn.com https://i.scdn.co",
+  "img-src 'self' data: blob: https://cdn.prod.website-files.com https://placehold.co https://tile.openstreetmap.org https://*.spotifycdn.com https://i.scdn.co",
   "font-src 'self' data:",
   `connect-src 'self'${impeccableLiveDevSource} https://open.spotify.com`,
   "media-src 'self' blob:",

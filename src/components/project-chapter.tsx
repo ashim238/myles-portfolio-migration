@@ -17,6 +17,7 @@ type ProjectChapterProps = {
   index: number;
   total: number;
   variant: ProjectChapterVariant;
+  showSummary?: boolean;
   children: ReactNode;
 };
 
@@ -46,6 +47,7 @@ export function ProjectChapter({
   index,
   total,
   variant,
+  showSummary = true,
   children,
 }: ProjectChapterProps) {
   const evidence = findChapterEvidence(variant, entry.id);
@@ -54,7 +56,8 @@ export function ProjectChapter({
     ? FEATURED_EVIDENCE_PLACEMENTS.get(evidence.dominantProof.id)
     : undefined;
   const showEvidenceSummary = Boolean(
-    evidence &&
+    showSummary &&
+      evidence &&
       summaryAfterChildIndex !== undefined &&
       summaryAfterChildIndex >= 0 &&
       summaryAfterChildIndex < chapterChildren.length,

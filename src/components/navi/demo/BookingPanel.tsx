@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { Button, ImpactSignal } from "@/components/navi/ui";
 import { formatLongDate } from "@/lib/navi/calendar";
 import type { BookingDate } from "@/lib/navi/demo-data";
@@ -57,6 +58,18 @@ export function BookingPanel({
   contacted: boolean;
   onContactOrganizer: () => void;
 }) {
+  const receipt = useRef<HTMLParagraphElement>(null);
+  const selectedPreset = useRef<HTMLInputElement>(null);
+  const datePicker = useRef<HTMLButtonElement>(null);
+  const submittedHere = useRef(false);
+
+  // The sidebar and sheet share state. Only the form that submitted should
+  // move focus when its Reserve button becomes inert.
+  useEffect(() => {
+    if (reserved && submittedHere.current) receipt.current?.focus();
+    submittedHere.current = false;
+  }, [reserved]);
+
   return (
     <>
       <p className="nv-booking-price">{priceFrom === 0 ? "Free" : `From $${priceFrom}`}</p>
@@ -78,6 +91,7 @@ export function BookingPanel({
                 type="radio"
                 name={`${idPrefix}-booking-date`}
                 className="nv-sr-only"
+                ref={isActive ? selectedPreset : null}
                 checked={isActive}
                 aria-label={`${d.date} at ${d.time}`}
                 onChange={() => onPickPreset(d)}
@@ -93,6 +107,7 @@ export function BookingPanel({
           Or pick another date
         </span>
         <button
+          ref={datePicker}
           type="button"
           className={`nv-booking-pick-trigger${customActive ? " is-set" : ""}`}
           aria-haspopup="dialog"
@@ -125,7 +140,13 @@ export function BookingPanel({
       )}
       <div className={`nv-booking-state${reserved ? " is-reserved" : ""}`}>
         <div className="nv-booking-state-reserve" inert={reserved}>
-          <Button variant="primary" onClick={onReserveNow}>
+          <Button
+            variant="primary"
+            onClick={() => {
+              submittedHere.current = true;
+              onReserveNow();
+            }}
+          >
             Reserve now
           </Button>
           {priceFrom > 0 && (
@@ -133,7 +154,7 @@ export function BookingPanel({
           )}
         </div>
         <div className="nv-booking-state-confirmed" inert={!reserved}>
-          <p className="nv-booking-confirm" role="status">
+          <p ref={receipt} className="nv-booking-confirm" role="status" tabIndex={-1}>
             {reserved && (
               <>
                 <svg
@@ -156,7 +177,13 @@ export function BookingPanel({
               </>
             )}
           </p>
-          <Button variant="transparent" onClick={onChangeReservation}>
+          <Button
+            variant="transparent"
+            onClick={() => {
+              onChangeReservation();
+              (selectedPreset.current ?? datePicker.current)?.focus();
+            }}
+          >
             Change reservation
           </Button>
         </div>

@@ -58,6 +58,18 @@ describe("ProjectChapter", () => {
     expect(screen.queryByText(/Evidence state:/)).not.toBeInTheDocument();
   });
 
+  it("keeps the evidence metadata without a redundant summary when the body covers it", () => {
+    const { container } = render(
+      <ProjectChapter entry={entry} index={3} total={5} variant="navi" showSummary={false}>
+        <p>Journey map evidence and limitations</p>
+      </ProjectChapter>,
+    );
+    const chapter = screen.getByRole("region", { name: entry.title });
+    expect(chapter).toHaveAttribute("data-dominant-proof", "navi-research-artifacts");
+    expect(chapter).not.toHaveAttribute("aria-describedby");
+    expect(container.querySelector(".reader-evidence-summary")).toBeNull();
+  });
+
   it("keeps interpretation and its boundary after a featured Navi proof", () => {
     const { container } = render(
       <ProjectChapter entry={entry} index={3} total={5} variant="navi">

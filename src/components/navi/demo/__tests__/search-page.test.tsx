@@ -76,6 +76,23 @@ describe("Search page", () => {
     ).toBeInTheDocument();
   });
 
+  it("keeps a category and neighborhood search in sync with the map pins", async () => {
+    const user = userEvent.setup();
+    render(<SearchPage />);
+    const box = screen.getByRole("searchbox");
+    await user.type(box, "cooking in Astoria");
+    expect(screen.getByRole("heading", { name: "1 nearby experience" })).toBeVisible();
+    expect(screen.getByRole("link", { name: /Greek Pastry Baking Class/ })).toBeVisible();
+    expect(mapProbe.props.at(-1)?.markers).toEqual([expect.objectContaining({ id: "astoria-greek-baking" })]);
+
+    await user.clear(box);
+    await user.type(box, "cooking in Chelsea");
+    expect(screen.getByRole("status")).toHaveTextContent("No matches");
+    expect(mapProbe.props.at(-1)?.markers).toEqual([]);
+    await user.clear(box);
+    expect(mapProbe.props.at(-1)?.markers).toHaveLength(12);
+  });
+
   it("renders the map and the legend", () => {
     render(<SearchPage />);
     expect(screen.getByRole("region", { name: /map/i })).toBeInTheDocument();

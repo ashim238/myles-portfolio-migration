@@ -114,17 +114,15 @@ describe("Navi evidence claims", () => {
     const projectPage = readSource("src/app/work/navi/page.tsx");
     const projectProse = projectPage.replace(/\s+/g, " ");
 
-    expect(projectProse).toMatch(
-      /regenerative.{0,120}participatory and contributive/i,
-    );
-    expect(projectProse).toMatch(
-      /visitors, local businesses and artisans, and longtime residents/i,
-    );
+    expect(projectProse).toMatch(/regenerative tourism.{0,80}visitors.{0,80}local businesses, artisans and longtime residents/i);
     expect(projectProse).toMatch(/many college-aged/i);
     expect(projectProse).toMatch(/rising costs/i);
     expect(projectProse).toMatch(/local-business displacement/i);
     expect(projectProse).toMatch(/repeat visitor relationships/i);
-    expect(projectProse).toMatch(/outside traditional social platforms/i);
+    expect(projectProse).toMatch(/13 of 14 chose social media.{0,60}nine chose recommendations from friends/i);
+    expect(projectProse).toMatch(/People could pick both/);
+    expect(projectProse).toMatch(/outside of social media and getting people to come back/i);
+    expect(projectProse).toMatch(/paired neighborhood and activity in search/i);
     expect(projectProse).toMatch(/regenerative work already happening/i);
     expect(projectProse).toMatch(
       /Survey responses.{0,120}rising costs.{0,120}local-business\s+displacement/i,
@@ -143,7 +141,7 @@ describe("Navi evidence claims", () => {
 
     expect(projectProse).toMatch(/digital nomads, ethical travelers/i);
     expect(projectProse).toMatch(/early audience hypotheses/i);
-    expect(projectProse).toMatch(/not validated market segments/i);
+    expect(projectProse).toMatch(/hadn’t validated those groups/i);
     expect(projectProse).toMatch(/didn&apos;t have engineering resources or a budget/i);
     expect(projectProse).toMatch(/project stayed in Figma/i);
   });
@@ -190,8 +188,8 @@ describe("Navi evidence claims", () => {
 
     expect(projectPage).toMatch(/grouped responses into three archetypes/i);
     expect(projectPage).toMatch(/internal\s+planning\s+artifacts/i);
-    expect(projectPage).toMatch(/group booking.{0,100}future opportunity/i);
-    expect(projectPage).toMatch(/not wired into this demo/i);
+    expect(projectPage).toMatch(/Next research[\s\S]{0,200}Group reservations/);
+    expect(projectPage).not.toMatch(/Working now[\s\S]*?Group reservations[\s\S]*?Next research/);
     expect(projectPage).not.toMatch(/three personas/i);
     expect(projectPage).not.toContain("Those flows are present in the rebuild");
     expect(projectPage).toContain("Deeper Learn pages");
@@ -300,11 +298,11 @@ describe("Navi evidence claims", () => {
       " ",
     );
 
-    expect(projectPage).toMatch(/design students tested the homepage and search/i);
+    expect(projectPage).toMatch(/design students reviewed the homepage and search in Figma/i);
     expect(projectPage).toMatch(/other design students/i);
-    expect(projectPage).toMatch(/matched heights/i);
+    expect(projectPage).toMatch(/matched card heights/i);
     expect(projectPage).toMatch(/cut tags and copy/i);
-    expect(projectPage).toMatch(/semester ended.{0,180}didn&apos;t.{0,80}test/i);
+    expect(projectPage).toMatch(/semester ended before we could test Learn, Plan, Go or booking/i);
     expect(projectPage).toMatch(/Cost, location, and event type.{0,80}non-negotiable/i);
     expect(projectPage).toMatch(/Time-sensitive statuses.{0,80}first/i);
     expect(projectPage).toMatch(/Going Fast.{0,120}remaining availability/i);
@@ -320,7 +318,7 @@ describe("Navi evidence claims", () => {
 
     expect(projectPage).toMatch(/created the design system from head to toe/i);
     expect(projectPage).toMatch(/teammate.{0,100}original information architecture/i);
-    expect(projectPage).toMatch(/experience with design tools.{0,120}schedules/i);
+    expect(projectPage).toMatch(/different schedules.{0,80}experience with design tools/i);
     expect(projectPage).toMatch(
       /design system.{0,180}resident and business-owner insights/i,
     );
@@ -341,19 +339,11 @@ describe("Navi evidence claims", () => {
     );
   });
 
-  it("keeps the testing context in Myles's sentence shape", () => {
-    const projectProse = readSource("src/app/work/navi/page.tsx").replace(
-      /\s+/g,
-      " ",
-    );
-
-    expect(projectProse).toContain(
-      "The homepage was sort of a first pass at whether the system held up.",
-    );
-    expect(projectProse).toMatch(
-      /Other design students tested the homepage and search, so it makes sense that feedback centered on layout\./,
-    );
-    expect(projectProse).not.toContain("The homepage tested the system first.");
+  it("distinguishes classmates’ design critique from future user testing", () => {
+    const prose = readSource("src/app/work/navi/page.tsx").replace(/\s+/g, " ");
+    expect(prose).toMatch(/reviewed the homepage and search in Figma.{0,65}layout feedback/);
+    expect(prose).toMatch(/still need to test the React demo with visitors and local hosts/);
+    expect(prose).not.toMatch(/visitors (tested|validated) the booking flow/i);
   });
 
   it("keeps the teamwork constraint and V1 judgment in first person", () => {
@@ -362,7 +352,7 @@ describe("Navi evidence claims", () => {
       " ",
     );
 
-    expect(projectProse).toContain("The team had trouble working together.");
+    expect(projectProse).toContain("We had trouble coordinating");
     expect(projectProse).toContain(
       "I had plans for group event coordination, but I was comfortable with that as a V1.",
     );

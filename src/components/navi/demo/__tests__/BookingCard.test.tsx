@@ -37,6 +37,21 @@ describe("BookingCard", () => {
     expect(reservationStatus).toHaveTextContent(/reserved for/i);
   });
 
+  it("moves keyboard focus to the receipt and back to the selected date", async () => {
+    const user = userEvent.setup();
+    render(<BookingCard priceFrom={48} dates={dates} onReserve={() => {}} />);
+    const choice = screen.getAllByRole("radio")[1];
+    await user.click(choice);
+    screen.getByRole("button", { name: "Reserve now" }).focus();
+    await user.keyboard("{Enter}");
+    expect(screen.getByRole("status")).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole("button", { name: "Change reservation" })).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(choice).toHaveFocus();
+    expect(choice).toBeChecked();
+  });
+
   it("labels the preset dates as the next available slots", () => {
     // A first-timer can read the presets as examples rather than bookable
     // dates. A visible group label names them as the next available slots.

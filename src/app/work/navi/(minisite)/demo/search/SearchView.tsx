@@ -1,33 +1,35 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
+import { useReturnedCard } from "@/components/navi/demo/use-returned-card";
+import { PAGE_SIZE, listingNavigation, readVisibleCount } from "@/components/navi/demo/result-links";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { Button, SearchInput } from "@/components/navi/ui";
 import { ResultCard } from "@/components/navi/demo/ResultCard";
 import { Map } from "@/components/navi/demo/Map";
 import { Legend } from "@/components/navi/demo/Legend";
+import { experienceMatcher } from "@/lib/navi/experience-search";
 import type { ExperienceSummary } from "@/lib/navi/experience-summary";
 import { motionSafeScrollBehavior } from "@/lib/navi/motion";
 
-const PAGE_SIZE = 12;
 const SEARCH_CENTER: [number, number] = [40.68, -73.95];
 
 export function SearchView({ experiences }: { experiences: ExperienceSummary[] }) {
-  const [query, setQuery] = useState("");
+  const params = useSearchParams();
+  useReturnedCard(params?.get("at"));
+  const [query, setQuery] = useState(params?.get("q") ?? "");
   const [hovered, setHovered] = useState<string | undefined>(undefined);
   // `picked` is the sticky selection from a pin click. It persists until the
   // next click (or hover) so the user still sees which card the pin maps to
   // after the scroll lands. Hover wins while pointing, otherwise picked stays.
   const [picked, setPicked] = useState<string | undefined>(undefined);
   const pulseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [visibleCount, setVisibleCount] = useState(() => readVisibleCount(params, experiences.length));
 
-  const results = useMemo(() => {
-    const q = query.toLowerCase();
-    if (!q) return experiences;
-    return experiences.filter((e) =>
-      `${e.title} ${e.neighborhood}`.toLowerCase().includes(q),
-    );
-  }, [query, experiences]);
+  const results = useMemo(
+    () => experiences.filter(experienceMatcher(query)),
+    [experiences, query],
+  );
 
   const visibleResults = useMemo(
     () => results.slice(0, visibleCount),
@@ -66,16 +68,18 @@ export function SearchView({ experiences }: { experiences: ExperienceSummary[] }
             id="nv-search-results-title"
             className="nv-search-count"
           >
-            {results.length} nearby experiences
+            {results.length} nearby {results.length === 1 ? "experience" : "experiences"}
           </h1>
           <SearchInput
             label="Search experiences"
             value={query}
             onChange={(value) => {
               setQuery(value);
+              setPicked(undefined);
+              setHovered(undefined);
               setVisibleCount(PAGE_SIZE);
             }}
-            placeholder="Search"
+            placeholder="e.g. cooking in Bed-Stuy"
           />
         </header>
         {results.length === 0 ? (
@@ -84,15 +88,15 @@ export function SearchView({ experiences }: { experiences: ExperienceSummary[] }
           </p>
         ) : (
           <>
-            <p className="nv-search-visible-count" role="status">
-              Showing {Math.min(visibleCount, results.length)} of {results.length} results
+            <p className={results.length <= PAGE_SIZE ? "nv-sr-only" : "nv-search-visible-count"} role="status">
+              Showing {Math.min(visibleCount, results.length)} of {results.length} {results.length === 1 ? "result" : "results"}
             </p>
             <ul className="nv-search-results">
               {visibleResults.map((e) => (
                 <li key={e.slug} id={`search-result-${e.slug}`} className="nv-search-result">
                   <ResultCard
                     experience={e}
-                    href={`/work/navi/demo/experience/${e.slug}`}
+                    {...listingNavigation(e.slug, query, visibleCount)}
                     onHover={setHovered}
                     headingLevel={2}
                   />
