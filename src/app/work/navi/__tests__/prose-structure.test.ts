@@ -210,7 +210,8 @@ describe("Navi case-study structure", () => {
 
   it("lets the heatmap and research board carry their details without losing boundaries", () => {
     expect(prose).toContain("Our first idea was a heatmap of Manhattan");
-    expect(prose).toContain("didn’t have live data on where tourists were going");
+    expect(prose).toContain("we chose which neighborhoods to highlight in Figma");
+    expect(prose).toContain("A lot of times, the next stop is just a few blocks or a train ride away");
     expect(prose).toContain("trips I’d mapped out");
     expect(prose).toContain("our studio project stayed in Figma");
     expect(prose).toContain("activity, location, and price still mattered most to me");
@@ -234,6 +235,8 @@ describe("Navi case-study structure", () => {
     expect(page).toContain("A possible partnership with NYC Tourism");
     expect(prose).toMatch(/still need to test the React demo with visitors and local hosts/i);
     expect(prose).toMatch(/I’d ask someone to find a cooking class in Astoria without naming the bakery/);
+    expect(prose).toContain("I’d ask who’s teaching it and what they expect to pay");
+    expect(prose).toContain("I’d show someone else both results for “cooking” and ask which class they’d pick and why");
     expect(prose).not.toContain("The portfolio rebuild makes the concept easier to inspect");
     expect(prose).not.toContain("The graduate-studio concept did not ship");
     expect(prose).toContain("Working now");

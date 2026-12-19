@@ -392,8 +392,12 @@ export function ProjectToc({ sections, readingEndId, trackHeadingOffset = false 
   useEffect(() => {
     const hash = window.location.hash;
     const id = chapterIdForHash(sections, hash);
-    if (!sections.some(section => section.id === id) ||
-        tocRef.current?.dataset.tocReady !== "true") return;
+    if (!id || tocRef.current?.dataset.tocReady !== "true") return;
+    // A return link keeps native fragment focus. Position its example as a
+    // whole so the reader can still see the context above the link.
+    const anchor = document.getElementById(id);
+    const context = anchor?.closest<HTMLElement>("[data-reader-return-context]");
+    if (!anchor || (!context && !sections.some(section => section.id === id))) return;
     let interrupted = false;
     const stop = () => { interrupted = true; };
     const inputs = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
@@ -401,11 +405,14 @@ export function ProjectToc({ sections, readingEndId, trackHeadingOffset = false 
     let frame = requestAnimationFrame(() => {
       frame = requestAnimationFrame(() => {
         if (interrupted || window.location.hash !== hash) return;
-        const target = document.getElementById(id);
-        if (!target) return;
+        const target = context ?? anchor;
+        if (!target.isConnected) return;
         const offset = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+        const top = target.getBoundingClientRect().top - offset;
+        // On a short screen or at large text sizes, prioritize the link.
+        const linkBottom = context ? anchor.getBoundingClientRect().bottom - window.innerHeight + 16 : top;
         window.scrollTo({
-          top: window.scrollY + target.getBoundingClientRect().top - offset,
+          top: window.scrollY + Math.max(top, linkBottom),
           behavior: "instant",
         });
       });

@@ -7,6 +7,10 @@ function matches(query: string) {
 }
 
 describe("Navi experience search", () => {
+  it("offers both classes for the proposed discovery task without assuming an order", () => {
+    expect(matches("cooking").sort()).toEqual(["astoria-greek-baking", "bedstuy-soul-food-cooking"]);
+  });
+
   it.each(["cooking in Bed-Stuy", "BED STUY cooking", "Bedstuy cooking", "cooking in Bedford–Stuyvesant"])(
     "matches the cooking class for %s", query => {
       expect(matches(query)).toEqual(["bedstuy-soul-food-cooking"]);

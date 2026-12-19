@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import Link from "next/link";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ProjectToc } from "@/components/project-toc";
@@ -262,6 +263,36 @@ describe("ProjectToc", () => {
     frames.shift()?.(16);
     if (interrupted) expect(scroll).not.toHaveBeenCalled();
     else expect(scroll).toHaveBeenCalledWith({ top: window.scrollY - 141, behavior: "instant" });
+    unmount();
+    window.history.replaceState({}, "", "/");
+  });
+
+  it.each([
+    { height: 640, top: 156 },
+    { height: 360, top: 236 },
+  ])("keeps a return link focused and its example in view at $height px", ({ height, top }) => {
+    vi.stubGlobal("IntersectionObserver", MockIntersectionObserver);
+    vi.stubGlobal("ResizeObserver", MockResizeObserver);
+    vi.stubGlobal("innerHeight", height);
+    const frames: FrameRequestCallback[] = [];
+    vi.spyOn(window, "requestAnimationFrame").mockImplementation(callback => frames.push(callback));
+    const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    window.history.replaceState({}, "", "#nv-booking");
+    const { unmount } = render(<main className="project-page">
+      <ProjectToc sections={[{ title: "Frame", id: "frame" }]} />
+      <h2 id="frame">Frame</h2>
+      <div data-reader-return-context style={{ scrollMarginTop: 144 }}>
+        <Link id="nv-booking" href="/work/navi/demo/search">See results</Link>
+      </div>
+    </main>);
+    const link = screen.getByRole("link", { name: "See results" });
+    link.focus();
+    vi.spyOn(link.parentElement!, "getBoundingClientRect").mockReturnValue(mockRect(300, 600));
+    vi.spyOn(link, "getBoundingClientRect").mockReturnValue(mockRect(536, 580));
+    frames.shift()?.(0);
+    frames.shift()?.(16);
+    expect(scroll).toHaveBeenCalledWith({ top, behavior: "instant" });
+    expect(link).toHaveFocus();
     unmount();
     window.history.replaceState({}, "", "/");
   });

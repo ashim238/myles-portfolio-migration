@@ -58,9 +58,10 @@ describe("Navi evidence claims", () => {
     expect(projectPage).not.toMatch(/residents[\s\S]{0,100}absorb the side effects/i);
     const intro = projectPage.split("<HeatmapExplorer />")[0].replace(/\s+/g, " ");
     expect(intro).toMatch(/first idea was a heatmap of Manhattan/i);
-    expect(intro).toMatch(/point you somewhere less crowded/i);
-    expect(intro).toMatch(/didn’t have live data on where tourists were going/i);
-    expect(intro).toMatch(/we chose which neighborhoods to highlight/i);
+    expect(intro).toMatch(/wanted the heatmap to show.{0,50}where the crowds were in real time/i);
+    expect(intro).toMatch(/find somewhere quieter/i);
+    expect(intro).toMatch(/couldn’t build live updates/i);
+    expect(intro).toMatch(/we chose which neighborhoods to highlight in Figma/i);
     expect(projectPage).toContain("<HeatmapExplorer />");
   });
 
@@ -259,15 +260,13 @@ describe("Navi evidence claims", () => {
 
     expect(projectPage).toMatch(/Learn.{0,200}neighborhood, the ride, and the host/i);
     expect(projectPage).toMatch(/Learn.{0,260}fish out of water/i);
-    expect(projectPage).toMatch(
-      /Plan.{0,220}what to bring.{0,120}how the business breaks down the price/i,
-    );
-    expect(projectPage).toMatch(
-      /Go.{0,180}walking and transit directions.{0,120}from wherever you were/i,
-    );
-    expect(projectPage).toMatch(
-      /booking with the host was separate/i,
-    );
+    const guide = projectPage.split('<figure className="nv-field-guide"')[1].split("</figure>")[0];
+    expect(guide).toMatch(/Plan.{0,180}sample ride, I’d show what to bring/i);
+    expect(guide).toMatch(/how much of your \$48 would go toward tree care/i);
+    expect(guide).toMatch(/Go.{0,180}demo lists ways to get there without a car/i);
+    expect(guide).toMatch(/I pictured walking and transit directions from wherever you were/i);
+    expect(guide).not.toMatch(/booking widget|book with the host/i);
+    expect(projectPage).toMatch(/From Figma to a working reservation.{0,180}booking widget for one person/i);
     expect(projectPage).not.toContain(
       "Go carries a trip into an individual booking.",
     );

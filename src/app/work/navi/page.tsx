@@ -140,7 +140,7 @@ export default async function NaviPage() {
                   Astoria</strong> and come across a bakery you’d never heard of.
                 </p>
               </div>
-              <div className="nv-booking-example">
+              <div className="nv-booking-example" data-reader-return-context>
                 <Image
                   src="/projects/navi-demo/greek-baking-1.jpg"
                   alt="Rolling pin and dough on a floured table"
@@ -160,9 +160,10 @@ export default async function NaviPage() {
               <h3 className="project-evidence-heading" id="nv-heatmap">Our first prototype</h3>
               <div className="project-section-body">
                 <p>
-                  The idea was to point you somewhere less crowded. We didn’t
-                  have live data on where tourists were going, so{" "}
-                  <strong>we chose which neighborhoods to highlight.</strong>
+                  We wanted the heatmap to show <strong>where the crowds were
+                  in real time</strong> so you could find somewhere quieter.
+                  We couldn’t build live updates, so we chose which neighborhoods
+                  to highlight in Figma.
                 </p>
               </div>
               <HeatmapExplorer />
@@ -173,8 +174,8 @@ export default async function NaviPage() {
             <section className="project-section nv-section nv-section--audit" aria-labelledby="nv-research">
               <div className="project-section-body">
                 <p>
-                  We started by comparing notes as New Yorkers. Sometimes the next
-                  stop is just a few blocks or a train ride away.
+                  We started by comparing notes as New Yorkers. A lot of times,
+                  the next stop is just a few blocks or a train ride away.
                 </p>
                 <p>
                   <strong>I surveyed 14 NYC residents through Google Forms.</strong>{" "}
@@ -239,22 +240,17 @@ export default async function NaviPage() {
                     could help you feel less like a fish out of water.</p>
                   </li>
                   <li><h4>Plan</h4><GuideSample stage="Plan" />
-                    <p>Plan is supposed to help someone, well, plan. I wanted to show
-                    what to bring and how the business breaks down the price.</p>
+                    <p>Plan is supposed to help someone, well, plan. For this
+                    sample ride, I’d show what to bring and how much of your
+                    $48 would go toward tree care.</p>
                   </li>
                   <li><h4>Go</h4><GuideSample stage="Go" />
-                    <p>I pictured walking and transit directions to the park from
-                    wherever you were.</p>
+                    <p>The demo lists ways to get there without a car.
+                    I pictured walking and transit directions from wherever
+                    you were.</p>
                   </li>
                 </ol>
               </figure>
-              <div className="project-section-body">
-                <p>
-                  In Figma, booking with the host was separate. My demo lists
-                  travel options. I haven’t built live directions or the full
-                  cost breakdown yet.
-                </p>
-              </div>
             </div>
           </ProjectChapter>
 
@@ -399,7 +395,8 @@ export default async function NaviPage() {
                 </p>
                 <p>
                   I don’t think we ever settled on how to rank the results.
-                  I’d be curious to see which businesses people find.
+                  I’d show someone else both results for “cooking” and ask
+                  which class they’d pick and why.
                 </p>
               </div>
               <div className="nv-validation-ledger">
