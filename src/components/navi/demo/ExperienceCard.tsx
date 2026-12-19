@@ -13,6 +13,7 @@ export function ExperienceCard({
   experience: e,
   href,
   onNavigate,
+  navigation = "client",
   headingLevel = 3,
   preload = false,
   variant = "feed",
@@ -21,6 +22,7 @@ export function ExperienceCard({
   experience: ExperienceSummary;
   href: string;
   onNavigate?: () => void;
+  navigation?: "client" | "document";
   headingLevel?: 2 | 3;
   preload?: boolean;
   variant?: "feed" | "result";
@@ -28,14 +30,15 @@ export function ExperienceCard({
 }) {
   const prefix = variant === "result" ? "nv-result" : "nv-exp-card";
   const badge = statusBadge(e.tone);
+  const CardLink = navigation === "document" ? "a" : Link;
   const Heading = headingLevel === 2 ? "h2" : "h3";
   const price = e.price === 0 ? "Free" : `$${e.price} per person`;
   const rating = <Rating value={e.rating} reviews={e.reviews} />;
   const impact = <ImpactSignal>{e.impactPhrase}</ImpactSignal>;
   return (
-    <Link
+    <CardLink
       href={href}
-      onNavigate={onNavigate}
+      {...(onNavigate && navigation === "client" ? { onNavigate } : {})}
       className={prefix}
       onMouseEnter={onHover && (() => onHover(e.slug))}
       onMouseLeave={onHover && (() => onHover(undefined))}
@@ -83,6 +86,6 @@ export function ExperienceCard({
           </>
         )}
       </div>
-    </Link>
+    </CardLink>
   );
 }

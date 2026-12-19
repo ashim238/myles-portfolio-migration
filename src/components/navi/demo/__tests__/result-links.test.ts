@@ -11,12 +11,12 @@ describe("Navi return to results", () => {
     const selection = {
       activeCategory: "Cooking",
       sort: "price-asc" as const,
-      filters: { ...DEFAULT_FILTERS, price: "over60" as const, neighborhoods: ["Astoria", "Bed-Stuy"] },
+      filters: { ...DEFAULT_FILTERS, price: "over60" as const, languages: ["English", "Greek"], neighborhoods: ["Astoria", "Bed-Stuy"] },
     };
     const link = resultsLink(params(listingLink("pastry", "cooking in Astoria", selection)));
     expect(link).toMatch(/^\/work\/navi\/demo\?/);
     expect(params(link).get("q")).toBe("cooking in Astoria");
-    expect(readSelection(params(link), ["Cooking"], [], ["Astoria", "Bed-Stuy"])).toEqual(selection);
+    expect(readSelection(params(link), ["Cooking"], ["English", "Greek", "Spanish"], ["Astoria", "Bed-Stuy"])).toEqual(selection);
   });
 
   it.each(["explore", "search"])("saves one return point for both Back paths in %s", (view) => {

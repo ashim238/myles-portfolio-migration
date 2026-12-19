@@ -1,4 +1,4 @@
-import { EXPERIENCES } from "@/lib/navi/demo-data";
+import { EXPERIENCES, type Experience } from "@/lib/navi/demo-data";
 import { slugify } from "@/lib/navi/slug";
 
 export type Host = {
@@ -29,18 +29,14 @@ function pickIn(seed: number, min: number, max: number): number {
   return min + (seed % range);
 }
 
-function deterministicHost(
-  slug: string,
-  name: string,
-  neighborhood: string,
-  experienceTitle: string,
-): Host {
+function deterministicHost({ host: { slug, name, bio }, neighborhood, title }: Experience): Host {
   const seed = hashSeed(slug);
+  const location = title.includes(neighborhood) ? "" : ` in ${neighborhood}`;
   return {
     slug,
     name,
     neighborhood,
-    bio: `${name} hosts ${experienceTitle} in ${neighborhood}.`,
+    bio: bio ?? `${name} hosts ${title}${location}.`,
     yearsHosting: pickIn(seed >>> 3, 2, 9),
     responseRate: pickIn(seed >>> 7, 88, 99),
   };
@@ -50,12 +46,7 @@ export const HOSTS: Record<string, Host> = (() => {
   const map: Record<string, Host> = {};
   for (const e of EXPERIENCES) {
     if (map[e.host.slug]) continue;
-    map[e.host.slug] = deterministicHost(
-      e.host.slug,
-      e.host.name,
-      e.neighborhood,
-      e.title,
-    );
+    map[e.host.slug] = deterministicHost(e);
   }
   return map;
 })();

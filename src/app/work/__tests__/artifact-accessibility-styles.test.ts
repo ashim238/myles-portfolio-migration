@@ -265,11 +265,6 @@ describe("portfolio artifact accessibility styles", () => {
     expect(
       declarationBlock(':root[data-theme="light"] .specimen-status'),
     ).toContain("color: #962f2f");
-    expect(declarationBlock(".nv-trust-label")).toContain("color: #ff9b68");
-    expect(
-      declarationBlock(':root[data-theme="light"] .nv-trust-label'),
-    ).toContain("color: #b04410");
-    expect(declarationBlock(".nv-page .nv-specimen-label")).toContain("color: #281208");
     expect(declarationBlock(".uf-chip--active")).toContain("color: #ff956e");
     expect(
       declarationBlock(':root[data-theme="light"] .uf-chip--active'),
@@ -387,14 +382,14 @@ describe("portfolio artifact accessibility styles", () => {
   });
 
   it("art-directs Navi research artifacts across mobile and reduced-motion states", () => {
-    const route = declarationBlock(".nv-research-route");
+    const booking = declarationBlocks(".nv-research-booking").join("\n");
     const artifacts = declarationBlock(".nv-research-artifacts");
     const researchBoard = declarationBlock(".nv-research-board");
     const archetypeSheet = declarationBlock(
       ".nv-research-archetypes > li",
     );
     const costReview = declarationBlock(
-      '.nv-research-booking > li[data-decision-point="cost-review"]',
+      '.nv-research-booking [data-step-id="cost"] .nv-research-step',
     );
     const pendingArtifactReveal = declarationBlock(
       ".nv-page[data-nv-anim-ready] .nv-research-artifacts.nv-reveal:not(.nv-reveal--visible)",
@@ -402,29 +397,17 @@ describe("portfolio artifact accessibility styles", () => {
     const mobileStyles = declarationBlocks("@media (max-width: 700px)").join(
       "\n",
     );
-    const reducedMotionStyles = declarationBlocks(
-      "@media (prefers-reduced-motion: reduce)",
-    ).join("\n");
+    const narrow = declarationBlocks("@container (width < 40rem)").join("\n");
 
-    expect(route).toContain("transform-origin: left center");
-    expect(route).toContain("transform: scaleX(1)");
-    expect(declarationBlock(".nv-research-journey", mobileStyles)).toContain(
-      "grid-template-columns: 1fr",
-    );
-    expect(declarationBlock(".nv-research-booking", mobileStyles)).toContain(
-      "grid-template-columns: 1fr",
-    );
-    expect(
-      declarationBlock(".nv-research-route", reducedMotionStyles),
-    ).toContain("animation: none");
+    expect(declarationBlock(".nv-research-journey li", narrow)).toContain("grid-template-columns: 1fr");
+    expect(declarationBlock(".nv-research-booking", narrow)).toContain("grid-template-columns: 1fr");
+    expect(booking).not.toMatch(/animation|transition/);
+    expect(costReview).toContain("background:");
     expect(pendingArtifactReveal).toContain("opacity: 1");
     expect(pendingArtifactReveal).toContain("transform: none");
     expect(artifacts).not.toMatch(/overflow-x:\s*(auto|scroll)/);
     expect(researchBoard).toContain("gap: 1.5rem");
-    expect(styles).toContain(
-      "grid-template-columns: repeat(5, minmax(8.5rem, 1fr))",
-    );
-    expect(styles).toContain("@media (max-width: 1040px) and (min-width: 701px)");
+    expect(booking).toContain("grid-template-columns: repeat(5, minmax(0, 1fr))");
     expect(researchBoard).toContain(
       "border: 1px solid var(--nv-research-board-line)",
     );

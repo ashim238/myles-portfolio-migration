@@ -41,6 +41,50 @@ describe("Navi neighborhood heatmap", () => {
     expect(rows[1]).toHaveAttribute("aria-pressed", "false");
   });
 
+  it("gives every selection its own example and source across all three controls", () => {
+    render(<HeatmapExplorer />);
+    const rows = within(screen.getByRole("list")).getAllByRole("button");
+    const map = within(screen.getByRole("group", { name: "Manhattan neighborhood map" }));
+    const picker = screen.getByRole("combobox", { name: "Manhattan neighborhood" });
+    const examples = new Set<string>();
+    const notes = new Set<string>();
+    const sources = new Set<string>();
+    expect(rows).toHaveLength(12);
+    for (const row of rows) {
+      const name = row.textContent!;
+      fireEvent.click(row);
+      expect(picker).toHaveDisplayValue(name);
+      expect(map.getByRole("button", { name })).toHaveAttribute("aria-pressed", "true");
+      const title = screen.getByRole("heading");
+      const link = screen.getByRole("link");
+      expect(link.getAttribute("href")).toMatch(/^https:\/\//);
+      expect(link).toHaveAccessibleName(/opens in a new tab/);
+      examples.add(title.textContent!);
+      notes.add(document.querySelector(".nv-heatmap-map-context")!.textContent!);
+      sources.add(link.getAttribute("href")!);
+    }
+    expect(examples.size).toBe(12);
+    expect(notes.size).toBe(12);
+    expect(sources.size).toBe(12);
+  });
+
+  it("keeps the phone controls in sync and wraps in both directions", () => {
+    render(<HeatmapExplorer />);
+    const picker = screen.getByRole("combobox");
+    const map = within(screen.getByRole("group", { name: "Manhattan neighborhood map" }));
+    expect(picker).toHaveDisplayValue("Chelsea");
+    fireEvent.click(screen.getByRole("button", { name: "Previous neighborhood" }));
+    expect(picker).toHaveDisplayValue("Upper West Side");
+    fireEvent.click(screen.getByRole("button", { name: "Next neighborhood" }));
+    expect(picker).toHaveDisplayValue("Chelsea");
+    fireEvent.change(picker, { target: { value: "harlem" } });
+    expect(map.getByRole("button", { name: "Harlem" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("heading")).toHaveTextContent("The Apollo");
+    fireEvent.click(map.getByRole("button", { name: "Chinatown" }));
+    expect(picker).toHaveDisplayValue("Chinatown");
+    expect(screen.getByRole("heading")).toHaveTextContent("Wing on Wo");
+  });
+
   it("supports map keyboard activation and arrow navigation with one Tab stop", () => {
     render(<HeatmapExplorer />);
     const map = screen.getByRole("group", { name: "Manhattan neighborhood map" });

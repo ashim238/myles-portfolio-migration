@@ -36,9 +36,9 @@ describe("Navi evidence claims", () => {
   it("stores exact survey counts and participant scope with the percentages", () => {
     expect(NAVI_SURVEY_META).toMatchObject({
       responseCount: 14,
-      localBusinessCount: 2,
     });
-    expect(NAVI_SURVEY_META.source).toMatch(/resident and stakeholder/i);
+    expect(NAVI_SURVEY_META).not.toHaveProperty("localBusinessCount");
+    expect(NAVI_SURVEY_META.source).toMatch(/resident survey/i);
     expect(
       NAVI_SURVEY_STATS.map(({ id, count, value }) => ({ id, count, value })),
     ).toEqual([
@@ -56,39 +56,35 @@ describe("Navi evidence claims", () => {
     expect(projectPage).not.toMatch(/most go to the same ten\s+places/i);
     expect(projectPage).not.toMatch(/businesses[\s\S]{0,100}struggle for visibility/i);
     expect(projectPage).not.toMatch(/residents[\s\S]{0,100}absorb the side effects/i);
-    expect(projectPage).toMatch(
-      /The heatmap could show people where to go, but not what to do when\s+they got there\./,
-    );
+    const intro = projectPage.split("<HeatmapExplorer />")[0].replace(/\s+/g, " ");
+    expect(intro).toMatch(/first idea was a heatmap of Manhattan/i);
+    expect(intro).toMatch(/point you somewhere less crowded/i);
+    expect(intro).toMatch(/didn’t have live data on where tourists were going/i);
+    expect(intro).toMatch(/we chose which neighborhoods to highlight/i);
     expect(projectPage).toContain("<HeatmapExplorer />");
   });
 
   it("keeps participant scope, ownership, and exact findings connected", () => {
     const projectPage = readSource("src/app/work/navi/page.tsx");
 
-    expect(projectPage).not.toMatch(/14(?:-response)? resident survey/i);
-    expect(
-      projectPage.indexOf("resident and stakeholder responses"),
-    ).toBeLessThan(projectPage.indexOf("<SurveyResponseChart"));
-    expect(projectPage).toMatch(/including two from\s+Manhattan businesses/i);
-    expect(projectPage).toMatch(
-      /I collected[\s\S]{0,120}resident and stakeholder responses/i,
+    const research = projectPage.split("<SurveyResponseChart")[0].replace(/\s+/g, " ");
+    expect(research).toContain("I surveyed 14 NYC residents through Google Forms");
+    expect(research).toContain("Ten were graduate students and four were working professionals");
+    expect(research).toContain("I sent a separate questionnaire to two local businesses");
+    expect(research).toMatch(/spoke with NYC Tourism.{0,60}regenerative work was already happening across the city/i);
+    expect(research).toMatch(/how visitors would find it/i);
+    expect(projectPage).not.toMatch(/resident and stakeholder|including two from/i);
+    expect(research).toContain("comparing notes as New Yorkers");
+    expect(projectPage.replace(/\s+/g, " ")).toContain(
+      "I based these trips on our conversations, the survey, and our team’s review of six travel platforms",
     );
-    expect(projectPage).toMatch(
-      /many college-aged\s+people, so it doesn&apos;t stand in for all\s+NYC residents\./,
-    );
-    expect(projectPage).not.toContain(
-      "It does not stand in for all NYC residents.",
-    );
-    expect(projectPage).toMatch(/The team[\s\S]{0,100}six travel platforms/i);
     expect(projectPage).toMatch(
       /I evaluated Airbnb with\s+Kaori\s+Ogawa and Amy\s+Zhang/i,
     );
-    expect(projectPage).toMatch(
-      /\{overcrowdingStat\.count\} of \{NAVI_SURVEY_META\.responseCount\} responses \([\s\S]{0,40}\{overcrowdingStat\.label\}\)/,
-    );
-    expect(projectPage).toMatch(
-      /\{authenticExperienceStat\.count\} of \{NAVI_SURVEY_META\.responseCount\} \([\s\S]{0,40}\{authenticExperienceStat\.label\}\)/,
-    );
+    expect(projectPage).toContain("<SurveyResponseChart");
+    expect(projectPage).toMatch(/separate assignment in fall 2025, I evaluated Airbnb/i);
+    expect(projectPage.indexOf("<HeuristicInsightCards")).toBeGreaterThan(projectPage.indexOf('id="nv-system"'));
+    expect(projectPage.split('id="nv-system"')[0]).not.toContain("evaluated Airbnb");
     expect(projectPage).not.toMatch(
       /NYC residents (?:wanted|needed|preferred|said)/i,
     );
@@ -101,7 +97,7 @@ describe("Navi evidence claims", () => {
       'tools="Figma, FigJam, React, TypeScript"',
     );
     expect(projectPage).toContain(
-      'outcome="A functional team Figma prototype, followed by my solo React portfolio demo."',
+      'outcome="We prototyped Navi in Figma. I built the React demo on my own."',
     );
     expect(projectPage).toMatch(/My teammate[\s\S]{0,180}information\s+architecture/i);
     expect(projectPage).toMatch(
@@ -114,35 +110,22 @@ describe("Navi evidence claims", () => {
     const projectPage = readSource("src/app/work/navi/page.tsx");
     const projectProse = projectPage.replace(/\s+/g, " ");
 
-    expect(projectProse).toMatch(/regenerative tourism.{0,80}visitors.{0,80}local businesses, artisans and longtime residents/i);
-    expect(projectProse).toMatch(/many college-aged/i);
-    expect(projectProse).toMatch(/rising costs/i);
-    expect(projectProse).toMatch(/local-business displacement/i);
-    expect(projectProse).toMatch(/repeat visitor relationships/i);
-    expect(projectProse).toMatch(/13 of 14 chose social media.{0,60}nine chose recommendations from friends/i);
-    expect(projectProse).toMatch(/People could pick both/);
-    expect(projectProse).toMatch(/outside of social media and getting people to come back/i);
-    expect(projectProse).toMatch(/paired neighborhood and activity in search/i);
-    expect(projectProse).toMatch(/regenerative work already happening/i);
-    expect(projectProse).toMatch(
-      /Survey responses.{0,120}rising costs.{0,120}local-business\s+displacement/i,
-    );
-    expect(projectProse).toMatch(
-      /Survey responses.{0,120}repeat visitor relationships/i,
-    );
-    expect(projectProse).toMatch(
-      /Tourism professionals.{0,120}regenerative work already happening/i,
-    );
+    expect(projectProse).toMatch(/regenerative tourism.{0,80}visitors.{0,80}local businesses, artisans, and longtime residents/i);
+    expect(projectProse).toMatch(/Residents also mentioned rising costs and the displacement of local businesses/i);
+    expect(projectProse).toMatch(/13 of 14 picked social media.{0,60}nine picked recommendations from friends/i);
+    expect(projectProse).toMatch(/They could choose both/);
+    expect(projectProse).toMatch(/two local businesses.{0,100}outside of social media and get them to come back/i);
+    expect(projectProse).toMatch(/search by activity and neighborhood/i);
+    expect(projectProse).not.toMatch(/Survey responses.{0,100}repeat visitor relationships/i);
   });
 
   it("labels target segments as a hypothesis and the studio as unimplemented", () => {
     const projectPage = readSource("src/app/work/navi/page.tsx");
     const projectProse = projectPage.replace(/\s+/g, " ");
 
-    expect(projectProse).toMatch(/digital nomads, ethical travelers/i);
-    expect(projectProse).toMatch(/early audience hypotheses/i);
-    expect(projectProse).toMatch(/hadn’t validated those groups/i);
-    expect(projectProse).toMatch(/didn&apos;t have engineering resources or a budget/i);
+    expect(projectProse).not.toMatch(/grouped responses into three archetypes/i);
+    expect(projectProse).toMatch(/hadn’t tested these scenarios with visitors/i);
+    expect(projectProse).toMatch(/didn’t have an engineer or a budget/i);
     expect(projectProse).toMatch(/project stayed in Figma/i);
   });
 
@@ -150,8 +133,8 @@ describe("Navi evidence claims", () => {
     const projectPage = readSource("src/app/work/navi/page.tsx");
     const projectProse = projectPage.replace(/\s+/g, " ");
 
-    expect(projectProse).toMatch(/NYC Tourism as a future partner/i);
-    expect(projectProse).toMatch(/partnership hasn&apos;t happened/i);
+    expect(projectProse).toMatch(/What I’d explore.{0,300}possible partnership with NYC Tourism/i);
+    expect(projectProse).not.toMatch(/partnered with NYC Tourism|our partnership with NYC Tourism/i);
     expect(projectProse).not.toMatch(/presented (?:to|Navi to) NYC Tourism/i);
   });
 
@@ -168,7 +151,7 @@ describe("Navi evidence claims", () => {
       "HeuristicInsightCards",
       "SurveyResponseChart",
       "NaviResearchArtifacts",
-      "CompositionStrip",
+      "ExperienceCard",
       "NaviDemoEmbed",
       "ProjectWorkJump",
       "NaviAnimReady",
@@ -186,14 +169,16 @@ describe("Navi evidence claims", () => {
   it("separates research evidence, planning artifacts, and future work", () => {
     const projectPage = readSource("src/app/work/navi/page.tsx");
 
-    expect(projectPage).toMatch(/grouped responses into three archetypes/i);
-    expect(projectPage).toMatch(/internal\s+planning\s+artifacts/i);
-    expect(projectPage).toMatch(/Next research[\s\S]{0,200}Group reservations/);
-    expect(projectPage).not.toMatch(/Working now[\s\S]*?Group reservations[\s\S]*?Next research/);
+    expect(projectPage).toMatch(/From research to three archetypes/i);
+    const board = readSource("src/components/navi/research-artifacts.tsx");
+    expect(board).toContain("Our team’s planning notes");
+    const [current, planned] = projectPage.split("Working now")[1].split("What I’d explore");
+    expect(planned).toContain("Group bookings");
+    expect(current).not.toMatch(/group reservation|group bookings|friends could book together/i);
     expect(projectPage).not.toMatch(/three personas/i);
     expect(projectPage).not.toContain("Those flows are present in the rebuild");
-    expect(projectPage).toContain("Deeper Learn pages");
-    expect(projectPage).toContain("Local host and business onboarding");
+    expect(planned).toContain("More neighborhood guides");
+    expect(planned).toContain("How hosts list activities");
   });
 
   it("removes the metric frontmatter and gives the gallery a factual artifact outcome", () => {
@@ -220,7 +205,7 @@ describe("Navi evidence claims", () => {
 
     expect(content).toContain(`summary: ${summary}`);
     expect(projectPage).toMatch(
-      /I collected 14 resident\s+and\s+stakeholder responses/i,
+      /I surveyed 14 NYC residents through Google Forms/i,
     );
     expect(projectPage).not.toContain("{project?.summary ??");
     expect(content).not.toMatch(/local heartbeat/i);
@@ -255,14 +240,12 @@ describe("Navi evidence claims", () => {
     expect(projectPage).not.toMatch(
       /Navi&apos;s proposed alternative connected trip planning/,
     );
-    expect(projectPage).toMatch(/heatmap[\s\S]{0,160}Learn, Plan,\s+Go/i);
-    expect(projectPage).toMatch(
-      /The heatmap could show people where to go, but not what to do when\s+they got there\./,
-    );
+    const prose = projectPage.replace(/\s+/g, " ");
+    expect(prose).toMatch(/heatmap of Manhattan.{0,90}get off the train wondering what to do there/i);
+    expect(prose).toMatch(/search by activity and neighborhood.{0,100}Learn, Plan, Go/i);
     expect(artifactCopy).not.toContain("not the same ten default stops");
-    expect(artifactCopy).toContain(
-      "Learn would open with the neighborhood’s history and the context a visitor needs before arriving.",
-    );
+    expect(artifactCopy).toContain("a sample Learn entry written for this case study");
+    expect(artifactCopy).not.toContain("Learn would open with the neighborhood’s history");
     expect(artifactCopy).toContain('className="nv-heatmap-map-selection"');
     expect(artifactCopy).toContain('className="nv-heatmap-map-context"');
     expect(artifactCopy).not.toContain('className="nv-heatmap-map-name">{activeName}.</strong>');
@@ -274,18 +257,16 @@ describe("Navi evidence claims", () => {
       " ",
     );
 
-    expect(projectPage).toContain(
-      "The heatmap could show people where to go, but not what to do when they got there.",
-    );
+    expect(projectPage).toMatch(/Learn.{0,200}neighborhood, the ride, and the host/i);
     expect(projectPage).toMatch(/Learn.{0,260}fish out of water/i);
     expect(projectPage).toMatch(
-      /Plan.{0,220}activity requirements.{0,220}small-business cost breakdown/i,
+      /Plan.{0,220}what to bring.{0,120}how the business breaks down the price/i,
     );
     expect(projectPage).toMatch(
-      /Go.{0,220}eco-friendly.{0,220}current location/i,
+      /Go.{0,180}walking and transit directions.{0,120}from wherever you were/i,
     );
     expect(projectPage).toMatch(
-      /book directly with a partner.{0,180}separate module/i,
+      /booking with the host was separate/i,
     );
     expect(projectPage).not.toContain(
       "Go carries a trip into an individual booking.",
@@ -300,14 +281,28 @@ describe("Navi evidence claims", () => {
 
     expect(projectPage).toMatch(/design students reviewed the homepage and search in Figma/i);
     expect(projectPage).toMatch(/other design students/i);
-    expect(projectPage).toMatch(/matched card heights/i);
-    expect(projectPage).toMatch(/cut tags and copy/i);
-    expect(projectPage).toMatch(/semester ended before we could test Learn, Plan, Go or booking/i);
-    expect(projectPage).toMatch(/Cost, location, and event type.{0,80}non-negotiable/i);
-    expect(projectPage).toMatch(/Time-sensitive statuses.{0,80}first/i);
-    expect(projectPage).toMatch(/Going Fast.{0,120}remaining availability/i);
-    expect(projectPage).toMatch(/Popular.{0,180}tickets booked/i);
-    expect(projectPage).toMatch(/didn&apos;t wire.{0,160}logic into\s+React/i);
+    expect(projectPage).toMatch(/made the cards the same height/i);
+    expect(projectPage).toMatch(/trimmed the tags and copy/i);
+    expect(projectPage).toMatch(/semester ended before we could test the Learn, Plan, Go guide or the booking flow/i);
+    expect(projectPage).toMatch(/activity, location, and price still mattered most to me/i);
+    expect(projectPage).toMatch(/Going Fast.{0,50}take priority/i);
+    expect(projectPage).toMatch(/Going Fast.{0,120}spots ran low/i);
+    expect(projectPage).toMatch(/Popular.{0,100}ticket sales across events over the same period/i);
+    expect(projectPage).toMatch(/set the labels by hand in the demo/i);
+  });
+
+  it("shows the two Figma card rows beside the critique before any optional disclosure", () => {
+    const page = readSource("src/app/work/navi/page.tsx");
+    const critique = page.split('id="nv-system"')[1].split('id="nv-screens"')[0];
+    expect(critique).toContain('src="/projects/navi/cards-draft.jpg"');
+    expect(critique).toContain('src="/projects/navi/cards-revised.jpg"');
+    expect(critique).toContain("Browse demo listings");
+    expect(critique).not.toContain("Compare the cards");
+    expect(critique).not.toContain("Explore the homepage layout");
+    expect(critique).toContain("Weaving Class");
+    expect(critique).toMatch(/activity type its own label[\s\S]*?<ExperienceCard/);
+    expect(critique).toContain("experience={pastryClass}");
+    expect(page).toContain('getExperienceBySlug("astoria-greek-baking")');
   });
 
   it("states Myles's system ownership and the collaboration constraint", () => {
@@ -318,14 +313,14 @@ describe("Navi evidence claims", () => {
 
     expect(projectPage).toMatch(/created the design system from head to toe/i);
     expect(projectPage).toMatch(/teammate.{0,100}original information architecture/i);
-    expect(projectPage).toMatch(/different schedules.{0,80}experience with design tools/i);
+    expect(projectPage).toMatch(/different schedules.{0,80}some of us knew Figma better than others/i);
     expect(projectPage).toMatch(
-      /design system.{0,180}resident and business-owner insights/i,
+      /design system.{0,180}what residents and business owners told us/i,
     );
-    expect(projectPage).toMatch(/functional Figma prototype/i);
+    expect(projectPage).toMatch(/In Figma.{0,90}booking widget for one person/i);
     expect(projectPage).toMatch(/booking widget/i);
-    expect(projectPage).toMatch(/profile of the event host/i);
-    expect(projectPage).toMatch(/plans for group event coordination/i);
+    expect(projectPage).toMatch(/host profile/i);
+    expect(projectPage).toMatch(/I still wanted friends to book together/i);
   });
 
   it("keeps Myles's spoken definition of Plan", () => {
@@ -346,15 +341,15 @@ describe("Navi evidence claims", () => {
     expect(prose).not.toMatch(/visitors (tested|validated) the booking flow/i);
   });
 
-  it("keeps the teamwork constraint and V1 judgment in first person", () => {
+  it("keeps the teamwork constraint and first version decision in Myles’s voice", () => {
     const projectProse = readSource("src/app/work/navi/page.tsx").replace(
       /\s+/g,
       " ",
     );
 
-    expect(projectProse).toContain("We had trouble coordinating");
+    expect(projectProse).toContain("We had different schedules");
     expect(projectProse).toContain(
-      "I had plans for group event coordination, but I was comfortable with that as a V1.",
+      "In Figma, I was comfortable starting with a host profile and a booking widget for one person. I still wanted friends to book together.",
     );
     expect(projectProse).not.toContain(
       "No engineering resources or budget kept the prototype in Figma.",

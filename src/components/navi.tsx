@@ -1,6 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { useLightbox } from "@/components/lightbox-provider";
+import { CommandIcon } from "@/components/myles-97/command-icon";
+import { LEARN_EXAMPLES } from "@/lib/navi/learn-examples";
 import { NAVI_HEURISTIC_INSIGHTS } from "@/lib/navi-heuristic-data";
 import {
   NAVI_HEATMAP_BORDER_REGIONS,
@@ -59,16 +63,29 @@ export function NaviAnimReady() {
 /* ── Heuristic insight cards ─────────────────────────── */
 
 export function HeuristicInsightCards() {
+  const { openLightbox } = useLightbox();
   return (
-    <ul className="nv-heuristic nv-reveal">
-      {NAVI_HEURISTIC_INSIGHTS.map((item, i) => (
+    <ul className="nv-heuristic nv-reveal" aria-label="Airbnb evaluation findings">
+      {NAVI_HEURISTIC_INSIGHTS.map(({ id, headline, body, image, width, height, alt }, i) => (
         <li
-          key={item.id}
+          key={id}
           className="nv-heuristic-card"
           style={{ "--nv-stagger": `${i * 80}ms` } as React.CSSProperties}
         >
-          <h3>{item.headline}</h3>
-          <p>{item.body}</p>
+          <button
+            className="expandable-trigger"
+            type="button"
+            data-figure={id}
+            aria-label={`Enlarge original screenshot. ${alt}`}
+            onClick={() => openLightbox(typeof image === "string" ? image : image.src, alt, width, height)}
+          >
+            <Image src={image} width={width} height={height} sizes="(max-width: 640px) 155vw, 780px" alt={alt} />
+            <CommandIcon name="enlarge" />
+          </button>
+          <div>
+            <h4>{headline}</h4>
+            <p>{body}</p>
+          </div>
         </li>
       ))}
     </ul>
@@ -92,222 +109,248 @@ export function SurveyResponseChart() {
   );
 }
 
-/* ── Composition strip ───────────────────────────────── */
-
-const COMPOSITION_CARDS = [
-  { title: "Weekend in Harlem", copy: "Jazz history, local bakeries, and a sunset walk through St. Nicholas Park." },
-  { title: "Chinatown food crawl", copy: "Dim sum counters and tea shops, with context beyond star ratings." },
-  { title: "LES art walk", copy: "Gallery openings and community murals, timed for quieter weekday mornings." },
-] as const;
-
-export function CompositionStrip() {
-  const stripRef = useRef<HTMLDivElement | null>(null);
-
+// Going back from a listing can restore the old scroll offset with the
+// earlier disclosures closed. Keep their state on this history entry only.
+export function NaviActivityExample({ children }: { children: React.ReactNode }) {
+  const example = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const el = stripRef.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (window.matchMedia("(max-width: 767px)").matches) return;
-
-    let rect: DOMRect | null = null;
-    const readRect = () => {
-      rect = el.getBoundingClientRect();
-    };
-    const onEnter = () => readRect();
-    const onMove = (e: MouseEvent) => {
-      if (!rect) readRect();
-      if (!rect) return;
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      el.style.setProperty("--nv-parallax-x", `${x * 6}px`);
-    };
-    const onLeave = () => {
-      rect = null;
-      el.style.setProperty("--nv-parallax-x", "0px");
-    };
-    const onResize = () => {
-      rect = null;
-    };
-
-    el.addEventListener("mouseenter", onEnter);
-    el.addEventListener("mousemove", onMove);
-    el.addEventListener("mouseleave", onLeave);
-    window.addEventListener("resize", onResize);
-    return () => {
-      el.removeEventListener("mouseenter", onEnter);
-      el.removeEventListener("mousemove", onMove);
-      el.removeEventListener("mouseleave", onLeave);
-      window.removeEventListener("resize", onResize);
-    };
+    const { naviPanels, ...previous } = window.history.state ?? {};
+    if (Array.isArray(naviPanels)) {
+      window.history.replaceState(previous, "");
+      document.querySelectorAll<HTMLDetailsElement>(".nv-page details.project-evidence-disclosure")
+        .forEach((panel, i) => { panel.open = Boolean(naviPanels[i]); });
+    } else if (window.location.hash !== "#nv-activity-type") return;
+    const card = example.current?.querySelector<HTMLAnchorElement>(".nv-exp-card");
+    card?.focus({ preventScroll: true });
+    example.current?.scrollIntoView({ block: "start", behavior: "instant" });
   }, []);
 
+  function rememberPanels(event: React.MouseEvent) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!(event.target instanceof Element) || !event.target.closest(".nv-exp-card")) return;
+    const panels = document.querySelectorAll<HTMLDetailsElement>(".nv-page details.project-evidence-disclosure");
+    window.history.replaceState({
+      ...window.history.state,
+      naviPanels: Array.from(panels, panel => panel.open),
+    }, "");
+  }
+
   return (
-    <div className="nv-composition nv-reveal">
-      <p className="nv-composition-eyebrow">Editorial homepage slice</p>
-      <div className="nv-composition-strip">
-        <div className="nv-composition-header">
-          <h3 className="nv-composition-title">Plan with the neighborhood in view</h3>
-          <div className="nv-trust-labels">
-            <span className="nv-trust-label">Locally owned</span>
-            <span className="nv-trust-label">Nature first</span>
-          </div>
-          <span className="nv-specimen-label" aria-hidden="true">
-            Start exploring
-          </span>
-        </div>
-        <div ref={stripRef} className="nv-composition-cards">
-          {COMPOSITION_CARDS.map((card) => (
-            <article key={card.title} className="nv-composition-card">
-              <h4>{card.title}</h4>
-              <p>{card.copy}</p>
-            </article>
-          ))}
-        </div>
-      </div>
+    <div className="nv-activity-example" id="nv-activity-type" ref={example} onClickCapture={rememberPanels}>
+      {children}
     </div>
+  );
+}
+
+export function NaviCardRow({ src, title, alt, subject }: {
+  src: string;
+  title: string;
+  alt: string;
+  subject: "chinatown" | "weaving";
+}) {
+  const { openLightbox } = useLightbox();
+
+  return (
+    <button
+      className="expandable-trigger"
+      type="button"
+      aria-label={`Enlarge ${title}. ${alt}`}
+      onClick={(event) => {
+        // Touch browsers may leave focus on the page when a button is tapped.
+        event.currentTarget.focus({ preventScroll: true });
+        // Each 296px card has a different detail called out in its caption.
+        const left = subject === "weaving" ? 667 : 339;
+        openLightbox(src, title, 974, 545, {
+          unoptimized: true,
+          initialCrop: [left / 974, 0, 296 / 974, 1],
+        });
+      }}
+    >
+      <Image src={src} width={974} height={545} alt={alt} unoptimized />
+      <CommandIcon name="enlarge" />
+    </button>
   );
 }
 
 /* ── Heatmap explorer ────────────────────────────────── */
 
-const NAVI_LEARN_CONTEXT =
-  "Learn would open with the neighborhood’s history and the context a visitor needs before arriving.";
+const neighborhoods = [...NAVI_HEATMAP_NEIGHBORHOODS].sort((a, b) => a.name.localeCompare(b.name));
 
 export function HeatmapExplorer() {
-  const [activeId, setActiveId] = useState("");
+  const [activeId, setActiveId] = useState(neighborhoods[0].id);
   const itemRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const regionRefs = useRef<Record<string, SVGPathElement | null>>({});
-  const listRef = useRef<HTMLUListElement>(null);
-  const sorted = [...NAVI_HEATMAP_NEIGHBORHOODS].sort((a, b) => a.name.localeCompare(b.name));
-  const activeName = sorted.find((n) => n.id === activeId)?.name ?? null;
+  const panelRef = useRef<HTMLDivElement>(null);
+  const index = neighborhoods.findIndex((n) => n.id === activeId);
+  const active = neighborhoods[index];
+  const entry = LEARN_EXAMPLES[activeId];
 
-  const selectNeighborhood = useCallback((id: string) => {
+  function selectNeighborhood(id: string) {
     setActiveId(id);
-  }, []);
-
-  // Both views share one selection. The map has one Tab stop, with arrow keys
-  // following the same alphabetical order as the list.
-  const handleListKey = useCallback(
-    (e: React.KeyboardEvent<Element>, fromMap = false) => {
-      const ids = sorted.map((n) => n.id);
-      const idx = ids.indexOf(activeId);
-      let next = -1;
-      if (e.key === "ArrowDown" || (fromMap && e.key === "ArrowRight")) next = idx < 0 ? 0 : Math.min(ids.length - 1, idx + 1);
-      else if (e.key === "ArrowUp" || (fromMap && e.key === "ArrowLeft")) next = idx < 0 ? ids.length - 1 : Math.max(0, idx - 1);
-      else if (e.key === "Escape") {
-        setActiveId("");
-        if (fromMap) regionRefs.current[ids[0]]?.focus({ preventScroll: true });
-        return;
+    // Only reveal a clipped result after deliberate input. Never move the
+    // reader on mount, during resize, or when the result is already in view.
+    requestAnimationFrame(() => {
+      const panel = panelRef.current;
+      if (!panel) return;
+      const rect = panel.getBoundingClientRect();
+      const { scrollMarginTop, scrollMarginBottom } = getComputedStyle(panel);
+      const top = parseFloat(scrollMarginTop);
+      const bottom = window.innerHeight - parseFloat(scrollMarginBottom);
+      if (rect.height <= bottom - top && (rect.top < top || rect.bottom > bottom)) {
+        panel.scrollIntoView({ block: "nearest", behavior: "instant" });
       }
-      else if (e.key === "Home") next = 0;
-      else if (e.key === "End") next = ids.length - 1;
-      if (next < 0) return;
-      e.preventDefault();
-      setActiveId(ids[next]);
-      if (fromMap) regionRefs.current[ids[next]]?.focus({ preventScroll: true });
-      else itemRefs.current[ids[next]]?.focus();
-    },
-    [activeId, sorted],
-  );
+    });
+  }
 
-  useEffect(() => {
-    if (!activeId) return;
-    const btn = itemRefs.current[activeId];
-    const list = listRef.current;
-    if (!btn || !list) return;
-    // Reveal the matching row inside its scroll area without moving the page
-    // away from the map, especially when the two views stack on a phone.
-    const rowBox = btn.getBoundingClientRect();
-    const listBox = list.getBoundingClientRect();
-    const delta = rowBox.top < listBox.top ? rowBox.top - listBox.top
-      : rowBox.bottom > listBox.bottom ? rowBox.bottom - listBox.bottom : 0;
-    if (!delta) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    list.scrollTo({ top: list.scrollTop + delta, behavior: reduced ? "auto" : "smooth" });
-  }, [activeId]);
+  function step(direction: number) {
+    const count = neighborhoods.length;
+    const next = index < 0 && direction < 0 ? count - 1 : (index + direction + count) % count;
+    selectNeighborhood(neighborhoods[next].id);
+  }
+
+  function handleKey(e: React.KeyboardEvent<Element>, id: string, fromMap = false) {
+    const current = neighborhoods.findIndex((n) => n.id === id);
+    const last = neighborhoods.length - 1;
+    let next: number;
+    switch (e.key) {
+      case "ArrowDown":
+      case "ArrowRight": next = Math.min(last, current + 1); break;
+      case "ArrowUp":
+      case "ArrowLeft": next = Math.max(0, current - 1); break;
+      case "Home": next = 0; break;
+      case "End": next = last; break;
+      case "Escape":
+        setActiveId("");
+        if (fromMap) regionRefs.current[neighborhoods[0].id]?.focus({ preventScroll: true });
+        return;
+      default: return;
+    }
+    e.preventDefault();
+    const nextId = neighborhoods[next].id;
+    selectNeighborhood(nextId);
+    if (fromMap) regionRefs.current[nextId]?.focus({ preventScroll: true });
+    else itemRefs.current[nextId]?.focus();
+  }
 
   return (
-    <div className="nv-heatmap">
-      <ul
-        ref={listRef}
-        className="nv-heatmap-list"
-        aria-label="Manhattan neighborhoods"
-        onKeyDown={handleListKey}
-      >
-        {sorted.map((n) => (
-          <li key={n.id}>
+    <figure className="nv-heatmap">
+      <figcaption>
+        Select a neighborhood to see a sample Learn entry written for this case study.
+      </figcaption>
+      <div className="nv-heatmap-panel" ref={panelRef}>
+        <div className="nv-heatmap-picker">
+          <select
+            aria-label="Manhattan neighborhood"
+            value={activeId}
+            onChange={(event) => selectNeighborhood(event.target.value)}
+          >
+            {!active && <option value="" disabled>Neighborhood</option>}
+            {neighborhoods.map(({ id, name }) => <option value={id} key={id}>{name}</option>)}
+          </select>
+          <svg className="nv-heatmap-caret" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"
+            fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4 7l6 6 6-6" />
+          </svg>
+          {[-1, 1].map((direction) => (
             <button
               type="button"
-              aria-pressed={activeId === n.id}
-              ref={(el) => {
-                itemRefs.current[n.id] = el;
-              }}
-              className={`nv-heatmap-item${activeId === n.id ? " nv-heatmap-item--active" : ""}`}
-              onClick={() => selectNeighborhood(n.id)}
+              key={direction}
+              aria-label={direction < 0 ? "Previous neighborhood" : "Next neighborhood"}
+              onClick={() => step(direction)}
             >
-              {n.name}
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"
+                stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d={direction < 0 ? "M13 4 7 10l6 6" : "M7 4l6 6-6 6"} />
+              </svg>
             </button>
-          </li>
-        ))}
-      </ul>
-      <div className="nv-heatmap-map-wrap">
-        <svg
-          viewBox={NAVI_HEATMAP_VIEWBOX}
-          className="nv-heatmap-map"
-          role="group"
-          aria-label="Manhattan neighborhood map"
+          ))}
+        </div>
+        <ul
+          className="nv-heatmap-list"
+          aria-label="Manhattan neighborhoods"
         >
-          <defs>
-            <clipPath id="nv-island-clip">
-              <path d={NAVI_HEATMAP_SILHOUETTE} />
-            </clipPath>
-          </defs>
-          <path className="nv-heatmap-silhouette" d={NAVI_HEATMAP_SILHOUETTE} />
-          <g clipPath="url(#nv-island-clip)">
-            {NAVI_HEATMAP_BORDER_REGIONS.map((r) => {
-              const isActive = r.selectable && activeId === r.id;
-              return (
-                <path
-                  key={r.id}
-                  d={r.path}
-                  ref={(el) => { regionRefs.current[r.id] = el; }}
-                  role={r.selectable ? "button" : undefined}
-                  aria-label={r.selectable ? r.name : undefined}
-                  aria-pressed={r.selectable ? isActive : undefined}
-                  aria-hidden={r.selectable ? undefined : true}
-                  tabIndex={r.selectable ? (isActive || (!activeId && r.id === sorted[0].id) ? 0 : -1) : undefined}
-                  onClick={r.selectable ? () => selectNeighborhood(r.id) : undefined}
-                  onKeyDown={r.selectable ? (e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      selectNeighborhood(r.id);
-                    } else handleListKey(e, true);
-                  } : undefined}
-                  className={`nv-heatmap-region${r.selectable ? "" : " nv-heatmap-region--context"}${isActive ? " nv-heatmap-region--active" : ""}`}
-                >
-                  {r.selectable && <title>{r.name}</title>}
-                </path>
-              );
-            })}
-          </g>
-        </svg>
-        <p className="nv-heatmap-map-label" aria-live="polite">
-          {activeName ? (
+          {neighborhoods.map((n) => (
+            <li key={n.id}>
+              <button
+                type="button"
+                aria-pressed={activeId === n.id}
+                ref={(el) => {
+                  itemRefs.current[n.id] = el;
+                }}
+                className={`nv-heatmap-item${activeId === n.id ? " nv-heatmap-item--active" : ""}`}
+                onClick={() => selectNeighborhood(n.id)}
+                onKeyDown={(e) => handleKey(e, n.id)}
+              >
+                {n.name}
+              </button>
+            </li>
+          ))}
+        </ul>
+        <div className="nv-heatmap-map-wrap">
+          <svg
+            viewBox={NAVI_HEATMAP_VIEWBOX}
+            className="nv-heatmap-map"
+            role="group"
+            aria-label="Manhattan neighborhood map"
+          >
+            <defs>
+              <clipPath id="nv-island-clip">
+                <path d={NAVI_HEATMAP_SILHOUETTE} />
+              </clipPath>
+            </defs>
+            <path className="nv-heatmap-silhouette" d={NAVI_HEATMAP_SILHOUETTE} />
+            <g clipPath="url(#nv-island-clip)">
+              {NAVI_HEATMAP_BORDER_REGIONS.map((r) => {
+                const isActive = r.selectable && activeId === r.id;
+                return (
+                  <path
+                    key={r.id}
+                    d={r.path}
+                    ref={(el) => { regionRefs.current[r.id] = el; }}
+                    role={r.selectable ? "button" : undefined}
+                    aria-label={r.selectable ? r.name : undefined}
+                    aria-pressed={r.selectable ? isActive : undefined}
+                    aria-hidden={r.selectable ? undefined : true}
+                    tabIndex={r.selectable ? (isActive || (!activeId && r.id === neighborhoods[0].id) ? 0 : -1) : undefined}
+                    onClick={r.selectable ? () => selectNeighborhood(r.id) : undefined}
+                    onKeyDown={r.selectable ? (e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        selectNeighborhood(r.id);
+                      } else handleKey(e, r.id, true);
+                    } : undefined}
+                    className={`nv-heatmap-region${r.selectable ? "" : " nv-heatmap-region--context"}${isActive ? " nv-heatmap-region--active" : ""}`}
+                  >
+                    {r.selectable && <title>{r.name}</title>}
+                  </path>
+                );
+              })}
+            </g>
+          </svg>
+        </div>
+        <div className="nv-heatmap-map-label" aria-live="polite" aria-atomic="true">
+          {active && entry ? (
             <>
-              <span className="nv-heatmap-map-selection">
-                <strong className="nv-heatmap-map-name">{activeName}</strong>
-                <span className="nv-heatmap-map-pos">
-                  {sorted.findIndex((n) => n.id === activeId) + 1} of {sorted.length}
-                </span>
-              </span>
-              <span className="nv-heatmap-map-context">
-                {NAVI_LEARN_CONTEXT}
-              </span>
+              <div className="nv-heatmap-map-selection">
+                <strong className="nv-heatmap-map-name">{active.name}</strong>
+                <span className="nv-heatmap-map-pos">{index + 1} of {neighborhoods.length}</span>
+              </div>
+              <h4>{entry.place}</h4>
+              <p className="nv-heatmap-map-context">{entry.note}</p>
+              <a href={entry.href} target="_blank" rel="noopener noreferrer">
+                {entry.source}
+                <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none"
+                  stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M3 13 13 3M4 3h9v9" />
+                </svg>
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
             </>
           ) : (
-            `Select a neighborhood on the map or in the list to preview how Learn would frame each of ${sorted.length} neighborhoods.`
+            <p>Choose a neighborhood to see a place to visit.</p>
           )}
-        </p>
+        </div>
       </div>
-    </div>
+    </figure>
   );
 }

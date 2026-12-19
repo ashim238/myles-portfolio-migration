@@ -45,7 +45,7 @@ describe("NaviDemoEmbed", () => {
     const link = screen.getByRole("link", {
       name: /open full demo in a new tab/i,
     });
-    expect(link).toHaveAttribute("href", "/work/navi/demo/search?q=cooking+in+Astoria");
+    expect(link).toHaveAttribute("href", "/work/navi/demo/search?q=cooking+in+Astoria&via=full-demo");
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener noreferrer");
   });

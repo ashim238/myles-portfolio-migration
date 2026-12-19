@@ -50,9 +50,11 @@ describe("Experience page", () => {
     render(<ExperienceView {...viewProps(e)} />);
     expect(screen.getByRole("heading", { level: 1, name: e.title })).toBeInTheDocument();
     expect(screen.getByRole("navigation", { name: "Sections" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: "Learn" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: "Plan" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: "Go" })).toBeInTheDocument();
+    for (const [label, heading] of [["Learn", "About this experience"], ["Plan", "Plan your visit"], ["Go", "Meeting point"]]) {
+      const button = screen.getByRole("button", { name: label });
+      expect(button.querySelector('svg[aria-hidden="true"]')).toBeInTheDocument();
+      expect(screen.getByRole("heading", { level: 2, name: heading }).closest("section")?.id).toBe(label.toLowerCase());
+    }
     expect(screen.getByRole("button", { name: "Reserve now" })).toBeInTheDocument();
   });
 
@@ -62,11 +64,11 @@ describe("Experience page", () => {
     expect(screen.getByText(/q or r/i)).toBeVisible();
   });
 
-  it("labels reviews as sample content at the point of use", () => {
+  it("uses the same rating in the overview and reviews without repeating the site notice", () => {
     render(<ExperienceView {...viewProps(e)} />);
-    expect(
-      screen.getByText("Sample reviews for this portfolio demo."),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "What guests say" })).toBeVisible();
+    expect(screen.getAllByText(`Rated ${e.rating} out of 5, ${e.reviews} reviews`)).toHaveLength(2);
+    expect(screen.queryByText("Sample reviews for this portfolio demo.")).not.toBeInTheDocument();
   });
 
   it("marks Learn as the initial active section", () => {
@@ -75,11 +77,9 @@ describe("Experience page", () => {
   });
 
   it("links every Hosted-by name to the host page", () => {
-    // The host is named in two places now: the Learn intro and the booking
-    // sidebar's trust footer. Both must resolve to the same host page.
     render(<ExperienceView {...viewProps(e)} />);
     const hostLinks = screen.getAllByRole("link", { name: e.host.name });
-    expect(hostLinks.length).toBeGreaterThan(0);
+    expect(hostLinks).toHaveLength(1);
     for (const link of hostLinks) {
       expect(link).toHaveAttribute("href", `/work/navi/demo/host/${e.host.slug}`);
     }
@@ -91,6 +91,9 @@ describe("Experience page", () => {
     // one in the Learn section (ImpactSignal), one in the booking card.
     const links = container.querySelectorAll(`a[href="${href}"]`);
     expect(links.length).toBe(2);
+    for (const link of links) {
+      expect(link).toHaveAccessibleName(/^Local impact /);
+    }
   });
 
   it("uses each experience's own theme in the impact link, not a fixed value", () => {

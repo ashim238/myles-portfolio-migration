@@ -33,8 +33,10 @@ describe("HOSTS record", () => {
     for (const host of hosts) {
       const experience = EXPERIENCES.find((item) => item.host.slug === host.slug);
       expect(experience).toBeDefined();
-      expect(host.bio).toContain(experience!.title);
+      if (experience!.host.bio) expect(host.bio).toBe(experience!.host.bio);
+      else expect(host.bio).toContain(experience!.title);
       expect(host.bio).toContain(host.neighborhood);
+      expect(host.bio).not.toContain(`in ${host.neighborhood} in ${host.neighborhood}`);
     }
   });
 });

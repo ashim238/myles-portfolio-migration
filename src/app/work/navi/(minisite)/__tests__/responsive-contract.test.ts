@@ -46,18 +46,11 @@ describe("Navi responsive contract", () => {
     );
   });
 
-  it("keeps the mobile booking-flow spine centered on its markers", () => {
+  it("stacks the booking steps based on the available board width", () => {
+    expect(portfolioCss).toContain("@container (width < 40rem)");
     expect(portfolioCss).toMatch(
-      /@keyframes nv-research-route-draw-vertical[\s\S]*?translateX\(-50%\) scaleY\(0\)[\s\S]*?translateX\(-50%\) scaleY\(1\)/,
+      /@container \(width < 40rem\)[\s\S]*?\.nv-research-booking\s*\{[^}]*grid-template-columns: 1fr;/,
     );
-    expect(portfolioCss).toMatch(
-      /@media \(max-width: 700px\)[\s\S]*?\.nv-research-route\s*\{[^}]*transform:\s*translateX\(-50%\) scaleY\(1\)/,
-    );
-  });
-
-  it("scopes case-study specimen labels away from the embedded system page", () => {
-    expect(portfolioCss).toContain(".nv-page .nv-specimen-label");
-    expect(portfolioCss).not.toMatch(/\n\.nv-specimen-label\s*\{/);
   });
 
   it("contains every playground layer without taking horizontal scrolling away from code", () => {
@@ -127,7 +120,7 @@ describe("Navi responsive contract", () => {
   it("keeps the standalone system surface light and on Navi semantic ink", () => {
     expect(systemPage).toContain('className="nv-system nv-ui"');
     expect(portfolioCss).toMatch(
-      /:root\[data-theme="dark"\] \.reader-mode :is\(\s*\.nv-type-cell,\s*\.nv-swatch,\s*\.nv-composition-strip,\s*\.nv-composition-card,\s*\.nv-form-column\s*\)/,
+      /:root\[data-theme="dark"\] \.reader-mode :is\(\s*\.nv-type-cell,\s*\.nv-swatch,\s*\.nv-form-column\s*\)/,
     );
     expect(portfolioCss).toMatch(
       /\.nv-type-label\s*\{[^}]*color:\s*var\(--nv-text-muted, var\(--muted\)\);/,

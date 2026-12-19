@@ -27,7 +27,7 @@ export type Experience = {
   price: number;
   rating: number;
   reviews: number;
-  host: { slug: string; name: string };
+  host: { slug: string; name: string; bio?: string };
   photos: { src: string; alt: string }[];
   impactPhrase: string;
   impactStatement: string;
@@ -41,7 +41,9 @@ export type Experience = {
   upcomingCount: number;
   duration: string;
   groupSize: string;
-  language: string;
+  /** Languages the full activity is offered in. */
+  languages: [string, ...string[]];
+  limitedLanguage?: string;
   spotsLeft?: number;
   included: string[];
   /** monthsAgo is resolved to a relative month label at render (0 = this month). */
@@ -118,7 +120,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 3,
     duration: "2 hours",
     groupSize: "Up to 4 people",
-    language: "English",
+    languages: ["English"],
     spotsLeft: 3,
     included: [
       "A licensed carriage driver",
@@ -193,7 +195,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 2,
     duration: "4 hours",
     groupSize: "Up to 60 people",
-    language: "English",
+    languages: ["English"],
     included: [
       "Entry to the day party",
       "A welcome drink",
@@ -262,7 +264,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 2,
     duration: "2 hours",
     groupSize: "Up to 6 people",
-    language: "English",
+    languages: ["English"],
     spotsLeft: 2,
     included: [
       "All metalworking tools and materials",
@@ -331,7 +333,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 2,
     duration: "90 minutes",
     groupSize: "Up to 12 people",
-    language: "English",
+    languages: ["English"],
     included: [
       "A practicing architect as your guide",
       "A printed map of the route",
@@ -405,7 +407,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 2,
     duration: "3 hours",
     groupSize: "Drop in anytime",
-    language: "English, Spanish, and Mandarin",
+    languages: ["English", "Spanish", "Mandarin"],
     included: [
       "Entry by suggested donation",
       "A vendor map for the evening",
@@ -472,7 +474,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 2,
     duration: "3 hours",
     groupSize: "Up to 6 people",
-    language: "English",
+    languages: ["English"],
     spotsLeft: 4,
     included: [
       "All ingredients and equipment",
@@ -542,7 +544,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 2,
     duration: "2 hours",
     groupSize: "Up to 10 people",
-    language: "English and Polish",
+    languages: ["English", "Polish"],
     included: [
       "A working muralist as your guide",
       "Introductions to two featured artists",
@@ -610,7 +612,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 2,
     duration: "90 minutes",
     groupSize: "Up to 12 people",
-    language: "English",
+    languages: ["English"],
     spotsLeft: 5,
     included: [
       "An architect and longtime resident as guide",
@@ -644,7 +646,11 @@ export const EXPERIENCES: Experience[] = [
     price: 68,
     rating: 4.88,
     reviews: 134,
-    host: { slug: "eleni-papadopoulos", name: "Eleni Papadopoulos" },
+    host: {
+      slug: "eleni-papadopoulos",
+      name: "Eleni Papadopoulos",
+      bio: "Eleni teaches you to make spanakopita, tiropita, and baklava at her family’s bakery in Astoria. Her grandmother brought the recipes from Thessaloniki.",
+    },
     photos: [
       { src: "/projects/navi-demo/greek-baking-1.jpg", alt: "Hands rolling phyllo dough" },
       { src: "/projects/navi-demo/greek-baking-2.jpg", alt: "Tray of freshly baked baklava" },
@@ -678,7 +684,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 2,
     duration: "3 hours",
     groupSize: "Up to 8 people",
-    language: "English and Greek",
+    languages: ["English", "Greek"],
     spotsLeft: 3,
     included: [
       "All ingredients and equipment",
@@ -746,7 +752,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 2,
     duration: "2 hours",
     groupSize: "Up to 10 people",
-    language: "English and Spanish",
+    languages: ["English", "Spanish"],
     included: [
       "A community organizer as your guide",
       "Tastings at each bodega stop",
@@ -814,7 +820,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 2,
     duration: "3 hours",
     groupSize: "Up to 15 people",
-    language: "English and Spanish",
+    languages: ["English", "Spanish"],
     included: [
       "Gloves and all garden tools",
       "Guidance from the lead gardeners",
@@ -881,7 +887,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 2,
     duration: "2 hours",
     groupSize: "Up to 40 people",
-    language: "English, Mandarin, and Korean",
+    languages: ["English", "Mandarin", "Korean"],
     spotsLeft: 6,
     included: [
       "A shared community meal",
@@ -950,7 +956,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 2,
     duration: "2 hours",
     groupSize: "Up to 12 people",
-    language: "English and Cantonese",
+    languages: ["English", "Cantonese"],
     spotsLeft: 4,
     included: [
       "A fourth-generation Chinatown guide",
@@ -1024,7 +1030,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 2,
     duration: "2 hours",
     groupSize: "Up to 8 people",
-    language: "English",
+    languages: ["English"],
     spotsLeft: 2,
     included: [
       "A guided listening session on vinyl",
@@ -1093,7 +1099,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 2,
     duration: "3 hours",
     groupSize: "Up to 30 people",
-    language: "English",
+    languages: ["English"],
     included: [
       "Two live ensemble sets",
       "A late-night jam session",
@@ -1161,7 +1167,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 2,
     duration: "2 hours",
     groupSize: "Up to 15 people",
-    language: "English and Italian",
+    languages: ["English", "Italian"],
     included: [
       "A third-generation boardwalk guide",
       "A Nathan's hot dog stop",
@@ -1229,7 +1235,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 2,
     duration: "3 hours",
     groupSize: "Up to 10 people",
-    language: "English and Mandarin",
+    languages: ["English", "Mandarin"],
     spotsLeft: 5,
     included: [
       "Tastings at five dumpling stalls",
@@ -1298,7 +1304,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 2,
     duration: "2.5 hours",
     groupSize: "Up to 10 people",
-    language: "English, Hindi, and Bengali",
+    languages: ["English", "Hindi", "Bengali"],
     spotsLeft: 4,
     included: [
       "Tastings across four cuisines",
@@ -1367,7 +1373,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 2,
     duration: "2 hours",
     groupSize: "Up to 10 people",
-    language: "English",
+    languages: ["English"],
     spotsLeft: 6,
     included: [
       "Entry to six galleries",
@@ -1436,7 +1442,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 2,
     duration: "2 hours",
     groupSize: "Up to 8 people",
-    language: "English",
+    languages: ["English"],
     spotsLeft: 3,
     included: [
       "Entry to five artist-run spaces",
@@ -1505,7 +1511,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 2,
     duration: "2 hours",
     groupSize: "Up to 12 people",
-    language: "English and Spanish",
+    languages: ["English", "Spanish"],
     spotsLeft: 5,
     included: [
       "A writer from the Bronx scene as guide",
@@ -1572,7 +1578,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 3,
     duration: "75 minutes",
     groupSize: "Up to 14 people",
-    language: "English",
+    languages: ["English"],
     spotsLeft: 5,
     included: [
       "Guided breath-led practice for all levels",
@@ -1630,7 +1636,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 2,
     duration: "60 minutes",
     groupSize: "Up to 20 people",
-    language: "English",
+    languages: ["English"],
     included: [
       "Two pace groups so nobody gets dropped",
       "Bag drop at the start",
@@ -1688,7 +1694,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 3,
     duration: "2 hours",
     groupSize: "Up to 10 people",
-    language: "English",
+    languages: ["English"],
     spotsLeft: 3,
     included: [
       "Loaner binoculars while they last",
@@ -1746,7 +1752,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 2,
     duration: "2 hours",
     groupSize: "Up to 8 people",
-    language: "English",
+    languages: ["English"],
     included: [
       "A field guide to a dozen common local plants",
       "Tastes of a few safe edible greens",
@@ -1802,7 +1808,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 3,
     duration: "2 hours",
     groupSize: "Up to 8 people",
-    language: "English",
+    languages: ["English"],
     spotsLeft: 4,
     included: [
       "A guided loop of every stall",
@@ -1858,7 +1864,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 2,
     duration: "90 minutes",
     groupSize: "Up to 6 people",
-    language: "English and Korean",
+    languages: ["English", "Korean"],
     included: [
       "Studio walkthrough with two members",
       "A short hands-on wheel attempt",
@@ -1913,7 +1919,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 3,
     duration: "2 hours",
     groupSize: "Up to 6 people",
-    language: "English and Spanish",
+    languages: ["English", "Spanish"],
     spotsLeft: 3,
     included: [
       "A ball to borrow if you need one",
@@ -1969,7 +1975,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 2,
     duration: "2 hours",
     groupSize: "Up to 8 people",
-    language: "English and Italian",
+    languages: ["English", "Italian"],
     spotsLeft: 5,
     included: [
       "Climbing shoe and chalk rental",
@@ -2027,7 +2033,8 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 3,
     duration: "1.5 hours",
     groupSize: "Up to 12, kids and grownups",
-    language: "English and some Spanish",
+    languages: ["English"],
+    limitedLanguage: "Spanish",
     spotsLeft: 4,
     included: [
       "A printed story map kids can keep",
@@ -2085,7 +2092,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 2,
     duration: "2 hours",
     groupSize: "Up to 10 across families",
-    language: "English and Greek",
+    languages: ["English", "Greek"],
     included: [
       "All rescued fabric, felt, and trims",
       "Aprons and shared tools",
@@ -2142,7 +2149,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 3,
     duration: "2 hours",
     groupSize: "Up to 8 people",
-    language: "English",
+    languages: ["English"],
     spotsLeft: 3,
     included: [
       "Light-reading and composition coaching",
@@ -2200,7 +2207,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 2,
     duration: "2.5 hours",
     groupSize: "Up to 10 people",
-    language: "English",
+    languages: ["English"],
     spotsLeft: 5,
     included: [
       "A binder of matched film stills",
@@ -2258,7 +2265,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 3,
     duration: "2 hours",
     groupSize: "Up to 12 people",
-    language: "English",
+    languages: ["English"],
     spotsLeft: 4,
     included: [
       "A licensed captain and two crew",
@@ -2316,7 +2323,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 2,
     duration: "1.5 hours",
     groupSize: "Up to 8 people",
-    language: "English",
+    languages: ["English"],
     included: [
       "Kayak, paddle, and life vest",
       "A short dockside lesson",
@@ -2371,7 +2378,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 3,
     duration: "2.5 hours",
     groupSize: "Up to 6 people",
-    language: "English and Spanish",
+    languages: ["English", "Spanish"],
     spotsLeft: 2,
     included: [
       "A guided route through five shops",
@@ -2428,7 +2435,7 @@ export const EXPERIENCES: Experience[] = [
     upcomingCount: 2,
     duration: "2 hours",
     groupSize: "Up to 8 people",
-    language: "English and Korean",
+    languages: ["English", "Korean"],
     spotsLeft: 5,
     included: [
       "All needles, thread, and patch fabric",

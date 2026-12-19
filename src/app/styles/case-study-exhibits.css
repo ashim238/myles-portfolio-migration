@@ -284,11 +284,6 @@
   color: #77320d;
 }
 
-.reader-mode .nv-research-booking,
-.reader-mode .nv-research-journey {
-  gap: 16px;
-}
-
 @media (max-width:700px) {
 
   .reader-mode.tt-page .tt-outcome-steps {
@@ -371,26 +366,6 @@
     font-size: 15px;
   }
 
-  .reader-mode .nv-research-journey,
-  .reader-mode .nv-research-booking {
-    padding-left: 18px;
-  }
-
-  .reader-mode .nv-research-route {
-    margin-left: 4px;
-  }
-
-  .reader-mode .nv-research-journey > li,
-  .reader-mode .nv-research-booking > li {
-    padding: 14px;
-    border-radius: 2px;
-  }
-
-  .reader-mode .nv-research-journey > li::before,
-  .reader-mode .nv-research-booking > li::before {
-    left: -18px;
-  }
-
   .reader-mode .uf-composer-pinned-body {
     grid-template-columns: 52px minmax(0, 1fr);
     grid-template-areas: "thumb badge" "meta meta";
@@ -459,8 +434,7 @@
   max-inline-size: 72ch;
 }
 
-.reader-mode.tt-page .tt-preview-process-card > header > span,
-.reader-mode .nv-composition-eyebrow {
+.reader-mode.tt-page .tt-preview-process-card > header > span {
   font-size: 0.8125rem;
   line-height: 1.35;
 }
