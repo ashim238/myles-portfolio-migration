@@ -134,7 +134,7 @@ export const READER_EVIDENCE_MAPS = {
         interpretation:
           "The heatmap was super surface-level. Learn, Plan, Go was our attempt to remove some of the barriers to branching out and exploring the city.",
         caveat:
-          "Fourteen responses, including two from local businesses, informed the concept but do not represent all New Yorkers.",
+          "I surveyed 14 NYC residents. I sent two businesses a separate questionnaire and spoke with NYC Tourism. The survey can’t speak for all New Yorkers.",
       },
       {
         chapterId: "nv-framework",
@@ -155,7 +155,7 @@ export const READER_EVIDENCE_MAPS = {
       {
         chapterId: "nv-build",
         dominantClaim:
-          "The team tested the Figma homepage and search, then I later rebuilt the component system and individual booking flow in React.",
+          "Classmates reviewed our homepage and search in Figma. After the semester, I rebuilt the components and individual booking flow in React.",
         claimClass: "behavioral",
         evidenceState: "built",
         dominantProof: {

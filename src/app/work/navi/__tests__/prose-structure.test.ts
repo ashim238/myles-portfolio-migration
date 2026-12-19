@@ -2,10 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
-import {
-  NAVI_SURVEY_META,
-  NAVI_SURVEY_STATS,
-} from "@/lib/navi-survey-data";
+import { NAVI_SURVEY_META } from "@/lib/navi-survey-data";
 
 const pagePath = "src/app/work/navi/page.tsx";
 const page = readFileSync(resolve(process.cwd(), pagePath), "utf8");
@@ -155,15 +152,17 @@ describe("Navi case-study structure", () => {
 
     expect(headings).toEqual([
       { id: "nv-heatmap", title: "Our first prototype" },
-      { id: "nv-research", title: "What travel platforms already offered" },
+      { id: "nv-research", title: "From research to three archetypes" },
       { id: "nv-system", title: "What classmates noticed" },
       { id: "nv-screens", title: "From Figma to a working reservation" },
     ]);
   });
 
   it("connects the first chapter to the working sample before the heatmap", () => {
-    const start = prose.indexOf('href="/work/navi/demo/search?q=cooking+in+Astoria"');
-    expect(start).toBeGreaterThan(prose.indexOf("The Manhattan heatmap was our first idea"));
+    const start = prose.indexOf('href="/work/navi/demo/search?q=cooking+in+Astoria&via=pastry"');
+    const premise = prose.indexOf("Our first idea was a heatmap of Manhattan");
+    expect(premise).toBeGreaterThan(-1);
+    expect(start).toBeGreaterThan(premise);
     expect(start).toBeLessThan(prose.indexOf("<HeatmapExplorer"));
     expect(prose).toContain("sample confirmation without being charged");
     expect(page).toContain('id="nv-scope"');
@@ -186,12 +185,13 @@ describe("Navi case-study structure", () => {
       .slice(prose.indexOf("<ProjectToc"))
       .replace(/\s+/g, " ");
     const storyMarkers = [
-      "The Manhattan heatmap was our first idea",
-      "resident and stakeholder responses",
-      "overcrowdingStat.count",
+      "a cooking class in Astoria",
+      "I surveyed 14 NYC residents",
+      "<SurveyResponseChart",
+      "<NaviResearchArtifacts",
       "Learn, Plan, Go",
       "After the semester, I rebuilt the system",
-      "Next research",
+      "What I’d explore",
     ];
 
     for (const [current, next] of storyMarkers
@@ -204,17 +204,17 @@ describe("Navi case-study structure", () => {
     }
 
     expect(prose.match(/After the semester, I rebuilt the system/gi) ?? []).toHaveLength(1);
-    expect(page).toContain('href="/work/navi/demo"');
-    expect(page).toContain('href="/work/navi/system"');
+    expect(page).toContain('href="/work/navi/demo?via=listings"');
+    expect(page).toContain('href="/work/navi/system?via=library"');
   });
 
   it("lets the heatmap and research board carry their details without losing boundaries", () => {
-    expect(prose).toContain("The Manhattan heatmap was our first idea");
-    expect(prose).toContain("no live tourist-density or geo-analytics data");
-    expect(prose).toContain("internal planning artifacts");
-    expect(prose).toContain("with no engineering handoff");
-    expect(prose).toContain("Cost, location, and event type were non-negotiable");
-    expect(prose).toContain("“Going Fast” reflected remaining availability");
+    expect(prose).toContain("Our first idea was a heatmap of Manhattan");
+    expect(prose).toContain("didn’t have live data on where tourists were going");
+    expect(prose).toContain("trips I’d mapped out");
+    expect(prose).toContain("our studio project stayed in Figma");
+    expect(prose).toContain("activity, location, and price still mattered most to me");
+    expect(prose).toContain("“Going Fast” would take priority when spots ran low");
     expect(prose).not.toContain(
       "A Manhattan heatmap turned the routing premise into an exploratory artifact.",
     );
@@ -230,45 +230,35 @@ describe("Navi case-study structure", () => {
     expect(prose).not.toContain(
       "The current demo makes the interaction model clickable.",
     );
-    expect(prose).toContain("Individual reservations");
-    expect(page).toContain("I could see NYC Tourism as a future partner");
+    expect(prose).toContain("Sample reservations for one");
+    expect(page).toContain("A possible partnership with NYC Tourism");
     expect(prose).toMatch(/still need to test the React demo with visitors and local hosts/i);
     expect(prose).toMatch(/I’d ask someone to find a cooking class in Astoria without naming the bakery/);
     expect(prose).not.toContain("The portfolio rebuild makes the concept easier to inspect");
     expect(prose).not.toContain("The graduate-studio concept did not ship");
     expect(prose).toContain("Working now");
-    expect(prose).toContain("Next research");
-    expect(prose).toContain("Deeper Learn pages");
-    expect(prose).toContain("Local host and business onboarding");
-    expect(prose.indexOf("Group reservations")).toBeGreaterThan(prose.indexOf("Next research"));
+    expect(prose).toContain("What I’d explore");
+    expect(prose).toContain("More neighborhood guides");
+    expect(prose).toContain("How hosts list activities");
+    expect(prose.indexOf("Group bookings")).toBeGreaterThan(prose.indexOf("What I’d explore"));
+    expect(prose).toContain("I don’t think we ever settled on how to rank the results");
     expect(prose).not.toContain("Current rebuild");
-    expect(prose).toContain('href="/work/navi/demo"');
-    expect(prose).toContain('href="/work/navi/system"');
+    expect(prose).toContain('href="/work/navi/demo?via=closing-demo"');
+    expect(prose).toContain('href="/work/navi/system?via=closing-system"');
     expect(page.indexOf("Working now")).toBeLessThan(
       page.indexOf("<ProjectWorkJump"),
     );
   });
 
   it("counts imported survey display data inside the page-authored prose budget", () => {
-    const [overcrowdingStat, authenticExperienceStat] = NAVI_SURVEY_STATS;
-    const importedSurveyDisplay = [
-      String(overcrowdingStat.count),
-      String(NAVI_SURVEY_META.responseCount),
-      overcrowdingStat.label,
-      String(authenticExperienceStat.count),
-      String(NAVI_SURVEY_META.responseCount),
-      authenticExperienceStat.label,
-      String(NAVI_SURVEY_META.responseCount),
-      String(NAVI_SURVEY_META.localBusinessCount),
-      NAVI_SURVEY_META.source,
-    ];
+    const importedSurveyDisplay = [NAVI_SURVEY_META.source];
     const sourceOnlyCount = readerFacingWordCount([pagePath]);
     const completeCount = readerFacingWordCount(
       [pagePath],
       importedSurveyDisplay,
     );
 
-    expect(completeCount - sourceOnlyCount).toBe(20);
+    expect(completeCount - sourceOnlyCount).toBe(10);
     expect(completeCount).toBeLessThanOrEqual(800);
   });
 

@@ -8,7 +8,8 @@ export function ProjectEvidenceDisclosure({
   children: ReactNode;
 }) {
   return (
-    <details className="project-evidence-disclosure">
+    // A fragment link can cause the browser to set "open" before hydration.
+    <details className="project-evidence-disclosure" suppressHydrationWarning>
       <summary>
         <span>{summary}</span>
         <span className="project-evidence-disclosure-mark" aria-hidden="true" />

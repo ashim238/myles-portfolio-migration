@@ -66,7 +66,7 @@ export function FeedView({
   const [visibleCount, setVisibleCount] = useState(() => readVisibleCount(params, experiences.length));
 
   const allLanguages = useMemo(
-    () => Array.from(new Set(experiences.map((e) => e.language))).sort(),
+    () => Array.from(new Set(experiences.flatMap((e) => e.languages))).sort(),
     [experiences],
   );
   const allNeighborhoods = useMemo(
@@ -89,7 +89,9 @@ export function FeedView({
         if (!inPrice(e.price)) return false;
         if (!durationMatches(f.duration, e.duration)) return false;
         if (!groupMatches(f.group, e.groupSize)) return false;
-        if (f.languages.length > 0 && !f.languages.includes(e.language)) return false;
+        if (f.languages.length > 0 && !e.languages.some((language) => f.languages.includes(language))) {
+          return false;
+        }
         if (f.neighborhoods.length > 0 && !f.neighborhoods.includes(e.neighborhood)) {
           return false;
         }

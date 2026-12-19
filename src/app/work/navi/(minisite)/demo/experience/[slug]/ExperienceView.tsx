@@ -14,11 +14,41 @@ import { type Experience, type BookingDate } from "@/lib/navi/demo-data";
 import { motionSafeScrollBehavior } from "@/lib/navi/motion";
 import { slugify } from "@/lib/navi/slug";
 
+const languageList = new Intl.ListFormat("en-US");
+
 const SECTIONS = [
-  { id: "learn", label: "Learn" },
-  { id: "plan", label: "Plan" },
-  { id: "go", label: "Go" },
+  {
+    id: "learn",
+    label: "Learn",
+    icon: <path d="M12 6c-3-2-6-2.5-10-1v14c4-1.5 7-1 10 1 3-2 6-2.5 10-1V5c-4-1.5-7-1-10 1v14" />,
+  },
+  {
+    id: "plan",
+    label: "Plan",
+    icon: <path d="m3 6.5 2 2 3.5-4M12 7h9M3 16l2 2 3.5-4M12 16.5h9" />,
+  },
+  {
+    id: "go",
+    label: "Go",
+    icon: <>
+      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+      <circle cx="12" cy="10" r="2.75" />
+    </>,
+  },
 ] as const;
+
+const sectionItems = SECTIONS.map(({ id, label, icon }) => ({
+  id,
+  label: (
+    <>
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        {icon}
+      </svg>
+      {label}
+    </>
+  ),
+}));
 
 // Pure view: booking `dates` and `reviewDates` are computed from today by the
 // server page and handed in, so this component never touches the clock and
@@ -80,24 +110,38 @@ export function ExperienceView({
       <p className="nv-detail-back">
         <Link href={resultsLink(params, e.slug)}>← Back to results</Link>
       </p>
-      <div className="nv-detail-jacket">
-        <header className="nv-detail-head">
-          <h1>{e.title}</h1>
+      <header className="nv-detail-head">
+        <h1>{e.title}</h1>
+        <div className="nv-detail-summary">
+          <div className="nv-detail-host">
+            <Avatar name={e.host.name} size="sm" decorative />
+            <span>
+              <span className="nv-detail-byline">Hosted by </span>
+              <Link href={`/work/navi/demo/host/${e.host.slug}`} className="nv-detail-host-link">
+                {e.host.name}
+              </Link>
+            </span>
+            <Rating value={e.rating} reviews={e.reviews} />
+          </div>
           <ul className="nv-detail-facts" aria-label="At a glance">
             <li>{e.duration}</li>
             <li>{e.groupSize}</li>
-            <li>{e.language}</li>
+            <li>
+              {languageList.format(
+                e.limitedLanguage ? [...e.languages, `some ${e.limitedLanguage}`] : e.languages,
+              )}
+            </li>
           </ul>
-        </header>
-        <GalleryCarousel photos={e.photos} />
-      </div>
+        </div>
+      </header>
       <div className="nv-detail-body">
         <div className="nv-detail-main">
+          <GalleryCarousel photos={e.photos} />
           <PillRow
             ariaLabel="Sections"
             role="navigation"
             className="nv-pill-row--sticky-section-nav"
-            items={SECTIONS.map((s) => ({ id: s.id, label: s.label }))}
+            items={sectionItems}
             activeId={active}
             onSelect={goTo}
             extraAttrs={(_, isActive) => ({
@@ -106,16 +150,9 @@ export function ExperienceView({
           />
 
           <section id="learn" aria-labelledby="learn-heading" className="nv-detail-section">
-            <h2 id="learn-heading" className="nv-detail-section-heading">Learn</h2>
-            <p className="nv-detail-host">
-              <Avatar name={e.host.name} size="sm" decorative /> Hosted by{" "}
-              <Link href={`/work/navi/demo/host/${e.host.slug}`} className="nv-detail-host-link">
-                {e.host.name}
-              </Link>
-            </p>
+            <h2 id="learn-heading" className="nv-detail-section-heading">About this experience</h2>
             <p className="nv-detail-prose">{e.learn}</p>
-            <Rating value={e.rating} reviews={e.reviews} />
-            <ImpactSignal as="div" href={`/work/navi/demo/impact#${e.impactTheme}`}>
+            <ImpactSignal showLabel href={`/work/navi/demo/impact#${e.impactTheme}`}>
               {e.impactStatement}
             </ImpactSignal>
             <div className="nv-included">
@@ -129,22 +166,20 @@ export function ExperienceView({
           </section>
 
           <section id="plan" aria-labelledby="plan-heading" className="nv-detail-section">
-            <h2 id="plan-heading" className="nv-detail-section-heading">Plan</h2>
+            <h2 id="plan-heading" className="nv-detail-section-heading">Plan your visit</h2>
             <Accordion
               items={[
                 { id: "bring", title: "What to bring", content: e.plan.bring },
                 { id: "commitments", title: "Pre-arrival commitments", content: e.plan.commitments },
-                { id: "impact", title: "Impact initiative", content: e.plan.impactDetail },
+                { id: "impact", title: "Where your booking goes", content: e.plan.impactDetail },
               ]}
             />
           </section>
 
           <section id="go" aria-labelledby="go-heading" className="nv-detail-section">
-            <h2 id="go-heading" className="nv-detail-section-heading">Go</h2>
-            <h3 className="nv-detail-where-heading">Where?</h3>
-            <p>{e.go.addressLine1}</p>
-            <p>{e.go.addressLine2}</p>
-            <p className="nv-detail-where-nb">
+            <h2 id="go-heading" className="nv-detail-section-heading">Meeting point</h2>
+            <p>{e.go.addressLine1}<br />{e.go.addressLine2}</p>
+            <p>
               <Link
                 href={`/work/navi/demo/neighborhood/${slugify(e.neighborhood)}`}
                 className="nv-detail-nb-link"
@@ -178,9 +213,6 @@ export function ExperienceView({
           impact={e.impactPhrase}
           impactHref={`/work/navi/demo/impact#${e.impactTheme}`}
           spotsLeft={e.spotsLeft}
-          host={e.host}
-          rating={e.rating}
-          reviews={e.reviews}
           onReserve={() => {
             /* demo: state lives inside BookingCard */
           }}

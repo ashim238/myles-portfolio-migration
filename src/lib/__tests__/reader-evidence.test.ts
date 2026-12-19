@@ -177,6 +177,8 @@ describe("Reader evidence maps", () => {
     expect(READER_EVIDENCE_MAPS.navi.portfolioSignal).toBe(
       "I worked from 14 responses and built the Figma design system. I later rebuilt the booking flow in React.",
     );
+    expect(insights.caveat).toMatch(/14 NYC residents.*two businesses a separate questionnaire/);
+    expect(insights.caveat).not.toContain("including two from local businesses");
     expect(insights.dominantClaim).toBe(
       "From what I remember, people wanted a deeper level of engagement with a neighborhood and its offerings.",
     );

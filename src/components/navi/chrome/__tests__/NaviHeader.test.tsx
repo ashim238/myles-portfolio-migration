@@ -20,7 +20,7 @@ describe("NaviHeader", () => {
     ).toBeInTheDocument();
   });
 
-  it("returns to the top-level case study when the demo is embedded", () => {
+  it("returns direct visitors to the start of the top-level case study", () => {
     render(<NaviHeader />);
     expect(screen.getByRole("link", { name: /case study/i })).toHaveAttribute(
       "href",
@@ -28,6 +28,28 @@ describe("NaviHeader", () => {
     );
     expect(screen.getByRole("link", { name: /case study/i })).toHaveAttribute("target", "_top");
     expect(screen.getByRole("link", { name: "Explore" })).not.toHaveAttribute("target");
+  });
+
+  it.each([
+    ["card", "#nv-activity-type"],
+    ["pastry", "#nv-booking"],
+    ["listings", "#nv-listings"],
+    ["library", "#nv-library"],
+    ["unrecognized", ""],
+  ])("returns to the original %s entry after browsing within the demo", (via, hash) => {
+    const original = window.location.href;
+    try {
+      window.history.replaceState(null, "", `/work/navi/demo?via=${via}`);
+      const { rerender } = render(<NaviHeader />);
+      window.history.replaceState(null, "", "/work/navi/demo/impact");
+      route.pathname = "/work/navi/demo/impact";
+      rerender(<NaviHeader />);
+      const back = screen.getByRole<HTMLAnchorElement>("link", { name: "Return to case study" });
+      expect(back.pathname).toBe("/work/navi");
+      expect(back.hash).toBe(hash);
+    } finally {
+      window.history.replaceState(null, "", original);
+    }
   });
 
   it("identifies every Navi-owned route as sample portfolio content", () => {
@@ -88,6 +110,13 @@ describe("NaviHeader", () => {
       "page",
     );
     expect(screen.getByRole("link", { name: "Explore" })).not.toHaveAttribute("aria-current");
+  });
+
+  it("keeps guest-facing profiles in Explore, separate from Host an event", () => {
+    route.pathname = "/work/navi/demo/host/eleni-papadopoulos";
+    render(<NaviHeader />);
+    expect(screen.getByRole("link", { name: "Explore" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: "Host an event" })).not.toHaveAttribute("aria-current");
   });
 
   it("gives the desktop current link a visible non-color indicator", () => {

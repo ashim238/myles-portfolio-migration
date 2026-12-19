@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { CaseStudyLink } from "./CaseStudyLink";
 
 const PRODUCT_LINKS = [
   { href: "/work/navi/demo", label: "Explore" },
@@ -11,6 +12,8 @@ const PRODUCT_LINKS = [
 ] as const;
 
 function currentProductPath(pathname: string): string | undefined {
+  // A guest viewing a host profile is still exploring the catalog.
+  if (pathname.startsWith("/work/navi/demo/host/")) return "/work/navi/demo";
   return [...PRODUCT_LINKS]
     .sort((a, b) => b.href.length - a.href.length)
     .find(({ href }) => pathname === href || pathname.startsWith(`${href}/`))?.href;
@@ -32,19 +35,14 @@ export function NaviHeader() {
           </Link>
         </div>
         <nav className="nv-nav" aria-label="Navi project navigation">
-          <Link
-            href="/work/navi"
-            target="_top"
-            className="nv-nav-back"
-            aria-label="Return to case study"
-          >
+          <CaseStudyLink className="nv-nav-back" label="Return to case study">
             <span className="nv-nav-back-wide" aria-hidden="true">
               Return to case study
             </span>
             <span className="nv-nav-back-short" aria-hidden="true">
               Case study
             </span>
-          </Link>
+          </CaseStudyLink>
           {PRODUCT_LINKS.map(({ href, label, ...item }) => (
             <Link
               key={href}

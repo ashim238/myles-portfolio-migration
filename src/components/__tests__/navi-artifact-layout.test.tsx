@@ -3,10 +3,11 @@ import { resolve } from "node:path";
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import {
-  CompositionStrip,
   HeuristicInsightCards,
   SurveyResponseChart,
 } from "@/components/navi";
+import { ExperienceCard } from "@/components/navi/demo/ExperienceCard";
+import { getExperienceBySlug } from "@/lib/navi/demo-data";
 import { NAVI_HEURISTIC_INSIGHTS } from "@/lib/navi-heuristic-data";
 
 const styles = readFileSync(
@@ -23,6 +24,8 @@ describe("Navi artifact layout", () => {
     expect(list?.children).toHaveLength(NAVI_HEURISTIC_INSIGHTS.length);
     for (const item of list?.children ?? []) {
       expect(item.tagName).toBe("LI");
+      expect(item.querySelector("button")).toHaveAccessibleName(/enlarge original screenshot/i);
+      expect(item.querySelector("img")).toBeInTheDocument();
     }
     expect(styles).toMatch(
       /\.nv-heuristic\s*\{[^}]*margin: 2rem 0 0;[^}]*padding: 0;[^}]*list-style: none;/,
@@ -40,18 +43,6 @@ describe("Navi artifact layout", () => {
     }
   });
 
-  it("keeps composition-card feedback flat and restrained", () => {
-    expect(styles).not.toMatch(
-      /\.nv-composition-cards\s*\{[^}]*perspective:/,
-    );
-    expect(styles).toMatch(
-      /\.nv-composition-card:hover\s*\{[^}]*transform: translateY\(-2px\);[^}]*border-color: var\(--nv-accent-line\);[^}]*background:/,
-    );
-    expect(styles).not.toMatch(
-      /\.nv-composition-card:hover\s*\{[^}]*box-shadow:/,
-    );
-  });
-
   it("owns readable heuristic-card colors independently of the surrounding theme", () => {
     expect(styles).toMatch(
       /\.nv-heuristic\s*\{[^}]*--nv-heuristic-surface:\s*#efede5;[^}]*--nv-heuristic-ink:\s*#242923;[^}]*--nv-heuristic-muted:\s*#50554d;[^}]*--nv-heuristic-line:\s*#bb4a14;/,
@@ -60,45 +51,36 @@ describe("Navi artifact layout", () => {
       /\.nv-heuristic-card\s*\{[^}]*border-left:\s*3px solid var\(--nv-heuristic-line\);[^}]*background:\s*var\(--nv-heuristic-surface\);[^}]*color:\s*var\(--nv-heuristic-ink\);/,
     );
     expect(styles).toMatch(
-      /\.nv-heuristic-card h3\s*\{[^}]*color:\s*var\(--nv-heuristic-ink\);/,
+      /\.nv-heuristic-card h4\s*\{[^}]*color:\s*var\(--nv-heuristic-ink\);/,
     );
     expect(styles).toMatch(
       /\.nv-heuristic-card p\s*\{[^}]*color:\s*var\(--nv-heuristic-muted\);/,
     );
   });
 
-  it("keeps the Navi specimen grounded in inspectable neighborhood context", () => {
-    const { container } = render(<CompositionStrip />);
-
-    expect(container).toHaveTextContent("Plan with the neighborhood in view");
-    expect(container).toHaveTextContent(
-      "Dim sum counters and tea shops, with context beyond star ratings.",
+  it("keeps the activity label separate from the title on the linked React example", () => {
+    const activity = getExperienceBySlug("astoria-greek-baking");
+    if (!activity) throw new Error("Missing the case study’s Astoria listing");
+    const { container } = render(
+      <ExperienceCard navigation="document" experience={activity} href={`/work/navi/demo/experience/${activity.slug}`} />,
     );
-    expect(container).not.toHaveTextContent("curated by residents");
-    expect(container).not.toHaveTextContent("gives back");
+    const category = container.querySelector(".nv-tag");
+    expect(category).toHaveTextContent("Cooking");
+    expect(category?.nextElementSibling).toHaveTextContent(activity.title);
+    expect(category?.closest("a")).toHaveAttribute("href", "/work/navi/demo/experience/astoria-greek-baking");
   });
 
   it("uses direct evaluator language in the Airbnb findings", () => {
     expect(NAVI_HEURISTIC_INSIGHTS[0].body).toBe(
-      "Nearly every listing we reviewed carried the badge, but we couldn't see consistent criteria. That made it less useful as a quick decision signal.",
+      "All six listings had a “Guest favorite” badge. We couldn’t tell why only some had a trophy.",
     );
   });
 
-  it("keeps the mobile research route in a dedicated gutter beside the cards", () => {
-    const mobile = styles.slice(styles.indexOf("@media (max-width: 700px)"));
-
-    expect(mobile).toMatch(
-      /\.nv-research-artifact\s*\{[^}]*--nv-mobile-rail-x:\s*1rem;[^}]*--nv-mobile-rail-gutter:\s*2\.75rem;/,
-    );
-    expect(mobile).toMatch(
-      /\.nv-research-journey,\s*\.nv-research-booking\s*\{[^}]*padding-left:\s*var\(--nv-mobile-rail-gutter\);/,
-    );
-    expect(mobile).toMatch(
-      /\.nv-research-journey > li,\s*\.nv-research-booking > li\s*\{[^}]*padding:\s*1rem;/,
-    );
-    expect(mobile).toMatch(
-      /\.nv-research-journey > li::before,\s*\.nv-research-booking > li::before\s*\{[^}]*left:\s*calc\(var\(--nv-mobile-rail-x\) - var\(--nv-mobile-rail-gutter\)\);/,
-    );
+  it("shows the goal and response labels inside each narrow journey row", () => {
+    const narrow = styles.slice(styles.indexOf("@container (width < 40rem)"));
+    expect(narrow).toContain(".nv-journey-columns { display: none; }");
+    expect(narrow).toMatch(/\.nv-research-journey dl\s*\{[^}]*grid-template-columns: 1fr;/);
+    expect(narrow).not.toMatch(/\.nv-research-journey dt\s*\{[^}]*display: none/);
   });
 
   it("keeps paper-backed Navi artifacts independent of the surrounding theme", () => {
@@ -106,7 +88,7 @@ describe("Navi artifact layout", () => {
       /\.reader-mode\.reader-mode\.nv-page\s*\{[^}]*--nv-ink:\s*#4a414d;[^}]*--nv-accent-text:\s*#9f3f0d;[^}]*--nv-ui-bg:\s*#ffffff;/,
     );
     expect(styles).toMatch(
-      /:root\[data-theme="dark"\] \.reader-mode\.reader-mode\.nv-page :is\([\s\S]*?\.nv-composition-strip,[\s\S]*?\.nv-composition-card[\s\S]*?\)\s*\{[^}]*--nv-ui-bg:\s*#ffffff;/,
+      /:root\[data-theme="dark"\] \.reader-mode\.reader-mode\.nv-page :is\([\s\S]*?\.nv-type-cell,[\s\S]*?\.nv-form-column[\s\S]*?\)\s*\{[^}]*--nv-ui-bg:\s*#ffffff;/,
     );
     expect(styles).toMatch(
       /\.reader-mode\.reader-mode\.nv-page \.nv-system-cta-link\s*\{[^}]*background:\s*#c4541a;[^}]*color:\s*#ffffff;/,

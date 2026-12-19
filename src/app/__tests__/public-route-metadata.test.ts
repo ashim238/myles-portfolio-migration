@@ -119,7 +119,7 @@ describe("public route metadata", () => {
       metadata: naviMetadata,
       title: "Navi",
       description:
-        "A regenerative travel platform concept for NYC neighborhood experiences, developed in a graduate studio and rebuilt for this portfolio.",
+        "My team designed Navi to help visitors find and book activities with local businesses in New York. I later built the demo in React.",
       image: "/og/navi",
     },
     {

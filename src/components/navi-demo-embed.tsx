@@ -43,7 +43,7 @@ export function NaviDemoEmbed() {
   );
 
   return (
-    <div className="nv-demo-embed" ref={containerRef}>
+    <div className="nv-demo-embed" id="nv-embedded-demo" tabIndex={-1} role="group" aria-label="Navi sample reservation" ref={containerRef}>
       <div className="nv-demo-embed-chrome">
         <div className="nv-demo-embed-dots" aria-hidden="true">
           <span />
@@ -84,7 +84,8 @@ export function NaviDemoEmbed() {
       </div>
       <div className="nv-demo-embed-cta">
         <Link
-          href="/work/navi/demo/search?q=cooking+in+Astoria"
+          id="nv-full-demo"
+          href="/work/navi/demo/search?q=cooking+in+Astoria&via=full-demo"
           className="nv-system-cta-link reader-control"
           target="_blank"
           rel="noopener noreferrer"

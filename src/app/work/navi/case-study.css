@@ -1,5 +1,10 @@
 /* The activity example uses the same listing as Search. */
+.nv-page :is(.nv-booking-example a, .nv-system-proof-links a, .nv-closing-links a, .nv-demo-embed, .nv-demo-embed-cta a) {
+  scroll-margin-top: 9rem;
+}
+
 .nv-page .nv-booking-example {
+  max-width: 65ch;
   display: grid;
   grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
   background: #f7f5ee;
@@ -52,3 +57,242 @@
 .reader-mode.nv-page .project-work-jump :is(.project-work-jump-view-all, .project-work-jump-position--full, .project-work-jump-position--compact, .project-work-jump-window-titlebar > span),
 .reader-mode.nv-page .book-index .project-toc-readout,
 body:has(.reader-mode.nv-page) .reader-return-label.reader-return-label--compact { font-size: .75rem; }
+
+/* Show the details at the same scale. The lightbox keeps each full Figma row. */
+.nv-card-comparison {
+  container-type: inline-size;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: #253c34;
+}
+.nv-card-comparison figure {
+  display: grid;
+  grid-template-columns: minmax(12rem, 25%) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  margin: 0;
+  padding: clamp(1rem, 2.5cqi, 1.75rem);
+}
+.nv-card-comparison figure + figure { border-top: 1px solid #d9ddd9; }
+.nv-card-comparison figcaption {
+  font: 400 1rem/1.45 var(--font-navi-ui), sans-serif;
+  color: inherit;
+}
+.nv-card-comparison figcaption strong {
+  display: block;
+  margin-bottom: .4rem;
+  font: 600 1.25rem/1.15 var(--font-navi-display), sans-serif;
+}
+.nv-card-comparison .expandable-trigger {
+  position: relative;
+  height: auto;
+  aspect-ratio: 974 / 316;
+  overflow: hidden;
+  align-self: center;
+}
+.nv-card-comparison .expandable-trigger svg {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  padding: 4px;
+  box-sizing: content-box;
+  color: #253c34;
+  background: #fff;
+  border: 1px solid #b9c4be;
+  border-radius: 50%;
+}
+.nv-card-comparison img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left bottom;
+}
+@container (max-width: 725px) {
+  .nv-card-comparison figure { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 545px) {
+  /* Keep the two examples named in the captions in view on phones. */
+  .nv-card-comparison .expandable-trigger { aspect-ratio: 650 / 316; }
+  .nv-card-comparison img {
+    width: calc(100% * 974 / 650);
+    max-width: none;
+    margin-inline-start: calc(100% * -324 / 650);
+  }
+}
+
+/* Pair the design decision with the actual, linked catalogue card. */
+.nv-activity-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 36%);
+  gap: 1rem clamp(1.25rem, 4vw, 3rem);
+  scroll-margin-top: 8rem;
+}
+.nv-activity-example .project-section-body:first-child { align-self: end; }
+.nv-activity-example .nv-ui.nv-feed {
+  grid-area: 1 / 2 / span 2;
+  place-self: center;
+  --nv-font-display: var(--font-navi-display);
+  --nv-font-body: var(--font-navi-ui);
+  width: 100%;
+  max-width: 22rem;
+  padding: 0;
+  background: transparent;
+}
+@media (max-width: 760px) {
+  .nv-activity-example { grid-template-columns: minmax(0, 1fr); }
+  .nv-activity-example .nv-ui.nv-feed { grid-area: auto; }
+}
+
+/* Details of the original images from the later Airbnb assignment. */
+.nv-audit { container-type: inline-size; scroll-margin-top: 11rem; }
+.reader-mode.nv-page .nv-audit > p {
+  max-width: 70ch;
+  margin: 0 0 1.25rem;
+  font: 400 1rem/1.55 var(--font-navi-ui), sans-serif;
+}
+.reader-mode.nv-page .nv-heuristic {
+  grid-template-columns: 1fr;
+  gap: 0;
+  padding: 0 clamp(1rem, 3cqi, 2rem);
+  margin: 0;
+}
+.reader-mode.nv-page .nv-heuristic-card {
+  display: grid;
+  grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+  gap: clamp(1rem, 3cqi, 2rem);
+  align-items: center;
+  padding: clamp(1rem, 2.5cqi, 1.6rem) 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  transform: none;
+}
+.reader-mode.nv-page .nv-heuristic-card + li { border-top: 1px solid var(--field-rule); }
+.reader-mode.nv-page .nv-heuristic-card h4 {
+  font: 700 clamp(1.15rem, 2.6cqi, 1.4rem)/1.18 var(--font-navi-ui), sans-serif;
+  color: inherit;
+  margin: 0 0 .4rem;
+}
+.reader-mode.nv-page .nv-heuristic-card p {
+  margin: 0;
+  max-width: 52ch;
+  font: 400 1rem/1.45 var(--font-navi-ui), sans-serif;
+  color: inherit;
+}
+.nv-audit .expandable-trigger {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--field-rule);
+}
+.nv-audit .expandable-trigger img {
+  position: absolute;
+  inset: 0;
+  max-width: none;
+  height: auto;
+  width: var(--sheet-width);
+  transform: translate(var(--left),var(--top));
+}
+/* Coordinates relative to the unmodified audit screenshots. */
+.nv-audit [data-figure="guest-favorite"] { --sheet-width: 194%; --left: -6%; --top: -77.2%; }
+.nv-audit [data-figure="family-filters"] { --sheet-width: 144%; --left: -1.2%; --top: -69.4%; }
+.nv-audit [data-figure="visual-clutter"] { --sheet-width: 197%; --left: -29%; --top: -19%; }
+.nv-audit .expandable-trigger svg {
+  position: absolute;
+  inset: auto .38rem .38rem auto;
+  padding: .3rem;
+  color: #253c34;
+  background: white;
+  border: 1px solid #b9c4be;
+  border-radius: 50%;
+  box-sizing: content-box;
+}
+@container (width < 38rem) {
+  .reader-mode.nv-page .nv-heuristic-card { grid-template-columns: 1fr; gap: .8rem; }
+}
+
+#nv-heatmap { scroll-margin-top: 8.5rem; }
+
+/* Keep the source, traveler and feature together at every width. */
+#nv-research { scroll-margin-top: 11rem; }
+.nv-trips {
+  min-width: 0;
+  container-type: inline-size;
+  font: 400 1rem/1.42 var(--font-navi-ui), sans-serif;
+}
+.nv-trips ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nv-trips :is(.nv-trip-columns, li) {
+  display: grid;
+  column-gap: 5.6cqi;
+  align-items: center;
+}
+.nv-trips .nv-trip-columns {
+  padding-bottom: .78rem;
+  color: var(--field-ink);
+  font-weight: 700;
+  border-bottom: 2px solid var(--field-green);
+}
+.nv-trips li {
+  padding: clamp(1rem, 2.4cqi, 1.55rem) 0;
+  margin: 0;
+  font: inherit;
+  color: var(--field-ink);
+}
+.nv-trips li + li { border-top: 1px solid var(--field-rule); }
+.nv-trips li:last-child { padding-bottom: 0; }
+.nv-trips strong {
+  display: block;
+  font-weight: 700;
+  color: var(--field-green);
+  line-height: 1.25;
+  margin-bottom: .32rem;
+}
+.nv-trips .nv-traveler { position: relative; }
+.nv-trips .nv-traveler h4 {
+  display: flex;
+  align-items: center;
+  gap: .62rem;
+  margin: 0 0 .4rem;
+  font: 600 clamp(1.45rem, 3.1cqi, 1.9rem)/1.15 Georgia, serif;
+  color: var(--field-ink);
+  letter-spacing: -.035em;
+}
+.nv-traveler svg { width: 2.65rem; height: auto; }
+@container (width >= 39rem) {
+  .nv-trips :is(.nv-trip-columns, li) { grid-template-columns: 1.08fr 1fr .83fr; }
+  .nv-traveler::before, .nv-traveler::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 2.3cqi;
+    height: .76rem;
+    background: var(--field-green);
+    clip-path: polygon(0 44%, 80% 44%, 58% 8%, 68% 0, 100% 50%, 68% 100%, 58% 92%, 80% 56%, 0 56%);
+    transform: translateY(-50%);
+  }
+  .nv-traveler::before { left: -4cqi; }
+  .nv-traveler::after { right: -4cqi; }
+}
+@container (width < 39rem) {
+  .nv-trips .nv-trip-columns { display: none; }
+  .nv-trips li {
+    grid-template-columns: 1fr;
+    gap: .8rem;
+    padding: 1.3rem 0;
+  }
+  .nv-trips li:first-child { padding-top: 0; }
+  .nv-trips li + li { border-color: var(--field-green); }
+  .nv-trips li > div:last-child {
+    border-left: 3px solid var(--field-green);
+    padding-left: .75rem;
+  }
+}

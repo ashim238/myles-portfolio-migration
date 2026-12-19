@@ -1,4 +1,4 @@
-import { Avatar } from "@/components/navi/ui";
+import { Avatar, Rating } from "@/components/navi/ui";
 
 type Review = { author: string; date: string; rating: number; quote: string };
 
@@ -16,19 +16,8 @@ export function Reviews({
     <section className="nv-reviews" aria-label="Guest reviews">
       <header className="nv-reviews-head">
         <h2>What guests say</h2>
-        <p className="nv-reviews-summary">
-          <span className="nv-reviews-score" aria-hidden="true">
-            {rating.toFixed(1)}
-          </span>
-          <span className="nv-reviews-count" aria-hidden="true">
-            {count} reviews
-          </span>
-          <span className="nv-sr-only">
-            {rating.toFixed(1)} out of 5 from {count} reviews
-          </span>
-        </p>
+        <Rating value={rating} reviews={count} />
       </header>
-      <p className="nv-reviews-note">Sample reviews for this portfolio demo.</p>
       <ul className="nv-reviews-list">
         {reviews.map((r) => (
           <li key={`${r.author}-${r.date}`} className="nv-review">

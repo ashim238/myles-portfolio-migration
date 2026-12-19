@@ -97,6 +97,49 @@ describe("Feed page", () => {
     expect(screen.getAllByRole("link")).toHaveLength(12);
   });
 
+  it("matches either language of the Astoria class and restores the query results when cleared", async () => {
+    const user = userEvent.setup();
+    render(<FeedPage />);
+    const box = screen.getByRole("searchbox");
+    await user.type(box, "cooking in Astoria");
+    const button = (name: string | RegExp) => screen.getByRole("button", { name });
+    const openFilters = () => user.click(button(/^Filters/));
+    const pastry = () => screen.queryByRole("link", { name: /Greek Pastry Baking Class/ });
+
+    for (const language of ["English", "Greek"]) {
+      await openFilters();
+      expect(screen.queryByRole("button", { name: "English and Greek" })).toBeNull();
+      await user.click(button("Clear all"));
+      await user.click(button(language));
+      await user.click(button("Show 1 experience (1 filter)"));
+      expect(pastry()).toBeVisible();
+    }
+
+    await openFilters();
+    await user.click(button("Greek"));
+    await user.click(button("Spanish"));
+    await user.click(button("Show 0 experiences (1 filter)"));
+    expect(pastry()).toBeNull();
+    await openFilters();
+    await user.click(button("Clear all"));
+    await user.click(button("Show 1 experience"));
+    expect(box).toHaveValue("cooking in Astoria");
+    expect(pastry()).toBeVisible();
+  });
+
+  it("matches any selected language and counts a multilingual experience only once", async () => {
+    const user = userEvent.setup();
+    render(<FeedPage />);
+    await user.click(screen.getByRole("button", { name: "Filters" }));
+    for (const name of ["Hindi", "Bengali", "Greek"]) {
+      await user.click(screen.getByRole("button", { name }));
+    }
+    await user.click(screen.getByRole("button", { name: "Show 3 experiences (3 filters)" }));
+    expect(screen.getByRole("link", { name: /Jackson Heights South Asian Food Walk/ })).toBeVisible();
+    expect(screen.getByRole("link", { name: /Greek Pastry Baking Class/ })).toBeVisible();
+    expect(screen.getAllByRole("link")).toHaveLength(3);
+  });
+
   it("filters by category button", async () => {
     render(<FeedPage />);
     const before = screen.getAllByRole("link").length;

@@ -258,8 +258,6 @@
   .nv-type-sample,
   .nv-swatch-hex,
   .nv-spacing-px,
-  .nv-composition-title,
-  .nv-composition-card h4,
   .nv-heatmap-item,
   .nv-validation-ledger h3,
   .nv-closing-links a
@@ -273,8 +271,6 @@
   .nv-type-label,
   .nv-swatch-name,
   .nv-spacing-token,
-  .nv-composition-eyebrow,
-  .nv-composition-card p,
   .nv-heatmap-map-label,
   .nv-heatmap-map-pos,
   .nv-validation-ledger li
@@ -286,18 +282,11 @@
   .nv-showroom,
   .nv-type-cell,
   .nv-swatch,
-  .nv-composition-strip,
-  .nv-composition-card,
-  .nv-form-column,
-  .nv-heatmap-map-wrap
+  .nv-form-column
 ) {
   border-color: var(--m98-paper-rule);
   background: var(--m98-paper-panel);
   color: var(--m98-paper-text);
-}
-
-.reader-mode.reader-mode.nv-page .nv-composition-card:hover {
-  background: color-mix(in srgb, var(--nv-accent) 7%, var(--m98-paper-panel));
 }
 
 .reader-mode.reader-mode.nv-page .nv-heatmap-item--active {
@@ -306,8 +295,11 @@
 
 /* The map sits on paper in both themes. Keep interactive boundaries visible
    and distinguish keyboard focus from the orange selection fill. */
+.reader-mode.reader-mode.nv-page .nv-heatmap-map-wrap {
+  background: #e3ebe2;
+}
 .reader-mode.reader-mode.nv-page .nv-heatmap-silhouette {
-  fill: var(--m98-paper-panel);
+  fill: #fffdf5;
   stroke: var(--m98-paper-text);
 }
 
@@ -316,17 +308,22 @@
 }
 
 .reader-mode.reader-mode.nv-page .nv-heatmap-region[role="button"] {
+  fill: #d2dec2;
   stroke: var(--m98-paper-muted);
   stroke-width: 0.8;
 }
 
+.reader-mode.reader-mode.nv-page .nv-heatmap-region[role="button"]:hover {
+  fill: #fac79c;
+}
 .reader-mode.reader-mode.nv-page .nv-heatmap-region[role="button"].nv-heatmap-region--active {
-  stroke: var(--nv-accent-text);
-  stroke-width: 1.25;
+  fill: #f3722c;
+  stroke: #273d34;
+  stroke-width: 1.5;
 }
 
 .reader-mode.reader-mode.nv-page .nv-heatmap-region[role="button"]:focus-visible {
-  stroke: var(--m98-paper-focus);
+  stroke: #17288f;
   stroke-width: 2;
 }
 

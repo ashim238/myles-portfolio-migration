@@ -1,24 +1,35 @@
-export type HeuristicInsight = {
-  id: string;
-  headline: string;
-  body: string;
-};
+import badges from "../../content/data/navi_airbnb_heuristic/images/image2.png";
+import amenities from "../../content/data/navi_airbnb_heuristic/images/image11.png";
+import listings from "../../content/data/navi_airbnb_heuristic/images/image5.png";
 
-/** Synthesized from Airbnb heuristic evaluation — not the full 12-row scorecard */
-export const NAVI_HEURISTIC_INSIGHTS: HeuristicInsight[] = [
+// Original figures 12, 13, and 3 from the separate Fall 2025 evaluation.
+// Each preview frames a detail. The viewer keeps the full annotated figure.
+export const NAVI_HEURISTIC_INSIGHTS = [
   {
     id: "guest-favorite",
-    headline: "Guest Favorite label overuse",
-    body: "Nearly every listing we reviewed carried the badge, but we couldn't see consistent criteria. That made it less useful as a quick decision signal.",
+    headline: "The same badge everywhere",
+    body: "All six listings had a “Guest favorite” badge. We couldn’t tell why only some had a trophy.",
+    image: badges,
+    width: 1222,
+    height: 920,
+    alt: "Six Guest favorite listings, some with a trophy and others without one.",
   },
   {
     id: "family-filters",
-    headline: "Minimal family & accessibility filters",
-    body: "Kid-friendly and accessibility filters were thin. A crib was often the only family-facing signal, so group planners had little to compare.",
+    headline: "One clue for parents",
+    body: "A crib was the only option we found for families in this menu. That left us guessing about stays with older kids.",
+    image: amenities,
+    width: 1134,
+    height: 1298,
+    alt: "Airbnb’s amenities menu with Crib under Features.",
   },
   {
     id: "visual-clutter",
-    headline: "Visual clutter and repetitive listings",
-    body: "Similar photography and copy made listings hard to distinguish before a traveler could compare neighborhood context.",
+    headline: "Listings that looked alike",
+    body: "The living rooms looked almost identical. One apartment was in Carolina and the other was in San Juan.",
+    image: listings,
+    width: 1484,
+    height: 1184,
+    alt: "Annotated search results comparing apartments in Carolina and San Juan with similar layouts.",
   },
-];
+] as const;

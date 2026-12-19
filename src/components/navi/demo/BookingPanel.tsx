@@ -134,7 +134,7 @@ export function BookingPanel({
       {/* The impact is why someone books on Navi, so it sits at the decision
           point, not a tab away. */}
       {impact && (
-        <ImpactSignal as="div" href={impactHref}>
+        <ImpactSignal as="div" showLabel href={impactHref}>
           {impact}
         </ImpactSignal>
       )}

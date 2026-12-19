@@ -16,7 +16,7 @@ export type ExperienceSummary = Pick<
   | "impactPhrase"
   | "duration"
   | "groupSize"
-  | "language"
+  | "languages"
   | "photos"
 >;
 
@@ -36,7 +36,7 @@ export function toExperienceSummary(experience: Experience): ExperienceSummary {
     impactPhrase,
     duration,
     groupSize,
-    language,
+    languages,
     photos,
   } = experience;
 
@@ -55,7 +55,7 @@ export function toExperienceSummary(experience: Experience): ExperienceSummary {
     impactPhrase,
     duration,
     groupSize,
-    language,
+    languages,
     photos: photos.slice(0, 1),
   };
 }

@@ -20,7 +20,7 @@ describe("case-study mobile evidence pacing", () => {
       /<ProjectEvidenceDisclosure summary="See how the data reaches route scoring">[\s\S]*?<ArchitectureDiagram \/>[\s\S]*?<\/ProjectEvidenceDisclosure>/,
     );
     expect(naviArtifacts).toMatch(
-      /<ProjectEvidenceDisclosure summary="View the journey and booking artifacts">[\s\S]*?Journey-map excerpt[\s\S]*?Individual booking-flow excerpt[\s\S]*?<\/ProjectEvidenceDisclosure>/,
+      /<ProjectEvidenceDisclosure summary="View the booking journey">[\s\S]*?Journey-map excerpt[\s\S]*?Individual booking-flow excerpt[\s\S]*?<\/ProjectEvidenceDisclosure>/,
     );
     expect(fafsa).toMatch(
       /<TemplateSwitcher \/>[\s\S]*?<NewsletterComposerDemo \/>[\s\S]*?<ProjectEvidenceDisclosure summary="Open the supporting system details">[\s\S]*?<LockedSwappableView \/>[\s\S]*?<ColorPalette/,

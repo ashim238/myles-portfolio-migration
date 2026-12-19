@@ -54,11 +54,11 @@ const routes: RouteContract[] = [
   {
     route: "navi",
     opening: {
-      role: "UI/UX designer. I built the team’s design system.",
+      role: "UI/UX designer. I built our design system.",
       goal:
-        "Help visitors find and book experiences with local businesses in NYC.",
+        "Help visitors book local activities in NYC.",
       outcome:
-        "A functional team Figma prototype, followed by my solo React portfolio demo.",
+        "We prototyped Navi in Figma. I built the React demo on my own.",
     },
     recruiter: {
       timeline: "January 2025 – June 2025",
