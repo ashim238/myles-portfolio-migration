@@ -35,6 +35,11 @@
   text-decoration: underline;
   text-underline-offset: .2em;
 }
+/* A late native fragment jump can follow the reader's scroll correction.
+   Leave room for the heading and intro above this focused link, too. */
+.nv-page .nv-booking-example a:target {
+  scroll-margin-top: min(20rem, 65svh);
+}
 @media (max-width: 600px) {
   .nv-page .nv-booking-example { grid-template-columns: 1fr; }
   .nv-booking-example img { height: auto; aspect-ratio: 5 / 2; }
