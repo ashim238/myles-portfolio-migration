@@ -1,5 +1,5 @@
 /* The activity example uses the same listing as Search. */
-.nv-page :is(.nv-booking-example a, .nv-system-proof-links a, .nv-closing-links a, .nv-demo-embed, .nv-demo-embed-cta a) {
+.nv-page :is(.nv-booking-example, .nv-booking-example a, .nv-system-proof-links a, .nv-closing-links a, .nv-demo-embed, .nv-demo-embed-cta a) {
   scroll-margin-top: 9rem;
 }
 

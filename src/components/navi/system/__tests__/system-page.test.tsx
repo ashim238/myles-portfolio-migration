@@ -43,6 +43,18 @@ describe("System page", () => {
     expect(screen.getByRole("heading", { name: "Impact signal" })).toBeInTheDocument();
   });
 
+  it("describes the sample location and the parts of the Prospect Park card", () => {
+    render(<SystemPage />);
+    const pins = specimenNamed("Map pin");
+    expect(pins.getByText(/blue dot marks the sample location/i)).toBeVisible();
+    expect(pins.getByRole("img", { name: "Sample location" })).toHaveClass("nv-loc-dot");
+
+    const card = specimenNamed("Card (composed)");
+    expect(card.queryByText(/avatar/i)).not.toBeInTheDocument();
+    expect(card.getByRole("note", { name: "Regenerative impact" })).toHaveTextContent("tree care");
+    expect(card.getByText(/Rated .* out of 5/i)).toBeInTheDocument();
+  });
+
   it("renders the interactive Button playground", () => {
     render(<SystemPage />);
     expect(screen.getByTestId("nv-playground-code")).toHaveTextContent("<Button");

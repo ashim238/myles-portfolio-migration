@@ -456,7 +456,7 @@ export default function SystemPage() {
 
         <Specimen
           title="Card (composed)"
-          note="A real experience card, assembled from Tag, Rating, Avatar, and ImpactSignal. The system showing up in the product."
+          note="The Prospect Park card pairs the activity tag and rating with a note about local impact."
         >
           <div style={{ maxWidth: 320 }}>
             <ExperienceCard
@@ -515,7 +515,7 @@ export default function SystemPage() {
 
         <Specimen
           title="Map pin"
-          note="One pin system. Orange place pins (darken when selected, white halo for legibility over imagery) plus a green current-location pin."
+          note="Orange pins show the price per person. The selected pin gets larger and darker. The blue dot marks the sample location."
         >
           <MapPin kind="place" value="$48" />
           <MapPin kind="place" value="$48" filled={false} />
