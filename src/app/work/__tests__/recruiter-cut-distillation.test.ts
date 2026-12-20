@@ -71,18 +71,14 @@ const routes: RouteContract[] = [
     opening: {
       role: "Product Designer",
       goal:
-        "Give the founder newsletter templates she could edit and send herself in Mailchimp.",
+        "Help readers spot deadlines and policy changes on their phones. Give Kim a template she can update on her own each week.",
       outcome:
-        "A three-theme kit the founder edits herself. She has launched roughly 20 sends since the redesign.",
+        "Kim, the founder, edits the newsletter herself and has sent about 20 issues.",
     },
     recruiter: {
       timeline: "February 2025 – Ongoing",
       tools: "Figma, Mailchimp",
-      moves: [
-        "Problem: Open rates were down, and the newsletter no longer matched the redesigned website.",
-        "Constraint: The founder needed a Mailchimp-native system she could edit without Figma or HTML.",
-        "Validation: Practice sends on mobile and desktop exposed Gmail clipping and dark-mode inversion.",
-      ],
+      moves: [],
     },
   },
 ];

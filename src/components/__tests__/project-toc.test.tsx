@@ -267,6 +267,29 @@ describe("ProjectToc", () => {
     window.history.replaceState({}, "", "/");
   });
 
+  it("aligns a direct link to the top of a tall inline demo after the mobile menu collapses", () => {
+    vi.stubGlobal("IntersectionObserver", MockIntersectionObserver);
+    vi.stubGlobal("ResizeObserver", MockResizeObserver);
+    const frames: FrameRequestCallback[] = [];
+    vi.spyOn(window, "requestAnimationFrame").mockImplementation(callback => frames.push(callback));
+    const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    window.history.replaceState({}, "", "#uf-composer");
+    const { unmount } = render(<main className="project-page">
+      <ProjectToc sections={[{ title: "Define", id: "uf-locked" }]} />
+      <h2 id="uf-locked">Define</h2>
+      <div id="uf-composer" data-reader-fragment tabIndex={-1} style={{ scrollMarginTop: 120 }} />
+    </main>);
+    const target = document.getElementById("uf-composer")!;
+    target.focus();
+    vi.spyOn(target, "getBoundingClientRect").mockReturnValue(mockRect(-64, 1300));
+    frames.shift()?.(0);
+    frames.shift()?.(16);
+    expect(scroll).toHaveBeenCalledWith({ top: window.scrollY - 184, behavior: "instant" });
+    expect(target).toHaveFocus();
+    unmount();
+    window.history.replaceState({}, "", "/");
+  });
+
   it.each([
     { height: 640, top: 156 },
     { height: 360, top: 236 },

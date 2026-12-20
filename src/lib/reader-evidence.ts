@@ -447,23 +447,23 @@ export const READER_EVIDENCE_MAPS = {
       {
         chapterId: "uf-results",
         dominantClaim:
-          "The founder has used the kit for roughly 20 sends. The first newsletter using the new templates had a ~52.6% open rate with MPP excluded.",
+          "Kim edits the newsletter herself each week and has sent about 20 issues using the templates.",
         claimClass: "outcome",
         evidenceState: "observed",
         dominantProof: {
-          id: "fafsa-first-send-result",
-          label: "Observed first-send Mailchimp result",
+          id: "fafsa-founder-use",
+          label: "Weekly editing and reuse by the founder",
           kind: "outcome-note",
         },
         supportingProofs: [
           {
-            id: "fafsa-shipped-kit",
-            label: "Master template, modular blocks, and three variants",
-            kind: "structured-data",
+            id: "fafsa-first-send-result",
+            label: "Observed first-send Mailchimp result",
+            kind: "outcome-note",
           },
         ],
         interpretation:
-          "I include the open rate as context because it wasn't a controlled test. The founder still edits and sends the template herself each week.",
+          "When Kim needed a few more sections for the counselor toolkit, I built them in Mailchimp so she could reuse them herself.",
         caveat:
           "The ~52.6% open rate, with MPP excluded, was not a controlled attribution test and does not prove the redesign caused the change.",
       },

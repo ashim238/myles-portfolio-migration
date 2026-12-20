@@ -1,17 +1,17 @@
 ---
 slug: understandingfafsa
 title: UnderstandingFAFSA
-summary: UnderstandingFAFSA's newsletter no longer matched its redesigned website. I designed and built a set of templates with three different color themes so the founder could put each issue together herself using Mailchimp, which she already knew.
+summary: I redesigned UnderstandingFAFSA’s weekly financial aid newsletter to match its new website and built the templates in Mailchimp.
 role: Product Designer
 timeframe: February 2025 – Ongoing
 status: published
 order: 3
 coverImage: /projects/understandingfafsa/cover.png
 highlightQuote: Add some pizzazz.
-outcomeMetricLabel: observed open rate on the first newsletter using the new templates, with Mailchimp Privacy Protection excluded
-outcomeMetricValue: ~52.6%
-outcomeLead: ~52.6%
-outcomeRest: observed open rate on the first newsletter using the new templates, with Mailchimp Privacy Protection excluded.
+outcomeMetricLabel: issues sent by the founder using the templates
+outcomeMetricValue: About 20
+outcomeLead: About 20 issues
+outcomeRest: sent by the founder, who edits the templates herself each week.
 tags:
   - Product Design
   - Content Design

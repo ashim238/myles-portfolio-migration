@@ -3881,8 +3881,8 @@
   max-width: 40.3rem;
 }
 
-.uf-section--wide .project-section-body {
-  max-width: 65ch;
+.uf-section--wide {
+  max-width: 50rem;
 }
 
 .uf-system-outro {
@@ -4034,20 +4034,6 @@
   color: var(--m97-reader-ink);
 }
 
-.uf-before-after-hint {
-  margin: 0.75rem 0 0;
-  font-size: 0.82rem;
-  color: var(--muted);
-}
-
-.uf-before-after-evidence-note {
-  grid-column: 1 / -1;
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.85rem;
-  line-height: 1.5;
-}
-
 /* ── Template switcher ─────────────────────────────────── */
 
 .uf-switcher,
@@ -4098,13 +4084,6 @@
   border-color: var(--uf-accent-cool-text);
   background: color-mix(in oklch, var(--uf-accent-cool-text) 14%, transparent);
   color: var(--uf-accent-cool-text);
-}
-
-.uf-lock-hint {
-  margin: 0.6rem 0 0;
-  font-size: 0.82rem;
-  color: var(--muted);
-  font-style: italic;
 }
 
 .uf-switcher-preview,
@@ -4197,11 +4176,11 @@
 }
 
 .uf-lock-key--swap {
-  border-top: 3px solid var(--uf-accent-warm);
+  border-top: 3px solid var(--uf-editable);
 }
 
 .uf-lock-key--lock {
-  border-top: 3px dashed var(--uf-accent-cool);
+  border-top: 3px dashed var(--uf-fixed);
 }
 
 .uf-switcher-note {
@@ -4268,40 +4247,11 @@
 
 /* ── Newsletter composer ───────────────────────────────── */
 
-.uf-composer-demo {
-  margin-top: 2.5rem;
-}
-
-.uf-composer-demo-trigger {
-  min-height: 44px;
-  padding: 0.65rem 1rem;
-  border: 1px solid var(--uf-accent-line);
-  border-radius: 999px;
-  background: var(--uf-accent-soft);
-  color: var(--foreground);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.uf-composer-demo-trigger:hover {
-  border-color: var(--uf-accent-cool-text);
-}
-
-.uf-composer-demo-trigger:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 3px;
-}
-
-.uf-composer-demo-content .uf-composer {
-  margin-top: 1rem;
-}
-
 .uf-composer {
   margin-top: 2.5rem;
-  padding: 1.35rem 1.35rem 1.5rem;
+  padding: clamp(0.75rem, 2.5vw, 1.5rem);
   border: 1px solid var(--line);
-  border-radius: 1rem;
+  border-radius: 0;
   background: var(--surface);
 }
 
@@ -4316,7 +4266,7 @@
 
 .uf-composer-toolbar-title {
   min-width: 0;
-  flex: 1 1 22rem;
+  flex: 1 1 25rem;
 }
 
 .uf-composer-eyebrow {
@@ -4333,7 +4283,7 @@
   font-size: 0.92rem;
   color: var(--muted);
   line-height: 1.5;
-  max-width: 44ch;
+  max-width: 66ch;
 }
 
 .uf-composer-toolbar-actions {
@@ -4373,12 +4323,51 @@
   cursor: not-allowed;
 }
 
+.uf-composer-layout button {
+  scroll-margin-block: calc(var(--project-heading-offset, 7rem) + 1.5rem) 1rem;
+}
+
 .uf-composer-layout {
   display: grid;
   gap: 1.25rem;
 }
 
+@media (max-width: 899px) {
+  .uf-composer .uf-composer-shelf-list {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.25rem), 1fr));
+    gap: 0.5rem;
+  }
+
+  .uf-composer .uf-composer-shelf-btn {
+    grid-template-columns: minmax(0, 1fr) auto;
+    height: 100%;
+    gap: 0.25rem;
+    padding: 0.5rem;
+  }
+
+  .uf-composer-shelf-btn .uf-composer-shelf-name {
+    font-size: 0.875rem;
+    line-height: 1.2;
+  }
+
+  .uf-composer-shelf-btn :is(.uf-composer-shelf-thumb, .uf-composer-shelf-role) {
+    display: none;
+  }
+
+  .uf-composer-shelf-btn .uf-composer-shelf-add {
+    padding: 0;
+    min-width: 1.25rem;
+    min-height: 1.25rem;
+  }
+}
+
 @media (min-width: 900px) {
+  .uf-composer-shelf > .uf-composer-heading {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+  }
+
   .uf-composer-layout {
     grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
     align-items: start;
@@ -4481,6 +4470,60 @@
   font-weight: 600;
 }
 
+.uf-composer-instructions {
+  display: grid;
+  align-items: center;
+}
+
+.uf-composer-instructions > * {
+  grid-area: 1 / 1;
+}
+
+.uf-composer-instructions:has(.uf-composer-added) .uf-composer-help {
+  visibility: hidden;
+}
+
+.uf-composer-shelf > .uf-composer-added {
+  margin-top: 0.75rem;
+}
+
+.uf-composer-added {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: 0.625rem;
+  border-inline-start: 3px solid var(--uf-accent-cool);
+  color: var(--uf-accent-cool-text);
+  background: color-mix(in srgb, var(--uf-accent-cool) 8%, transparent);
+  font: 0.875rem/1.35 var(--m97-ui-font);
+}
+
+.uf-composer-added > span {
+  flex: 1;
+  padding-block: 0.5rem;
+}
+
+.uf-composer-added button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.uf-composer-item:focus {
+  outline: 2px solid var(--uf-accent-cool-text);
+  outline-offset: 2px;
+}
+
 .uf-composer-preview-head {
   display: flex;
   flex-wrap: wrap;
@@ -4494,16 +4537,50 @@
   margin-bottom: 0;
 }
 
-.uf-composer-weight {
-  margin: 0;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.75rem;
-  color: var(--muted);
+.uf-composer-used {
+  font-weight: 400;
+  white-space: nowrap;
 }
 
-.uf-composer-weight--over {
-  color: var(--uf-accent-warm-text);
-  font-weight: 600;
+.uf-email-preview {
+  width: min(600px, 96vw);
+  max-width: none;
+  max-height: 94dvh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--m98-paper-rule);
+  color: var(--m98-paper-text);
+  background: white;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.uf-email-preview::backdrop {
+  background: rgb(0 0 0 / 65%);
+}
+
+.uf-email-preview header {
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font: 1rem/1.35 var(--m97-ui-font);
+  background: var(--m98-paper-panel);
+  border-bottom: 1px solid var(--m98-paper-rule);
+}
+
+.uf-email-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+html:has(.uf-email-preview[open]) {
+  overflow: hidden;
 }
 
 .uf-composer-canvas {
@@ -4638,7 +4715,7 @@
 }
 
 .uf-composer-item--enter .uf-composer-item-body {
-  animation: uf-composer-pop 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: uf-composer-pop 520ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .uf-composer-item-handle {
@@ -4740,23 +4817,30 @@
 }
 
 @media (max-width: 640px) {
-  .uf-composer-btn--randomize {
-    display: none;
+  .uf-composer-toolbar {
+    gap: 0.75rem;
+    margin-bottom: 0.875rem;
   }
 
-  .uf-composer-shelf,
-  .uf-composer-preview {
-    padding: 0.85rem;
-    border: 1px solid var(--line);
-    border-radius: 0.75rem;
+  .uf-composer-toolbar-actions {
+    gap: 0.375rem;
   }
 
-  .uf-composer-shelf {
-    background: color-mix(in srgb, var(--uf-accent-soft) 45%, transparent);
+  .uf-composer-btn {
+    padding-inline: 0.55rem;
   }
 
-  .uf-composer-preview {
-    background: var(--background);
+  .uf-composer-layout {
+    gap: 0.75rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .uf-composer-heading {
+    margin-bottom: 0.5rem;
+  }
+
+  .uf-composer :is(.uf-composer-shelf-name, .uf-composer-item-meta) {
+    overflow-wrap: anywhere;
   }
 
   .uf-composer-item-body {
@@ -4812,84 +4896,11 @@
   }
 }
 
-/* ── Lock/swap palette recolor ─────────────────────────── */
-
-.uf-lock-palette {
-  margin: 1rem 0 0;
-  display: grid;
-  gap: 0.5rem;
-  max-width: 34rem;
-}
-
-.uf-lock-palette-caption {
-  margin: 0;
-  font-size: 0.82rem;
-  color: var(--muted);
-}
-
-.uf-lock-palette ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.uf-lock-palette-swatch {
-  --uf-swatch: #f26938;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: transparent;
-  cursor: pointer;
-  transition:
-    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 180ms ease,
-    box-shadow 220ms ease;
-}
-
-.uf-lock-palette-swatch > span[aria-hidden="true"] {
-  width: 1.35rem;
-  height: 1.35rem;
-  border-radius: 999px;
-  background: var(--uf-swatch);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, #000 15%, transparent);
-}
-
-.uf-lock-palette-swatch:hover {
-  transform: translateY(-1px);
-  border-color: color-mix(in srgb, var(--uf-swatch) 65%, transparent);
-}
-
-.uf-lock-palette-swatch--active {
-  border-color: var(--uf-swatch);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--uf-swatch) 30%, transparent);
-}
-
 @media (max-width: 640px) {
   .uf-chip,
   .uf-segment,
-  .uf-composer-btn,
-  .uf-lock-palette-swatch {
+  .uf-composer-btn {
     min-height: 44px;
-  }
-
-  .uf-lock-palette-swatch {
-    min-width: 44px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .uf-lock-palette-swatch,
-  .uf-lock-palette-swatch:hover {
-    transition: none;
-    transform: none;
   }
 }
 
@@ -4920,29 +4931,6 @@
   border-top-color: var(--uf-accent-cool-text);
 }
 
-.uf-figma-figure-heading {
-  display: flex;
-  gap: 0.65rem;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 0.8rem;
-  color: var(--foreground);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  line-height: 1.3;
-  text-transform: uppercase;
-}
-
-.reader-mode.reader-mode.uf-page .uf-figma-figure-heading {
-  color: var(--m97-reader-ink);
-}
-
-.uf-figma-figure-heading span {
-  color: var(--muted);
-}
-
-.reader-mode.reader-mode.uf-page .uf-figma-figure-heading span,
 .reader-mode.reader-mode.uf-page .uf-figma-figure figcaption span {
   color: var(--m97-reader-muted);
 }
@@ -5779,42 +5767,6 @@
   stroke: var(--uf-accent-warm);
 }
 
-.uf-audit-actions {
-  display: grid;
-  gap: 0;
-  margin: 1.5rem 0 0 !important;
-  padding: 0;
-  list-style: none !important;
-  counter-reset: uf-audit-step;
-}
-
-.uf-audit-actions li {
-  display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr);
-  gap: 0.8rem;
-  align-items: start;
-  padding: 1rem 0;
-  border-top: 1px solid var(--line);
-  counter-increment: uf-audit-step;
-}
-
-.uf-audit-actions li::before {
-  color: var(--uf-accent-warm);
-  content: counter(uf-audit-step, decimal-leading-zero);
-  font: 700 0.78rem/1.5 var(--font-mono), ui-monospace, monospace;
-}
-
-.uf-audit-actions li + li {
-  margin-top: 0;
-}
-
-.uf-audit-actions p {
-  max-width: 58ch;
-  margin: 0;
-  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
-  line-height: 1.55;
-}
-
 /* TOC numbers and palette roles are body-sized labels, so they keep the full
    contrast of the documented muted token instead of blending with the page. */
 .project-page .project-toc-num {
@@ -5850,16 +5802,11 @@
   }
 
   .uf-chip,
-  .uf-segment,
-  .uf-lock-palette-swatch {
+  .uf-segment {
     min-height: 44px;
   }
 
   .color-swatch {
-    min-width: 44px;
-  }
-
-  .uf-lock-palette-swatch {
     min-width: 44px;
   }
 

@@ -75,18 +75,6 @@ export const UF_ASSETS = {
     height: 3820,
   },
 
-  /** §05 — same students block, design source vs shipped module */
-  figmaSection: {
-    src: `${UF_ASSET_BASE}/figma-section-lead.png`,
-    width: 1200,
-    height: 2386,
-  },
-  mailchimpSection: {
-    src: `${UF_ASSET_BASE}/mailchimp-section-lead.jpeg`,
-    width: 1317,
-    height: 2549,
-  },
-
   modular: {
     header: { src: `${UF_ASSET_BASE}/modular-header.png`, width: 2400, height: 884 },
     reading: { src: `${UF_ASSET_BASE}/modular-reading.png`, width: 2400, height: 3888 },

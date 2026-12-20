@@ -128,9 +128,9 @@ describe("dedicated project route visibility", () => {
       name: "UnderstandingFAFSA",
       slug: "understandingfafsa",
       render: () => UnderstandingFafsaPage({}),
-      cta: "Open proof: Try the newsletter templates",
-      href: "#uf-locked",
-      artifactName: "Try the system",
+      cta: "Portfolio demo: Build a newsletter",
+      href: "#uf-composer",
+      artifactName: "Preview email",
       artifactRole: "button" as const,
     },
   ])(

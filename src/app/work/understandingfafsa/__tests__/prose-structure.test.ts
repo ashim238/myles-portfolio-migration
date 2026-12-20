@@ -26,21 +26,14 @@ import UnderstandingFafsaPage from "@/app/work/understandingfafsa/page";
 const pagePath = "src/app/work/understandingfafsa/page.tsx";
 const page = readFileSync(resolve(process.cwd(), pagePath), "utf8");
 const prose = page.replace(/<\/?strong>/g, "").replaceAll('{" "}', " ").replace(/\s+/g, " ");
-const auditRuleSource = readFileSync(
-  resolve(process.cwd(), "src/lib/understandingfafsa-audit-rules.ts"),
-  "utf8",
-).replace(/\s+/g, " ");
-const auditActionCopy = [
-  "I gave longer sends clearer breaks and more direct section titles to make them easier to scan.",
-  "I locked spacing, type hierarchy, and dividers while leaving content and module order swappable.",
-  "I built the kit in Mailchimp so the founder could assemble each issue without touching HTML.",
-  "I made welcome, weekly, and shorter event templates so different sends could hold different amounts of content.",
-] as const;
 const readerFacingProperties = new Set([
   "description",
   "role",
   "timeline",
   "tools",
+  "goal",
+  "outcome",
+  "caption",
   "moves",
   "label",
   "decision",
@@ -66,10 +59,7 @@ const project: Project = {
   bodyHtml: "",
 };
 
-function readerFacingWordCount(
-  paths: string[],
-  importedDisplayChunks: readonly string[] = [],
-) {
+function readerFacingWordCount(paths: string[]) {
   const chunks: string[] = [];
 
   const add = (value: string) => {
@@ -142,8 +132,6 @@ function readerFacingWordCount(
     visit(sourceFile);
   }
 
-  importedDisplayChunks.forEach(add);
-
   return (
     chunks
       .join(" ")
@@ -181,26 +169,16 @@ describe("UnderstandingFAFSA case-study structure", () => {
     );
   });
 
-  it("uses five process chapters with nested evidence headings", () => {
+  it("uses five process chapters and preserves the contents navigation", () => {
     const chapterIndexes = Array.from(
       page.matchAll(/entry=\{chapters\[(\d+)\]\}/g),
       ([, index]) => index,
     );
-    const evidenceHeadings = Array.from(
-      page.matchAll(
-        /<h3 className="project-evidence-heading" id="([^"]+)">\s*([^<]+)\s*<\/h3>/g,
-      ),
-      ([, id, title]) => ({ id, title: title.trim() }),
-    );
-
     expect(page).toContain("const chapters = CASE_STUDY_CHAPTERS.understandingfafsa");
-    expect(page).toContain("<ProjectToc sections={chapters} />");
+    expect(page).toContain('import "../julius-chapters.css"');
+    expect(page).toContain("<ProjectToc sections={chapters} trackHeadingOffset />");
     expect(page.match(/<ProjectChapter/g)).toHaveLength(5);
     expect(chapterIndexes).toEqual(["0", "1", "2", "3", "4"]);
-    expect(evidenceHeadings).toEqual([
-      { id: "uf-problem", title: "What the redesign had to account for" },
-      { id: "uf-templates", title: "Building a kit inside Mailchimp" },
-    ]);
   });
 
   it("removes repeated framing while retaining the evidence artifacts", () => {
@@ -213,248 +191,119 @@ describe("UnderstandingFAFSA case-study structure", () => {
     for (const artifact of [
       "BeforeAfterPhones",
       "TemplateSwitcher",
-      "NewsletterComposerDemo",
+      "NewsletterComposer",
       "LockedSwappableView",
       "ColorPalette",
       "FigmaMailchimpPair",
-      "CountUp",
     ]) {
       expect(page).toContain(`<${artifact}`);
     }
   });
 
-  it("renders the newsletter audit decisions as a direct action list", () => {
-    expect(page).toMatch(
-      /UNDERSTANDING_FAFSA_AUDIT_ACTIONS[\s\S]*UNDERSTANDING_FAFSA_AUDIT_RULES[\s\S]*from\s*"@\/lib\/understandingfafsa-audit-rules"/,
-    );
-    expect(page).toMatch(
-      /<ol[\s\S]*className="uf-audit-actions"[\s\S]*aria-label="Design changes from the newsletter audit"/,
-    );
-    expect(page).toMatch(
-      /UNDERSTANDING_FAFSA_AUDIT_RULES\.map\(\(rule\) =>/,
-    );
-    expect(
-      page.match(/UNDERSTANDING_FAFSA_AUDIT_RULES\.map/g) ?? [],
-    ).toHaveLength(1);
-    expect(page).not.toContain("<strong>Finding:</strong>");
-    expect(page).not.toContain("<strong>System rule:</strong>");
-    for (const action of auditActionCopy) {
-      expect(auditRuleSource).toContain(action);
-    }
+  it("explains the reader and editor needs without repeating a list of key moves", async () => {
+    const { container } = render(await UnderstandingFafsaPage({}));
+    const opening = screen.getByRole("region", { name: "Project summary" });
+    expect(opening).toHaveTextContent(/deadlines and policy changes on their phones/);
+    expect(opening).toHaveTextContent(/Kim.+edits the newsletter herself.+about 20 issues/);
+    expect(screen.queryByText("Key moves")).not.toBeInTheDocument();
+    const frame = container.querySelector('[aria-labelledby="uf-context"]');
+    expect(frame).toHaveTextContent(/falling open rates/i);
+    expect(frame).toHaveTextContent(/most readers.+phones/i);
+    expect(frame).toHaveTextContent(/editor’s corrections.+short window/i);
+    expect(frame).toHaveTextContent(/Mailchimp.+move a story.+without opening Figma or editing HTML/i);
   });
 
-  it("exposes the audit decisions as a named ordered list", async () => {
+  it("shows illustrated research examples in place of the redundant action list", async () => {
     render(await UnderstandingFafsaPage({}));
-
-    const list = screen.getByRole("list", {
-      name: "Design changes from the newsletter audit",
-    });
-    const items = within(list).getAllByRole("listitem");
-
-    expect(list.tagName).toBe("OL");
-    expect(items).toHaveLength(auditActionCopy.length);
-    expect(list).not.toHaveTextContent(/Gmail clipping/i);
-    for (const [index, item] of items.entries()) {
-      expect(item).toHaveTextContent(auditActionCopy[index]);
-      expect(within(item).queryByText("Finding:")).not.toBeInTheDocument();
-      expect(within(item).queryByText("System rule:")).not.toBeInTheDocument();
-    }
-  });
-
-  it("keeps the founder's problem and Myles's original sentence shape", () => {
-    expect(prose).toContain(
-      "The founder, Kim, was concerned about falling open rates",
-    );
-    expect(prose).toContain("My initial audit noted super lengthy stretches of text");
-    expect(prose).toContain(
-      "The world of email marketing was somewhat foreign to me.",
-    );
-    expect(prose).toContain("That was not the case.");
-    expect(prose).not.toContain("That assumption failed once I started building.");
-    expect(prose).not.toContain(
-      "Gmail&apos;s 102 KB HTML clipping threshold set a rigid constraint.",
-    );
-  });
-
-  it("preserves the founder constraints, ownership boundaries, validation, and ongoing use", () => {
-    expect(prose).toMatch(
-      /falling open rates[\s\S]{0,180}website&apos;s fresh new look/i,
-    );
-    expect(prose).toMatch(
-      /sourcing content and editor corrections[\s\S]{0,100}short[\s\S]{0,100}window/i,
-    );
-    expect(prose).toMatch(
-      /email marketing was somewhat foreign[\s\S]{0,220}Figma[\s\S]{0,120}Mailchimp/i,
-    );
-    expect(prose).toMatch(
-      /I owned the final visual design[\s\S]{0,240}another designer[\s\S]{0,180}founder/i,
-    );
-    expect(prose).toMatch(
-      /required sections[\s\S]{0,120}colors[\s\S]{0,120}typefaces[\s\S]{0,180}final (?:approval|say)/i,
-    );
-    expect(prose).toContain("Add some pizzazz.");
+    const examples = screen.getByRole("region", { name: "Newsletter audit excerpts" });
+    expect(within(examples).getAllByRole("figure")).toHaveLength(4);
+    expect(within(examples).getByText("Academe Today")).toBeInTheDocument();
+    expect(within(examples).getByText("HubSpot Marketing Blog")).toBeInTheDocument();
+    expect(within(examples).getAllByText("UnderstandingFAFSA weekly")).toHaveLength(2);
+    expect(screen.queryByRole("list", { name: "Design changes from the newsletter audit" })).toBeNull();
+    expect(prose).toContain("Another designer and I reviewed more than 120 newsletters");
     expect(prose).toContain("Snacks");
     expect(prose).toContain("HubSpot");
-    expect(prose).toMatch(
-      /practice sends[\s\S]{0,220}other designer[\s\S]{0,140}editor[\s\S]{0,140}founder/i,
-    );
-    expect(prose).toMatch(/mobile[\s\S]{0,100}desktop/i);
-    expect(prose).toMatch(/Gmail[\s\S]{0,180}dark.mode/i);
-    expect(prose).toMatch(/roughly 20 sends/i);
-    expect(prose).toMatch(/three (?:email )?themes/i);
-    expect(prose).toMatch(/specific audience[\s\S]{0,120}color pairing/i);
-    expect(prose).toContain("It&apos;s a constant back-and-forth.");
-  });
-
-  it("keeps the newsletter review framed as an audit rather than reader research", async () => {
-    render(await UnderstandingFafsaPage({}));
-
-    expect(screen.getAllByText(/120 newsletters/i).length).toBeGreaterThan(1);
-    expect(prose).toContain("reviewed more than 120 newsletters");
-    for (const auditSource of [
-      "Revenews",
-      "The 74",
-      "Next by Jeff Selingo",
-      "Medium",
-      "Folderly",
-    ]) {
-      expect(prose).toContain(auditSource);
-    }
     expect(prose).not.toMatch(/interviewed (?:readers|subscribers|students)/i);
     expect(prose).not.toMatch(/(?:readers|subscribers) (?:said|told|asked)/i);
   });
 
-  it("orders the story from operating context through the supporting metric", () => {
+  it("distinguishes the visual design from the shared work and Kim’s approval", () => {
+    expect(prose).toContain("We worked with Kim on the copy and layout.");
+    expect(prose).toContain("I owned the final visual design.");
+    expect(prose).toMatch(/Kim chose the required sections, colors, and typefaces.+final approval/);
+    expect(prose).toContain("Add some pizzazz.");
+  });
+
+  it("puts the template rules and example scope next to the real captures", async () => {
+    const { container } = render(await UnderstandingFafsaPage({}));
+    const define = container.querySelector('[aria-labelledby="uf-locked"]');
+    expect(define).toHaveTextContent(/header, footer, spacing, type, and dividers in place/);
+    expect(define).toHaveTextContent(/swap out headlines, images, and links.+rearrange/);
+    expect(define).toHaveTextContent(/welcome email.+weekly newsletter.+event invites.+three color themes/);
+    expect(define).toHaveTextContent(/weekly newsletter and an event invitation/);
+    expect(define).not.toHaveTextContent(/What this shows|Boundary/);
+    expect(define).not.toHaveAttribute("aria-describedby");
+    const layers = screen.getByRole("group", { name: "Annotation focus" });
+    expect(layers.closest("details")).toBeNull();
+    expect(within(layers).getByRole("button", { name: "Both" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("View the full color palette").closest("details")).not.toHaveAttribute("open");
+    expect(screen.getByRole("group", { name: "Choose template variant" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Interactive newsletter composer" })).toHaveTextContent("Portfolio demo");
+  });
+
+  it("separates the HTML clipping fix, dark mode, and divider decision", () => {
+    expect(prose).toMatch(/Kim, the other designer, the editor, and I checked practice sends on mobile and desktop/);
+    expect(prose).toMatch(/Gmail cut off.+spacing.+HTML.+102 KB limit.+simpler Mailchimp blocks.+keep all the content/);
+    expect(prose).toMatch(/dark mode.+white.+Photoshop/);
+    expect(prose).toMatch(/hard to recreate in Mailchimp.+dividers.+personality.+Mailchimp’s in-app dividers/);
+    expect(prose).not.toMatch(/(?:compressing|shrinking).{0,50}(?:PNGs|images).{0,80}(?:clipping|HTML)/i);
+  });
+
+  it("compares the two real footer details without a story switcher", async () => {
+    const { container } = render(await UnderstandingFafsaPage({}));
+    const build = container.querySelector<HTMLElement>('[aria-labelledby="uf-figma"]')!;
+    const examples = within(build).getAllByRole("figure");
+    expect(examples).toHaveLength(2);
+    for (const [index, label, file] of [
+      [0, "Figma", "modular-closer.png"],
+      [1, "Mailchimp", "template-event.jpeg"],
+    ] as const) {
+      const example = within(examples[index]);
+      const trigger = example.getByRole("button", { name: new RegExp("Enlarge " + label + " footer") });
+      expect(within(trigger).getByRole("img").getAttribute("src")).toContain(file);
+    }
+    expect(examples[0]).toHaveTextContent(/wave separates the signup link/);
+    expect(examples[1]).toHaveTextContent(/Dots separate Kim’s contact info/);
+    expect(build).not.toHaveTextContent("Full module");
+  });
+
+  it("orders the story from the weekly constraint through adoption and first-send reporting", () => {
     const storyMarkers = [
-      "Open rates were down",
+      "falling open rates",
       "reviewed more than 120 newsletters",
       "I kept coming back to Snacks",
       "Add some pizzazz.",
-      "The world of email marketing was somewhat foreign to me",
-      "Practice sends went to me",
-      "The founder has launched roughly 20 sends",
+      "I made a welcome email",
+      "checked practice sends",
+      "I used Mailchimp’s in-app dividers",
+      "Kim has sent about 20 issues since the redesign.",
+      "counselor toolkit",
       "November 4, 2025",
+      "52.6% open rate",
     ];
-
-    for (const [current, next] of storyMarkers
-      .slice(0, -1)
-      .map((marker, index) => [marker, storyMarkers[index + 1]] as const)) {
-      expect(page.indexOf(current)).toBeGreaterThan(-1);
-      expect(page.indexOf(current)).toBeLessThan(page.indexOf(next));
+    let previous = -1;
+    for (const marker of storyMarkers) {
+      const current = prose.indexOf(marker);
+      expect(current, marker).toBeGreaterThan(previous);
+      previous = current;
     }
+    expect(prose).toMatch(/She edits the newsletter herself each week.+section we haven’t built yet/);
+    expect(prose).toMatch(/counselor toolkit.+I built those in Mailchimp.+reuse them herself/);
+    expect(page).not.toContain("<CountUp");
   });
 
-  it("centers founder autonomy before the rules and feasibility work that enabled it", () => {
-    const brief =
-      "The templates needed to fit the workflow rather than make new responsibilities for her.";
-    const feasibility =
-      "I hoped whatever I designed in Figma could be ported straight into Mailchimp.";
-    const result =
-      "The founder has launched roughly 20 sends since the redesign and edits the template herself each week.";
-
-    expect(prose).toContain(brief);
-    expect(prose).toContain(feasibility);
-    expect(prose).toContain(result);
-    expect(prose.indexOf(brief)).toBeLessThan(prose.indexOf(feasibility));
-    expect(prose.indexOf(feasibility)).toBeLessThan(
-      prose.indexOf("Gmail clips emails once the HTML source crosses 102 KB"),
-    );
-    expect(page).toContain(
-      '"Constraint: The founder needed a Mailchimp-native system she could edit without Figma or HTML.",',
-    );
-    expect(page).toContain(
-      '"Validation: Practice sends on mobile and desktop exposed Gmail clipping and dark-mode inversion.",',
-    );
-    expect(page).not.toContain(
-      '"Build: I owned the final visual design and rebuilt it as a Mailchimp-native kit.",',
-    );
-    expect(page).not.toContain(
-      '"Use: The founder edits the template herself and has launched roughly 20 sends.",',
-    );
-  });
-
-  it("keeps ownership, workflow, and the implementation constraint explicit", () => {
-    expect(prose).toContain(
-      "Another designer, the founder, and I worked together on the copy and base structure.",
-    );
-    expect(prose).toContain("I owned the final visual design.");
-    expect(prose).toMatch(/I rebuilt the live system[\s\S]{0,100}native blocks/i);
-    expect(prose).toMatch(/102 ?KB/i);
-  });
-
-  it("separates Gmail HTML clipping work from PNG download weight", () => {
-    expect(prose).not.toContain("The fix arrived through test sends");
-    expect(prose).toContain(
-      "Usually, at least one person opened a practice send on mobile and another on desktop.",
-    );
-    expect(prose).toContain(
-      "Gmail clips emails once the HTML source crosses 102 KB.",
-    );
-    expect(prose).toContain(
-      "I rebuilt the live system with simpler native blocks, flattened the hierarchy, and removed what didn&apos;t need to ship.",
-    );
-    expect(prose).toContain(
-      "Compressing the PNGs lowered their download weight, but it didn&apos;t reduce the HTML source Gmail measures.",
-    );
-    expect(prose).not.toContain(
-      "Early weight came from custom section icons and themed dividers",
-    );
-    expect(prose).toMatch(
-      /white backgrounds of the custom illustrations had to go[\s\S]{0,160}interrupted the visual rhythm[\s\S]{0,100}removed them in Photoshop/i,
-    );
-  });
-
-  it("names the three templates and the Mailchimp tradeoff without abstract system language", () => {
-    expect(prose).toContain(
-      "I made a welcome email, the weekly newsletter, and a shorter ICYMI version for event invites and recaps.",
-    );
-    expect(prose).toContain(
-      "I also left the founder with three email themes inspired by the brand palette.",
-    );
-    expect(prose).not.toContain("Within the founder&apos;s type choices");
-    expect(prose).toMatch(
-      /hoped whatever I designed in Figma[\s\S]{0,100}Mailchimp[\s\S]{0,100}That was not the case/i,
-    );
-    expect(prose).not.toContain("The shared framework");
-    expect(prose).not.toContain("same vocabulary");
-    expect(prose).not.toContain("modular rhythm");
-    expect(prose).not.toContain("same design vocabulary");
-  });
-
-  it("keeps the build and measured result specific after distillation", () => {
-    expect(prose).toMatch(
-      /I rebuilt the live system[\s\S]{0,100}simpler native blocks/i,
-    );
-    expect(prose).toContain(
-      "The founder has launched roughly 20 sends since the redesign and edits the template herself each week.",
-    );
-    expect(prose).toContain("November 4, 2025");
-    expect(prose).toContain(
-      "Because this wasn&apos;t a controlled attribution test, I don&apos;t attribute the difference to the redesign.",
-    );
-    expect(prose).not.toContain("That result is supporting context");
-    expect(prose).not.toContain(
-      "The rest of the newsletter pool served as lighter references",
-    );
-    expect(prose).not.toContain("Compression wasn&apos;t one recipe.");
-  });
-
-  it("keeps a visible space between the measured rate and its label", () => {
-    expect(page).toContain('<CountUp value="~52.6%" />{" "}open rate');
-  });
-
-  it("counts imported audit-rule copy inside the page-authored prose budget", () => {
-    const sourceOnlyCount = readerFacingWordCount([pagePath]);
-    const completeCount = readerFacingWordCount(
-      [pagePath],
-      auditActionCopy,
-    );
-    const expectedImportedWords =
-      auditActionCopy
-        .join(" ")
-        .match(/[A-Za-z0-9]+(?:['’][A-Za-z0-9]+)*/g)?.length ?? 0;
-
-    expect(completeCount - sourceOnlyCount).toBe(expectedImportedWords);
-    expect(completeCount).toBeLessThanOrEqual(800);
+  it("keeps the case study concise, including the illustrated audit captions", () => {
+    expect(readerFacingWordCount([pagePath, "src/components/newsletter-audit-excerpts.tsx"])).toBeLessThanOrEqual(600);
   });
 });

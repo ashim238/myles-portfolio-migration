@@ -397,7 +397,8 @@ export function ProjectToc({ sections, readingEndId, trackHeadingOffset = false 
     // whole so the reader can still see the context above the link.
     const anchor = document.getElementById(id);
     const context = anchor?.closest<HTMLElement>("[data-reader-return-context]");
-    if (!anchor || (!context && !sections.some(section => section.id === id))) return;
+    if (!anchor) return;
+    if (!context && !anchor.hasAttribute("data-reader-fragment") && !sections.some(section => section.id === id)) return;
     let interrupted = false;
     const stop = () => { interrupted = true; };
     const inputs = ["wheel", "touchstart", "pointerdown", "keydown"] as const;

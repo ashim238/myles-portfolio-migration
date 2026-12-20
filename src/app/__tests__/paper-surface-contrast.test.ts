@@ -161,7 +161,7 @@ describe("Myles 98 paper-surface contrast", () => {
       ".fg-pulled-reconstruction-note",
       ".fg-reminder-copy p",
       ".nv-ring-caption",
-      ".uf-lock-palette-caption",
+      ".uf-lock-legend",
       ".tt-preview-process-lede",
     ]) {
       expect(paperStyles).toContain(selector);

@@ -21,6 +21,7 @@ const styles = [
   "src/app/styles/archive-layout.css",
   "src/app/styles/accessibility-preferences.css",
   "src/app/styles/portfolio-surfaces.css",
+  "src/app/work/julius-chapters.css",
 ]
   .map((file) => readFileSync(resolve(process.cwd(), file), "utf8"))
   .join("\n");
@@ -116,14 +117,14 @@ function tiktokOpeningMarkup() {
 
 function chapterAlignmentMarkup(pageClass: string, title: string) {
   const sectionClass = pageClass.split(" ")[0].replace("-page", "-section");
-  return `<main class="page-shell project-page reader-mode ${pageClass}">
+  return `<main class="page-shell project-page reader-mode ${pageClass}" data-reader-mode>
     <div class="case-book">
       <aside class="book-index" aria-label="Chapter index"></aside>
       <div class="book-pages">
         <section class="project-chapter" data-chapter-index="1">
           <header class="chapter-opening">
-            <p class="project-chapter-meta"><span>Frame</span><span>1 of 6</span></p>
-            <h2 class="project-chapter-title">${title}</h2>
+            <p class="project-chapter-meta"><span class="project-chapter-stage">Frame</span><span class="project-chapter-count">1 of 6</span></p>
+            <h2 id="chapter" class="project-chapter-title">${title}</h2>
           </header>
           <div class="project-section ${sectionClass}">
             <div class="project-section-body">
@@ -316,6 +317,34 @@ describe("Reader opening alignment", () => {
       await page.close();
     },
   );
+
+  it.each([375, 768, 1440])("aligns FAFSA chapter jumps with Navi and Julius at %i px", async width => {
+    const page = await browser.newPage({ viewport: { width, height: 812 }, reducedMotion: "reduce" });
+    try {
+      const measure = async (pageClass: string) => {
+        await page.setContent(`<!doctype html>
+          <style>${styles} body { padding-block: 100vh; }</style>
+          ${chapterAlignmentMarkup(pageClass, "Rebuilding the system in Mailchimp")}`);
+        return page.locator("#chapter").evaluate(title => {
+          title.scrollIntoView({ block: "start", behavior: "instant" });
+          const top = (selector: string) => Math.round(document.querySelector(selector)!.getBoundingClientRect().top);
+          return {
+            size: getComputedStyle(title).fontSize,
+            title: top("#chapter"),
+            stage: top(".project-chapter-stage"),
+            count: top(".project-chapter-count"),
+          };
+        });
+      };
+      const fafsa = await measure("uf-page");
+      expect(fafsa).toEqual(await measure("nv-page"));
+      expect(fafsa).toEqual(await measure("julius-reader"));
+      expect(fafsa.stage).toBe(fafsa.count);
+      expect(fafsa.stage).toBeGreaterThan(width >= 1200 ? 54 : 120);
+    } finally {
+      await page.close();
+    }
+  });
 
   it("keeps each mobile FAFSA fact label close to its value", async () => {
     const page = await browser.newPage({

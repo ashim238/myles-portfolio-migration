@@ -30,7 +30,7 @@ export function NewsletterAuditExcerpts() {
     <section className={styles.proofs} aria-label="Newsletter audit excerpts">
       {comparisons.map(({ title, clips }) => (
         <div key={title} className={styles.pair}>
-          <h4>{title}</h4>
+          <h3>{title}</h3>
           <div className={styles.row}>
             {clips.map(({ file, source, caption, ring: [cx, cy, rx, ry] }) => (
               <figure key={file}>
