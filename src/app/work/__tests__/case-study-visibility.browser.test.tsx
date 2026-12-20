@@ -123,7 +123,7 @@ for (const theme of ["light", "dark"]) for (const width of [375, 1440]) {
       const page = await browser.newPage({ viewport: { width, height: 1000 }, reducedMotion: "reduce" });
       try {
         await page.setContent(`<html data-theme="${theme}"><head><style>${styles}</style></head><body>${markup}</body></html>`);
-        for (const selector of [".uf-composer-preview-head .uf-composer-heading", ".uf-composer-weight", ".uf-figma-figure figcaption strong"]) {
+        for (const selector of [".uf-composer-preview-head .uf-composer-heading", ".uf-composer-count", ".uf-composer-eyebrow", ".uf-figma-figure figcaption strong"]) {
           const elements = page.locator(selector);
           for (let i = 0; i < await elements.count(); i++) expect(await contrast(elements.nth(i)), selector).toBeGreaterThanOrEqual(4.5);
         }

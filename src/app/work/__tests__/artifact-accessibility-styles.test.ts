@@ -281,8 +281,8 @@ describe("portfolio artifact accessibility styles", () => {
     expect(
       declarationBlock(':root[data-theme="light"] .uf-page'),
     ).toContain("--uf-accent-warm-text: #b84410");
-    expect(declarationBlock(".uf-composer-weight--over")).toContain(
-      "color: var(--uf-accent-warm-text)",
+    expect(declarationBlock(".uf-composer-eyebrow")).toContain(
+      "color: var(--uf-accent-cool-text)",
     );
     expect(declarationBlock(".uf-composer-shelf-add")).toContain(
       "background: var(--uf-accent-warm-fill)",
@@ -295,10 +295,7 @@ describe("portfolio artifact accessibility styles", () => {
       "min-height: 44px",
     );
     expect(styles).toMatch(
-      /@media \(max-width: 640px\)[\s\S]*?\.uf-chip,[\s\S]*?\.uf-segment,[\s\S]*?\.uf-composer-btn,[\s\S]*?\.uf-lock-palette-swatch\s*\{\s*min-height: 44px;/,
-    );
-    expect(styles).toMatch(
-      /@media \(max-width: 640px\)[\s\S]*?\.uf-lock-palette-swatch\s*\{\s*min-width: 44px;/,
+      /@media \(max-width: 640px\)[\s\S]*?\.uf-chip,[\s\S]*?\.uf-segment,[\s\S]*?\.uf-composer-btn\s*\{\s*min-height: 44px;/,
     );
     expect(styles).not.toMatch(/\.uf-composer-mini::before/);
     expect(styles).toMatch(
@@ -330,10 +327,7 @@ describe("portfolio artifact accessibility styles", () => {
       /@media \(max-width: 640px\), \(pointer: coarse\), \(any-pointer: coarse\)[\s\S]*?\.color-swatch\s*\{[\s\S]*?min-width: 44px;/,
     );
     expect(styles).toMatch(
-      /@media \(max-width: 640px\), \(pointer: coarse\), \(any-pointer: coarse\)[\s\S]*?\.uf-chip,[\s\S]*?\.uf-segment,[\s\S]*?\.uf-lock-palette-swatch\s*\{[\s\S]*?min-height: 44px;/,
-    );
-    expect(styles).toMatch(
-      /@media \(max-width: 640px\), \(pointer: coarse\), \(any-pointer: coarse\)[\s\S]*?\.uf-lock-palette-swatch\s*\{[\s\S]*?min-width: 44px;/,
+      /@media \(max-width: 640px\), \(pointer: coarse\), \(any-pointer: coarse\)[\s\S]*?\.uf-chip,[\s\S]*?\.uf-segment\s*\{[\s\S]*?min-height: 44px;/,
     );
     const evidenceLinkTargets = styles.match(
       /@media \(max-width: 640px\), \(pointer: coarse\), \(any-pointer: coarse\)[\s\S]*?\.about-detail dd a,[\s\S]*?\.nv-system-proof-links a,[\s\S]*?\.nv-closing-links a,[\s\S]*?\.uf-before-after-item a,[\s\S]*?\.uf-switcher > a\s*\{([^}]*)\}/,

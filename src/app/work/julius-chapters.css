@@ -1,10 +1,10 @@
 @media (max-width: 767px), (pointer: coarse) {
-  .reader-mode:is(.julius-reader, .fg-page, .nv-page) .project-toc-list--open .project-toc-text {
+  .reader-mode:is(.julius-reader, .fg-page, .nv-page, .uf-page) .project-toc-list--open .project-toc-text {
     display: block;
     background: transparent;
     text-align: start;
   }
-  .reader-mode:is(.julius-reader, .fg-page, .nv-page) .project-toc-list--open :is(.project-toc-stage, .project-toc-separator, .project-toc-title) {
+  .reader-mode:is(.julius-reader, .fg-page, .nv-page, .uf-page) .project-toc-list--open :is(.project-toc-stage, .project-toc-separator, .project-toc-title) {
     display: inline;
   }
 }
@@ -16,11 +16,11 @@
 .julius-reader .project-chapter .project-section-body + .project-section-body { margin-top: 1em; }
 
 /* The stage sits above the linked title. Leave both visible below the Reader controls. */
-.reader-mode:is(.julius-reader, .fg-page, .nv-page) .project-chapter-title[id] {
+.reader-mode:is(.julius-reader, .fg-page, .nv-page, .uf-page) .project-chapter-title[id] {
   scroll-margin-top: calc(var(--project-heading-offset) + 3.5rem);
 }
 @media (768px <= width < 1200px) {
-  .reader-mode:is(.julius-reader, .fg-page, .nv-page) .project-chapter-title[id] {
+  .reader-mode:is(.julius-reader, .fg-page, .nv-page, .uf-page) .project-chapter-title[id] {
     scroll-margin-top: calc(var(--project-heading-offset) + 4.5rem);
   }
 }
@@ -64,7 +64,7 @@
 
 /* Keep the first example level with the contents pane and the section
    number on the same line as its subject. */
-.reader-mode:is(.julius-reader, .fg-page, .nv-page)[data-reader-mode] {
+.reader-mode:is(.julius-reader, .fg-page, .nv-page, .uf-page)[data-reader-mode] {
   & .book-pages > .project-chapter { margin-block-start: clamp(48px, 6vw, 84px); }
   & .book-pages > .project-chapter:first-child { margin-block-start: 28px; }
   & .case-book .chapter-opening {

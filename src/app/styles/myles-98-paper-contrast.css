@@ -349,8 +349,7 @@
 .reader-mode.reader-mode.uf-page :is(
   .uf-before-after-label,
   .uf-segment--active,
-  .uf-composer-eyebrow,
-  .uf-composer-weight--over
+  .uf-composer-eyebrow
 ) {
   color: var(--uf-accent-cool-text);
 }
@@ -359,7 +358,6 @@
   .uf-chip,
   .uf-segment,
   .uf-lock-legend strong,
-  .uf-composer-demo-trigger,
   .uf-composer-btn,
   .uf-composer-shelf-name,
   .uf-composer-item-name,
@@ -369,17 +367,13 @@
 }
 
 .reader-mode.reader-mode.uf-page :is(
-  .uf-before-after-hint,
-  .uf-before-after-evidence-note,
-  .uf-lock-hint,
   .uf-switcher-descriptor,
   .uf-lock-legend,
   .uf-switcher-note,
-  .uf-lock-palette-caption,
   .uf-composer-help,
   .uf-composer-heading,
   .uf-composer-shelf-role,
-  .uf-composer-weight,
+  .uf-composer-count,
   .uf-composer-pinned-badge,
   .uf-composer-empty,
   .uf-composer-item-role,

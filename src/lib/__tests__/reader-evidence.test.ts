@@ -219,11 +219,12 @@ describe("Reader evidence maps", () => {
       "The founder can change the content and module order without rebuilding the header, footer, spacing, type, or dividers.",
     );
     expect(results.dominantClaim).toBe(
-      "The founder has used the kit for roughly 20 sends. The first newsletter using the new templates had a ~52.6% open rate with MPP excluded.",
+      "Kim edits the newsletter herself each week and has sent about 20 issues using the templates.",
     );
-    expect(results.interpretation).toBe(
-      "I include the open rate as context because it wasn't a controlled test. The founder still edits and sends the template herself each week.",
-    );
+    expect(results.dominantProof.id).toBe("fafsa-founder-use");
+    expect(results.interpretation).toContain("counselor toolkit");
+    expect(results.supportingProofs).toContainEqual(expect.objectContaining({ id: "fafsa-first-send-result" }));
+    expect(results.caveat).toContain("MPP excluded");
   });
 
   it("keeps TikTok unknowns in Myles's first-person voice", () => {

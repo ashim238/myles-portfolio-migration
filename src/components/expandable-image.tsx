@@ -44,7 +44,11 @@ export function ExpandableImage({
     <button
       type="button"
       className="expandable-trigger"
-      onClick={() => openLightbox(src, expandedAlt ?? alt, width, height, { unoptimized, overlay })}
+      onClick={(event) => {
+        // A tap in WebKit can leave focus on the page instead of the trigger.
+        event.currentTarget.focus({ preventScroll: true });
+        openLightbox(src, expandedAlt ?? alt, width, height, { unoptimized, overlay });
+      }}
       aria-label={expandedAlt ? `Open full screen: ${expandedAlt}` : `Expand image: ${alt}`}
     >
       <Image

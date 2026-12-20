@@ -38,37 +38,30 @@ describe("UnderstandingFAFSA outcome claims", () => {
       projectPage.matchAll(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/g),
       ([, paragraph]) => paragraph,
     ).find((paragraph) =>
-      paragraph.includes('<CountUp value="~52.6%" />'),
+      paragraph.includes("52.6% open rate"),
     );
     const visibleMetricCopy = visibleMetricParagraph?.replace(/\s+/g, " ");
 
     expect(visibleMetricCopy).toBeDefined();
     expect(visibleMetricCopy).toMatch(
-      /November 4, 2025[\s\S]{0,100}observed[\s\S]{0,100}52\.6%[\s\S]{0,100}MPP excluded/i,
+      /November 4, 2025.{0,100}Mailchimp reported a 52\.6% open rate.{0,100}excluding opens from Apple Mail Privacy Protection/i,
     );
-    expect(visibleMetricCopy).toMatch(
-      /earlier sends[\s\S]{0,50}around 30%/i,
-    );
-    expect(visibleMetricCopy).toContain(
-      "Because this wasn&apos;t a controlled attribution test, I don&apos;t attribute the difference to the redesign.",
-    );
+    expect(visibleMetricCopy).not.toMatch(/around 30%|came from the redesign|lift|increased/i);
+    expect(projectPage.match(/52\.6%/g)).toHaveLength(1);
     expect(visibleMetricCopy).not.toContain(
       "That result is supporting context",
     );
   });
 
-  it("introduces the templates and the founder's familiar workflow before reporting metrics", () => {
+  it("introduces the redesign and Mailchimp templates without reporting metrics", () => {
     const content = readFileSync(
       resolve(process.cwd(), "content/projects/understandingfafsa.md"),
       "utf8",
     );
     const summary = content.match(/^summary: (.+)$/m)?.[1];
 
-    expect(summary).toMatch(
-      /^UnderstandingFAFSA's newsletter no longer matched its redesigned website/,
-    );
-    expect(summary).toContain("three different color themes");
-    expect(summary).toContain("using Mailchimp, which she already knew");
+    expect(summary).toMatch(/weekly financial aid newsletter.+new website/);
+    expect(summary).toContain("built the templates in Mailchimp");
     expect(summary).not.toContain("52.6%");
     expect(summary).not.toMatch(/versus prior|around 30%/);
   });
@@ -87,7 +80,8 @@ describe("UnderstandingFAFSA outcome claims", () => {
     );
 
     expect(metadataDescription?.[1]).not.toContain("52.6%");
-    expect(metadataDescription?.[1]).toContain("using Mailchimp, which she already knew");
+    const frontmatter = readFileSync(resolve(process.cwd(), "content/projects/understandingfafsa.md"), "utf8");
+    expect(metadataDescription?.[1]).toBe(frontmatter.match(/^summary: (.+)$/m)?.[1]);
     expect(projectPage).toMatch(/\{project\?\.summary\s*\?\?\s*UF_DESCRIPTION\}/);
     expect(aboutPage).not.toContain("52.6%");
   });
@@ -126,31 +120,15 @@ describe("UnderstandingFAFSA outcome claims", () => {
     expect(comparisonComponent).toContain(
       "Event-specific newsletter with fewer blocks for invites and recaps.",
     );
-    expect(comparisonComponent).toContain("Illustrative estimate:");
-    expect(comparisonComponent).toContain("102 KB Gmail clipping threshold");
+    expect(comparisonComponent).not.toMatch(/approxKb|Illustrative estimate|KB_CEILING|Gmail clipping threshold/);
+    expect(projectPage).toContain("102 KB limit");
   });
 
-  it("qualifies the open-rate labels in the mobile layout comparison", () => {
-    const comparisonComponent = readFileSync(
-      resolve(process.cwd(), "src/components/understandingfafsa.tsx"),
-      "utf8",
-    );
-
-    expect(comparisonComponent).toContain("Prior sends · around 30% open rate");
-    expect(comparisonComponent).toContain(
-      "First newsletter using the new templates · ~52.6% open rate (MPP excluded)",
-    );
-    expect(comparisonComponent).toContain(
-      "Newsletter mobile layouts and reported open rates",
-    );
-    expect(comparisonComponent).not.toContain("Before · ~30% open rate");
-    expect(comparisonComponent).not.toContain("After · ~52.6% open rate");
-    expect(comparisonComponent).not.toContain(
-      "Newsletter open rate before and after redesign",
-    );
-    expect(comparisonComponent).toContain(
-      "Reported open rates are shown for context. This was not a controlled attribution test.",
-    );
+  it("keeps the mobile comparison about the design and reserves the open rate for results", () => {
+    const comparison = readFileSync(resolve(process.cwd(), "src/components/understandingfafsa.tsx"), "utf8");
+    expect(comparison).toContain("Original newsletter");
+    expect(comparison).toContain("Redesigned newsletter");
+    expect(comparison).not.toMatch(/30%|52\.6%|open rate/);
   });
 
   it("keeps condensed About and resume surfaces observational without an unqualified comparison", () => {
@@ -183,9 +161,9 @@ describe("UnderstandingFAFSA outcome claims", () => {
       "utf8",
     );
 
-    const paragraph = projectPage.split("<p>").find((part) => part.includes("Gmail clips emails"))?.split("</p>")[0];
+    const paragraph = projectPage.split("<p>").find((part) => part.includes("102 KB limit"))?.split("</p>")[0];
     expect(paragraph?.match(/<strong>/g)).toHaveLength(1);
-    expect(paragraph).toContain("<strong>I rebuilt the live system with simpler native blocks,</strong>");
+    expect(paragraph).toContain("<strong>I rebuilt the sections with simpler Mailchimp blocks</strong>");
     expect(paragraph).not.toContain("<mark");
   });
 });

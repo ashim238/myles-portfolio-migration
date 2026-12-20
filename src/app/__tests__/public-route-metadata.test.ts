@@ -127,7 +127,7 @@ describe("public route metadata", () => {
       metadata: understandingFafsaMetadata,
       title: "UnderstandingFAFSA",
       description:
-        "UnderstandingFAFSA's newsletter no longer matched its redesigned website. I designed and built a set of templates with three different color themes so the founder could put each issue together herself using Mailchimp, which she already knew.",
+        "I redesigned UnderstandingFAFSA’s weekly financial aid newsletter to match its new website and built the templates in Mailchimp.",
       image: "/og/understandingfafsa",
     },
   ])("publishes route-aware social metadata for $path", (route) => {

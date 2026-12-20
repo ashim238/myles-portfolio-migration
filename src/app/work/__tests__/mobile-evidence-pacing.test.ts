@@ -23,7 +23,7 @@ describe("case-study mobile evidence pacing", () => {
       /<ProjectEvidenceDisclosure summary="View the booking journey">[\s\S]*?Journey-map excerpt[\s\S]*?Individual booking-flow excerpt[\s\S]*?<\/ProjectEvidenceDisclosure>/,
     );
     expect(fafsa).toMatch(
-      /<TemplateSwitcher \/>[\s\S]*?<NewsletterComposerDemo \/>[\s\S]*?<ProjectEvidenceDisclosure summary="Open the supporting system details">[\s\S]*?<LockedSwappableView \/>[\s\S]*?<ColorPalette/,
+      /<LockedSwappableView \/>[\s\S]*?<TemplateSwitcher \/>[\s\S]*?<NewsletterComposer \/>\s*<ProjectEvidenceDisclosure summary="View the full color palette">\s*<ColorPalette/,
     );
     expect(tiktok).toMatch(
       /<TikTokTemplateSystem \/>[\s\S]*?<ProjectEvidenceDisclosure summary="View all three sketch-to-template comparisons">[\s\S]*?className="tt-preview-process"/,

@@ -7,14 +7,15 @@ describe("outcome frontmatter fields", () => {
     const fafsa = projects.find((p) => p.slug === "understandingfafsa");
     expect(fafsa).toBeDefined();
     expect(fafsa!.summary).toBe(
-      "UnderstandingFAFSA's newsletter no longer matched its redesigned website. I designed and built a set of templates with three different color themes so the founder could put each issue together herself using Mailchimp, which she already knew.",
+      "I redesigned UnderstandingFAFSA’s weekly financial aid newsletter to match its new website and built the templates in Mailchimp.",
     );
     expect(fafsa!.outcomeMetricLabel).toBe(
-      "observed open rate on the first newsletter using the new templates, with Mailchimp Privacy Protection excluded",
+      "issues sent by the founder using the templates",
     );
-    expect(fafsa!.outcomeLead).toBe("~52.6%");
+    expect(fafsa!.outcomeMetricValue).toBe("About 20");
+    expect(fafsa!.outcomeLead).toBe("About 20 issues");
     expect(fafsa!.outcomeRest).toBe(
-      "observed open rate on the first newsletter using the new templates, with Mailchimp Privacy Protection excluded.",
+      "sent by the founder, who edits the templates herself each week.",
     );
   });
 

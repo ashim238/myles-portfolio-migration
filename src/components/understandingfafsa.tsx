@@ -4,7 +4,7 @@ import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { CommandIcon } from "@/components/myles-97/command-icon";
 import type { ReactNode } from "react";
 import Image from "next/image";
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLightbox } from "@/components/lightbox-provider";
 import { ExpandableImage } from "@/components/expandable-image";
 import {
@@ -105,7 +105,7 @@ const BEFORE_AFTER = [
   {
     asset: UF_ASSETS.mobileBefore,
     alt: "Old newsletter template on mobile before the redesign, full scroll.",
-    label: "Prior sends · around 30% open rate",
+    label: "Original newsletter",
     opening: "mobile-before-opening.webp",
     originalLabel: "prior newsletter",
     tilt: -2,
@@ -113,19 +113,20 @@ const BEFORE_AFTER = [
   {
     asset: UF_ASSETS.mobileAfter,
     alt: "Redesigned newsletter on mobile with updated hierarchy and brand system, full scroll.",
-    label: "First newsletter using the new templates · ~52.6% open rate (MPP excluded)",
+    label: "Redesigned newsletter",
     opening: "mobile-after-opening.webp",
     originalLabel: "redesigned newsletter",
     tilt: 2,
   },
 ] as const;
 
-function OriginalCapture({ asset, label, alt }: { asset: UfTiledAsset; label: string; alt: string }) {
+function OriginalCapture({ asset, label, alt }: { asset: UfAsset | UfTiledAsset; label: string; alt: string }) {
   const { openLightbox } = useLightbox();
+  const src = isTiledAsset(asset) ? asset.originalSrc : asset.src;
   return (
     <a
       className="uf-original-capture reader-control"
-      href={asset.originalSrc}
+      href={src}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Open original ${label} capture`}
@@ -134,7 +135,7 @@ function OriginalCapture({ asset, label, alt }: { asset: UfTiledAsset; label: st
         if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         event.currentTarget.focus({ preventScroll: true });
-        openLightbox(asset.originalSrc, alt, asset.width, asset.height, { initialView: "read", unoptimized: true });
+        openLightbox(src, alt, asset.width, asset.height, { initialView: "read", unoptimized: true });
       }}
     >
       Open original capture
@@ -145,35 +146,25 @@ function OriginalCapture({ asset, label, alt }: { asset: UfTiledAsset; label: st
 
 export function BeforeAfterPhones() {
   return (
-    <div
-      className="uf-before-after"
-      aria-label="Newsletter mobile layouts and reported open rates"
-    >
-      {BEFORE_AFTER.map((item) => {
-        const [edition, rate] = item.label.split(" · ");
-        return (
-          <figure key={item.label} className="uf-before-after-item">
-            <figcaption className="uf-before-after-label">
-              <strong>{edition}</strong><span className="sr-only"> · </span>{rate}
-            </figcaption>
-            <div className="uf-newsletter-excerpt">
-              <Image
-                src={`/projects/understandingfafsa/display/${item.opening}`}
-                alt={item.alt.replace(", full scroll.", ". Opening excerpt.")}
-                width={item.asset.width}
-                height={Math.ceil(item.asset.width * 1.25)}
-                unoptimized
-                loading="lazy"
-              />
-            </div>
-            <p className="uf-before-after-hint">Opening excerpt. Open the original capture for the full newsletter.</p>
-            <OriginalCapture asset={item.asset} label={item.originalLabel} alt={item.alt} />
-          </figure>
-        );
-      })}
-      <p className="uf-before-after-evidence-note">
-        Reported open rates are shown for context. This was not a controlled attribution test.
-      </p>
+    <div className="uf-before-after">
+      {BEFORE_AFTER.map((item) => (
+        <figure key={item.label} className="uf-before-after-item">
+          <figcaption className="uf-before-after-label">
+            <strong>{item.label}</strong>
+          </figcaption>
+          <div className="uf-newsletter-excerpt">
+            <Image
+              src={`/projects/understandingfafsa/display/${item.opening}`}
+              alt={item.alt.replace(", full scroll.", ". Opening excerpt.")}
+              width={item.asset.width}
+              height={Math.ceil(item.asset.width * 1.25)}
+              unoptimized
+              loading="lazy"
+            />
+          </div>
+          <OriginalCapture asset={item.asset} label={item.originalLabel} alt={item.alt} />
+        </figure>
+      ))}
     </div>
   );
 }
@@ -243,7 +234,7 @@ export function ModularBlockGallery() {
             alt={block.alt}
             width={block.asset.width}
             height={block.asset.height}
-            sizes="(max-width: 700px) 88vw, (max-width: 1200px) 56vw, 670px"
+            sizes="(max-width: 700px) 88vw, (max-width: 1000px) 46vw, 420px"
             style={{ width: "100%", height: "auto", display: "block", borderRadius: "0.35rem" }}
           />
         </div>
@@ -273,145 +264,124 @@ type ComposerBlock = {
   role: string;
   asset: UfAsset;
   alt: string;
-  approxKb: number;
 };
 
-// Same seven modules as ModularBlockGallery. Sizes are directional estimates
-// tuned to what actually landed in the send: header + reading are heaviest.
 const COMPOSER_BLOCKS: readonly ComposerBlock[] = [
-  { id: "header", name: "Header", role: "Banner + brand lockup", asset: UF_ASSETS.modular.header, alt: "Newsletter header block: FAFSA banner, wave divider, brand lockup.", approxKb: 24 },
-  { id: "reading", name: "Lead story", role: "Emoji header + bullets", asset: UF_ASSETS.modular.reading, alt: "Lead story block: emoji header, structured bullets, orange link accents.", approxKb: 30 },
-  { id: "related", name: "Related reading", role: "News icon + links", asset: UF_ASSETS.modular.related, alt: "Related reading block: news icon, orange link accents.", approxKb: 18 },
-  { id: "best", name: "Editor's picks", role: "Trophy icon + links", asset: UF_ASSETS.modular.best, alt: "Curated reading block: trophy icon, branded link styling.", approxKb: 20 },
-  { id: "students", name: "Students split", role: "Juniors + seniors", asset: UF_ASSETS.modular.students, alt: "Students block: juniors + seniors segmented link lists.", approxKb: 22 },
-  { id: "guides", name: "Guides", role: "Downloadable cards", asset: UF_ASSETS.modular.guides, alt: "Guide cards section linking to downloadable resources.", approxKb: 26 },
-  { id: "closer", name: "Footer", role: "CTA + social + credit", asset: UF_ASSETS.modular.closer, alt: "Footer block: subscribe CTA, social links, and The New School credit.", approxKb: 16 },
+  { id: "header", name: "Header", role: "Newsletter banner", asset: UF_ASSETS.modular.header, alt: "Newsletter header block: FAFSA banner, wave divider, brand lockup." },
+  { id: "reading", name: "Lead story", role: "Headline and story", asset: UF_ASSETS.modular.reading, alt: "Lead story block: emoji header, structured bullets, orange link accents." },
+  { id: "related", name: "Related reading", role: "More on this topic", asset: UF_ASSETS.modular.related, alt: "Related reading block: news icon, orange link accents." },
+  { id: "best", name: "Editor's picks", role: "This week’s picks", asset: UF_ASSETS.modular.best, alt: "Curated reading block: trophy icon, branded link styling." },
+  { id: "students", name: "For students", role: "Juniors + seniors", asset: UF_ASSETS.modular.students, alt: "Students block: juniors + seniors segmented link lists." },
+  { id: "guides", name: "Guides", role: "Downloadable cards", asset: UF_ASSETS.modular.guides, alt: "Guide cards section linking to downloadable resources." },
+  { id: "closer", name: "Footer", role: "Subscribe and credits", asset: UF_ASSETS.modular.closer, alt: "Footer block: subscribe CTA, social links, and The New School credit." },
 ] as const;
 
-const COMPOSER_DEFAULT: ComposerBlockId[] = ["reading", "guides"];
-const COMPOSER_KB_CEILING = 102;
-
-function makeInstanceId(id: ComposerBlockId): string {
-  const rand = typeof crypto !== "undefined" && "randomUUID" in crypto
-    ? crypto.randomUUID().slice(0, 6)
-    : Math.floor(Math.random() * 1e6).toString(36);
-  return `${id}-${rand}`;
-}
-
+const blockMap = new Map(COMPOSER_BLOCKS.map((block) => [block.id, block]));
+const EXAMPLES = {
+  weekly: { label: "Weekly issue", sections: ["reading", "students", "guides"] },
+  recap: { label: "ICYMI", sections: ["best"] },
+} as const;
+type Edition = keyof typeof EXAMPLES;
 type ComposerRow = { key: string; id: ComposerBlockId };
 
-function seedRows(order: ComposerBlockId[]): ComposerRow[] {
-  return order.map((id) => ({ key: makeInstanceId(id), id }));
+function seedRows(edition: Edition): ComposerRow[] {
+  return EXAMPLES[edition].sections.map((id) => ({ key: `${edition}-${id}`, id }));
 }
 
-function ComposerIntro() {
-  return (
-    <div className="uf-composer-toolbar-title">
-      <h3 className="uf-composer-intro-title">Try it: assemble a send</h3>
-      <p className="uf-composer-help">
-        Header and footer stay locked. Add middle blocks from the shelf, then drag or use the
-        arrows to reorder them.
-      </p>
-    </div>
-  );
-}
-
-export function NewsletterComposer({ showIntro = true }: { showIntro?: boolean } = {}) {
-  const [rows, setRows] = useState<ComposerRow[]>(() => seedRows(COMPOSER_DEFAULT));
-  const [announcement, setAnnouncement] = useState("");
-  const [justAddedKey, setJustAddedKey] = useState<string | null>(null);
+export function NewsletterComposer() {
+  const [edition, setEdition] = useState<Edition>("weekly");
+  const weekly = useState(() => seedRows("weekly"));
+  const recap = useState(() => seedRows("recap"));
+  const [rows, setRows] = edition === "weekly" ? weekly : recap;
+  const nextKey = useRef(0);
+  const preview = useRef<HTMLDialogElement>(null);
+  const previewButton = useRef<HTMLButtonElement>(null);
+  const [notice, setNotice] = useState<{ message: string; added?: ComposerRow; above?: boolean }>({ message: "" });
+  const confirmation = useRef<HTMLDivElement>(null);
+  const addedRow = useRef<HTMLLIElement>(null);
   const [dragKey, setDragKey] = useState<string | null>(null);
   const [dragOverKey, setDragOverKey] = useState<string | null>(null);
-  const [focusAfterRemoveRequest, setFocusAfterRemoveRequest] = useState(0);
-  const focusAfterRemoveTargetRef = useRef<string | "shelf" | null>(null);
+  const composer = useRef<HTMLDivElement>(null);
+  const nextFocus = useRef<{ key: string; action: "up" | "down" | "remove" } | null>(null);
   const reducedMotion = usePrefersReducedMotion();
-  const blockMap = useMemo(() => {
-    const m = new Map<ComposerBlockId, ComposerBlock>();
-    COMPOSER_BLOCKS.forEach((b) => m.set(b.id, b));
-    return m;
-  }, []);
 
   const pinnedTopBlock = blockMap.get(PINNED_TOP)!;
   const pinnedBottomBlock = blockMap.get(PINNED_BOTTOM)!;
-  const pinnedKb = pinnedTopBlock.approxKb + pinnedBottomBlock.approxKb;
-  const totalKb = pinnedKb + rows.reduce((sum, r) => sum + (blockMap.get(r.id)?.approxKb ?? 0), 0);
   const totalBlockCount = rows.length + 2;
-  const overCeiling = totalKb > COMPOSER_KB_CEILING;
 
-  const addBlock = useCallback((id: ComposerBlockId) => {
-    const block = COMPOSER_BLOCKS.find((candidate) => candidate.id === id);
-    setAnnouncement(
-      `Added ${block?.name ?? "newsletter"} block to the end of the send. ${totalBlockCount + 1} blocks total.`,
-    );
-    setRows((prev) => {
-      const row = { key: makeInstanceId(id), id };
-      setJustAddedKey(row.key);
-      return [...prev, row];
+  function announce(message: string, added?: ComposerRow) {
+    setNotice({ message, added });
+  }
+
+  // If the buttons are at the viewport edge, use the existing instruction
+  // space above them. Measure only on add, never chase the reader on scroll.
+  useLayoutEffect(() => {
+    const box = confirmation.current?.getBoundingClientRect();
+    if (box && box.bottom > window.innerHeight) {
+      setNotice(current => ({ ...current, above: true }));
+    }
+  }, [notice.added]);
+
+  function viewAddedSection() {
+    addedRow.current?.focus({ preventScroll: true });
+    addedRow.current?.scrollIntoView?.({
+      block: "center",
+      behavior: reducedMotion ? "instant" : "smooth",
     });
-  }, [totalBlockCount]);
+  }
 
-  const removeRow = useCallback((key: string, name: string) => {
+  function addBlock(block: ComposerBlock) {
+    const row = { key: `${block.id}-${nextKey.current++}`, id: block.id };
+    setRows([...rows, row]);
+    announce(`Added ${block.name} before the footer. ${totalBlockCount + 1} sections total.`, row);
+  }
+
+  function removeRow(key: string, name: string) {
     const index = rows.findIndex((row) => row.key === key);
-    focusAfterRemoveTargetRef.current = rows[index + 1]?.key ?? rows[index - 1]?.key ?? "shelf";
-    setFocusAfterRemoveRequest((request) => request + 1);
-    setAnnouncement(
-      `Removed ${name} block. ${totalBlockCount - 1} blocks remain.`,
-    );
-    setRows((prev) => prev.filter((r) => r.key !== key));
-  }, [rows, totalBlockCount]);
+    const neighbor = rows[index + 1] ?? rows[index - 1];
+    nextFocus.current = { key: neighbor?.key ?? "shelf", action: "remove" };
+    announce(`Removed ${name}. ${totalBlockCount - 1} sections remain.`);
+    setRows(rows.filter((row) => row.key !== key));
+  }
 
   useEffect(() => {
-    const focusAfterRemoveKey = focusAfterRemoveTargetRef.current;
-    if (!focusAfterRemoveKey) return;
-    const selector = focusAfterRemoveKey === "shelf"
+    const request = nextFocus.current;
+    if (!request) return;
+    nextFocus.current = null;
+    const selector = request.key === "shelf"
       ? "[data-uf-shelf-control]"
-      : `[data-uf-row-key="${CSS.escape(focusAfterRemoveKey)}"] .uf-composer-mini--remove`;
-    const target = document.querySelector<HTMLButtonElement>(selector);
-    if (!target) return;
-    target.focus();
-    focusAfterRemoveTargetRef.current = null;
-  }, [focusAfterRemoveRequest, rows]);
+      : `[data-uf-row-key="${CSS.escape(request.key)}"] [data-action="${request.action}"]`;
+    const target = composer.current?.querySelector<HTMLButtonElement>(selector);
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView?.({ block: "nearest", behavior: "instant" });
+  }, [rows]);
 
-  const moveRow = useCallback((key: string, delta: -1 | 1, name: string, index: number) => {
+  function moveRow(index: number, delta: -1 | 1, name: string, keyboard: boolean) {
+    const destination = index + delta;
+    if (destination < 0 || destination >= rows.length) return;
     const direction = delta === -1 ? "up" : "down";
-    const nextPosition = index + delta + 2;
-    setAnnouncement(
-      `Moved ${name} ${direction}. Position ${nextPosition} of ${totalBlockCount}.`,
-    );
-    setRows((prev) => {
-      const idx = prev.findIndex((r) => r.key === key);
-      const next = idx + delta;
-      if (idx < 0 || next < 0 || next >= prev.length) return prev;
-      const copy = [...prev];
-      const [taken] = copy.splice(idx, 1);
-      copy.splice(next, 0, taken);
-      return copy;
-    });
-  }, [totalBlockCount]);
+    const copy = [...rows];
+    const [moved] = copy.splice(index, 1);
+    copy.splice(destination, 0, moved);
+    // At the ends the original arrow becomes disabled. Keep the same row active.
+    if (keyboard) {
+      const action = destination === 0 ? "down" : destination === rows.length - 1 ? "up" : direction;
+      nextFocus.current = { key: moved.key, action };
+    }
+    announce(`Moved ${name} ${direction}. Position ${destination + 2} of ${totalBlockCount}.`);
+    setRows(copy);
+  }
 
-  const randomize = useCallback(() => {
-    setAnnouncement(`Randomized ${rows.length} swappable blocks.`);
-    setRows((prev) => {
-      if (prev.length === 0) return prev;
-      const copy = [...prev];
-      for (let i = copy.length - 1; i > 0; i -= 1) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    });
-  }, [rows.length]);
+  function selectExample(next: Edition) {
+    const count = next === "weekly" ? weekly[0].length : recap[0].length;
+    setEdition(next);
+    announce(`${EXAMPLES[next].label}. ${count + 2} sections total.`);
+  }
 
-  const reset = useCallback(() => {
-    setAnnouncement(`Reset the send to ${COMPOSER_DEFAULT.length + 2} blocks.`);
-    setRows(seedRows(COMPOSER_DEFAULT));
-  }, []);
-
-  useEffect(() => {
-    if (!justAddedKey) return;
-    const t = setTimeout(() => setJustAddedKey(null), 520);
-    return () => clearTimeout(t);
-  }, [justAddedKey]);
+  function reset() {
+    setRows(seedRows(edition));
+    announce(`Reset ${EXAMPLES[edition].label} to ${EXAMPLES[edition].sections.length + 2} sections.`);
+  }
 
   const onDragStart = (key: string) => (e: React.DragEvent<HTMLDivElement>) => {
     setDragKey(key);
@@ -442,7 +412,7 @@ export function NewsletterComposer({ showIntro = true }: { showIntro?: boolean }
     const targetIndex = rows.findIndex((row) => row.key === targetKey);
     const draggedBlock = draggedRow ? blockMap.get(draggedRow.id) : undefined;
     if (draggedBlock && targetIndex >= 0) {
-      setAnnouncement(
+      announce(
         `Moved ${draggedBlock.name}. Position ${targetIndex + 2} of ${totalBlockCount}.`,
       );
     }
@@ -464,23 +434,51 @@ export function NewsletterComposer({ showIntro = true }: { showIntro?: boolean }
     setDragOverKey(null);
   };
 
+  const feedback = notice.added && (
+    <div className="uf-composer-added" ref={confirmation}>
+      <span aria-hidden="true">
+        <strong>{blockMap.get(notice.added.id)?.name}</strong> added above the footer.
+      </span>
+      <button type="button" onClick={viewAddedSection}>
+        View section <CommandIcon name="down" size={12} />
+      </button>
+    </div>
+  );
+
   return (
     <div
-      className="uf-composer"
+      id="uf-composer"
+      data-reader-fragment
+      ref={composer}
+      className="uf-composer uf-composer-demo project-proof-target"
+      tabIndex={-1}
       role="region"
       aria-label="Interactive newsletter composer"
     >
       <header className="uf-composer-toolbar">
-        {showIntro && <ComposerIntro />}
-        <div className="uf-composer-toolbar-actions" role="group" aria-label="Composer actions">
-          <button
-            type="button"
-            className="uf-composer-btn uf-composer-btn--randomize reader-control"
-            onClick={randomize}
-            disabled={rows.length < 2}
-          >
-            Randomize
-          </button>
+        <div className="uf-composer-toolbar-title">
+          <p className="uf-composer-eyebrow">Portfolio demo</p>
+          <h3 className="uf-composer-intro-title">Build a newsletter</h3>
+          <div className="uf-composer-instructions">
+            <p className="uf-composer-help">
+              Kim reused the weekly template for “In case you missed it” recaps.
+              Add or rearrange sections, then preview the email.
+            </p>
+            {notice.above && feedback}
+          </div>
+        </div>
+        <div className="uf-composer-toolbar-actions" role="group" aria-label="Example issues">
+          {(Object.keys(EXAMPLES) as Edition[]).map((key) => (
+            <button
+              key={key}
+              type="button"
+              className="uf-chip uf-composer-btn reader-control"
+              aria-pressed={edition === key}
+              onClick={() => selectExample(key)}
+            >
+              {EXAMPLES[key].label}
+            </button>
+          ))}
           <button type="button" className="uf-composer-btn reader-control" onClick={reset}>
             Reset
           </button>
@@ -488,12 +486,12 @@ export function NewsletterComposer({ showIntro = true }: { showIntro?: boolean }
       </header>
 
       <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">
-        {announcement}
+        {notice.message}
       </span>
 
       <div className="uf-composer-layout">
         <section className="uf-composer-shelf" aria-label="Available blocks">
-          <h3 className="uf-composer-heading">Block shelf</h3>
+          <h4 className="uf-composer-heading">Add a section</h4>
           <ul className="uf-composer-shelf-list" role="list">
             {COMPOSER_BLOCKS.filter((b) => SWAPPABLE_IDS.includes(b.id)).map((b) => {
               const usedCount = rows.filter((r) => r.id === b.id).length;
@@ -503,8 +501,8 @@ export function NewsletterComposer({ showIntro = true }: { showIntro?: boolean }
                     type="button"
                     className="uf-composer-shelf-btn reader-control"
                     data-uf-shelf-control
-                    onClick={() => addBlock(b.id)}
-                    aria-label={`Add ${b.name} block. ${usedCount > 0 ? `In send: ${usedCount}.` : ""}`}
+                    onClick={() => addBlock(b)}
+                    aria-label={`Add ${b.name} block. ${usedCount > 0 ? `In issue: ${usedCount}.` : ""}`}
                   >
                     <span className="uf-composer-shelf-thumb" aria-hidden="true">
                       <Image
@@ -516,29 +514,40 @@ export function NewsletterComposer({ showIntro = true }: { showIntro?: boolean }
                       />
                     </span>
                     <span className="uf-composer-shelf-meta">
-                      <span className="uf-composer-shelf-name">{b.name}</span>
+                      <span className="uf-composer-shelf-name">
+                        {b.name}
+                        {usedCount > 0 && <span className="uf-composer-used"> ×{usedCount}</span>}
+                      </span>
                       <span className="uf-composer-shelf-role">{b.role}</span>
                     </span>
                     <span className="uf-composer-shelf-add" aria-hidden="true">
-                      {usedCount > 0 ? `+${usedCount}` : <CommandIcon name="add" size={12} />}
+                      <CommandIcon name="add" size={12} />
                     </span>
                   </button>
                 </li>
               );
             })}
           </ul>
+          {!notice.above && feedback}
         </section>
 
         <section className="uf-composer-preview" aria-label="Assembled send">
           <div className="uf-composer-preview-head">
-            <h3 className="uf-composer-heading">Your send</h3>
-            <p className={`uf-composer-weight${overCeiling ? " uf-composer-weight--over" : ""}`}>
-              <span>Illustrative estimate: {totalBlockCount} block{totalBlockCount === 1 ? "" : "s"}</span>
-              <span aria-hidden="true"> · </span>
-              <span>~{totalKb} KB</span>
-              <span aria-hidden="true"> · </span>
-              <span>102 KB Gmail clipping threshold</span>
-            </p>
+            <h4 className="uf-composer-heading">
+              Your issue <span className="uf-composer-count">({totalBlockCount})</span>
+            </h4>
+            <button
+              type="button"
+              ref={previewButton}
+              className="uf-composer-btn reader-control"
+              aria-haspopup="dialog"
+              onClick={() => {
+                preview.current?.showModal();
+                preview.current?.scrollTo(0, 0);
+              }}
+            >
+              Preview email
+            </button>
           </div>
 
           <div className="uf-composer-canvas">
@@ -571,7 +580,7 @@ export function NewsletterComposer({ showIntro = true }: { showIntro?: boolean }
             >
               {rows.length === 0 ? (
                 <li className="uf-composer-empty">
-                  <p>No middle blocks. Add some from the shelf.</p>
+                  <p>Add a section to start your issue.</p>
                 </li>
               ) : (
                 rows.map((row, index) => {
@@ -579,10 +588,12 @@ export function NewsletterComposer({ showIntro = true }: { showIntro?: boolean }
                   if (!block) return null;
                   const isDragging = dragKey === row.key;
                   const isDragOver = dragOverKey === row.key;
-                  const isEntering = justAddedKey === row.key;
+                  const isEntering = notice.added?.key === row.key;
                   return (
                     <li
                       key={row.key}
+                      ref={isEntering ? addedRow : null}
+                      tabIndex={isEntering ? -1 : undefined}
                       data-uf-row-key={row.key}
                       className={`uf-composer-item${isDragging ? " uf-composer-item--dragging" : ""}${isDragOver ? " uf-composer-item--dragover" : ""}${isEntering && !reducedMotion ? " uf-composer-item--enter" : ""}`}
                     >
@@ -616,7 +627,8 @@ export function NewsletterComposer({ showIntro = true }: { showIntro?: boolean }
                           <button
                             type="button"
                             className="uf-composer-mini reader-control"
-                            onClick={() => moveRow(row.key, -1, block.name, index)}
+                            data-action="up"
+                            onClick={(event) => moveRow(index, -1, block.name, event.detail === 0)}
                             disabled={index === 0}
                             aria-label={`Move ${block.name} up`}
                           >
@@ -625,7 +637,8 @@ export function NewsletterComposer({ showIntro = true }: { showIntro?: boolean }
                           <button
                             type="button"
                             className="uf-composer-mini reader-control"
-                            onClick={() => moveRow(row.key, 1, block.name, index)}
+                            data-action="down"
+                            onClick={(event) => moveRow(index, 1, block.name, event.detail === 0)}
                             disabled={index === rows.length - 1}
                             aria-label={`Move ${block.name} down`}
                           >
@@ -634,6 +647,7 @@ export function NewsletterComposer({ showIntro = true }: { showIntro?: boolean }
                           <button
                             type="button"
                             className="uf-composer-mini uf-composer-mini--remove reader-control"
+                            data-action="remove"
                             onClick={() => removeRow(row.key, block.name)}
                             aria-label={`Remove ${block.name}`}
                           >
@@ -671,42 +685,34 @@ export function NewsletterComposer({ showIntro = true }: { showIntro?: boolean }
           </div>
         </section>
       </div>
-    </div>
-  );
-}
 
-export function NewsletterComposerDemo() {
-  const [open, setOpen] = useState(false);
-  const contentId = useId();
-
-  return (
-    <div className="uf-composer-demo">
-      <div className="uf-composer-launch">
-        <Image
-          className="uf-composer-launch-sample"
-          src={UF_ASSETS.templateWeekly.tiles[0].src}
-          alt=""
-          width={108}
-          height={120}
-          sizes="88px"
-        />
-        <ComposerIntro />
-        <button
-          type="button"
-          className="uf-composer-demo-trigger reader-control"
-          aria-expanded={open}
-          aria-controls={contentId}
-          onClick={() => setOpen((current) => !current)}
-        >
-          {open ? "Close composer" : "Try the system"}
-          <CommandIcon name={open ? "subtract" : "add"} />
-        </button>
-      </div>
-      {open ? (
-        <div id={contentId} className="uf-composer-demo-content">
-          <NewsletterComposer showIntro={false} />
-        </div>
-      ) : null}
+      <dialog
+        ref={preview}
+        className="uf-email-preview"
+        aria-label="Sample email preview"
+        onClose={() => previewButton.current?.focus({ preventScroll: true })}
+      >
+        <header>
+          <strong>{EXAMPLES[edition].label} · Preview</strong>
+          <button type="button" className="uf-composer-btn reader-control" onClick={() => preview.current?.close()}>
+            Close
+          </button>
+        </header>
+        {[{ key: "header", id: PINNED_TOP }, ...rows, { key: "footer", id: PINNED_BOTTOM }].map(({ key, id }) => {
+          const block = blockMap.get(id)!;
+          return (
+            <Image
+              key={key}
+              src={block.asset.src}
+              width={block.asset.width}
+              height={block.asset.height}
+              alt={block.alt}
+              sizes="(max-width: 640px) 96vw, 600px"
+              loading="lazy"
+            />
+          );
+        })}
+      </dialog>
     </div>
   );
 }
@@ -727,7 +733,7 @@ const TEMPLATE_VARIANTS: Record<TemplateVariant, TemplateMeta> = {
     label: "Weekly",
     asset: UF_ASSETS.templateWeekly,
     alt: "Full weekly newsletter. Modular kit with emoji section headers and color theme variants.",
-    descriptor: "Default send. Full modular kit assembled each week.",
+    descriptor: "The weekly newsletter has room for several stories, guides, and a Q&A.",
     note: "Scroll inside the frame to read the full send.",
     scrollable: true,
   },
@@ -735,7 +741,7 @@ const TEMPLATE_VARIANTS: Record<TemplateVariant, TemplateMeta> = {
     label: "Event",
     asset: UF_ASSETS.templateEvent,
     alt: "Event-specific newsletter with fewer blocks for invites and recaps.",
-    descriptor: "Event-specific send. RSVP-focused layout on the same system.",
+    descriptor: "The event email uses the same layout for a single invitation and a sign-up button.",
     note: "",
     scrollable: false,
   },
@@ -780,106 +786,79 @@ export function TemplateSwitcher() {
       </div>
       <p className="uf-switcher-descriptor">{active.descriptor}</p>
       {active.note ? <p className="uf-switcher-note">{active.note}</p> : null}
-      {isTiledAsset(active.asset) ? (
-        <OriginalCapture asset={active.asset} label={active.label} alt={active.alt} />
-      ) : null}
+      <OriginalCapture asset={active.asset} label={active.label} alt={active.alt} />
     </div>
   );
 }
 
 type LockSwapFocus = "both" | "swappable" | "locked";
 
-// Regions in the base-image coordinate system (viewBox 0 0 600 955 =
-// modular-students.png at 0.25 scale). Pixel-measured from the PNG: content
-// bands by ink density, the locked frame by the content/padding extent.
+// Guides use the original 2400 × 3820 artwork at quarter scale. The outlines
+// leave room for descenders and the last link in each list.
 const LOCK_SWAP_SWAPPABLE = [
-  { x: 39, y: 107, w: 517, h: 80 }, // "Listen up!" headline + megaphone
-  { x: 38, y: 223, w: 502, h: 116 }, // "Hi there juniors," + body
-  { x: 267, y: 366, w: 295, h: 166 }, // juniors link list
-  { x: 38, y: 559, w: 441, h: 112 }, // "Seniors," + body
-  { x: 267, y: 702, w: 295, h: 129 }, // seniors link list
+  { x: 26, y: 95, w: 544, h: 111 }, // Headline and megaphone
+  { x: 26, y: 213, w: 527, h: 135 }, // Juniors
+  { x: 256, y: 355, w: 318, h: 188 }, // Juniors’ links
+  { x: 26, y: 550, w: 466, h: 133 }, // Seniors
+  { x: 256, y: 690, w: 318, h: 153 }, // Seniors’ links
 ];
-const LOCK_SWAP_FRAME = { x: 6, y: 6, w: 588, h: 943 }; // wave dividers + padding rails
 
-// Six brand tints editors can swap through without leaving the palette.
-const LOCK_SWAP_ACCENTS: readonly { hex: string; name: string }[] = [
-  { hex: "#f26938", name: "Signal orange" },
-  { hex: "#be5abf", name: "Magenta" },
-  { hex: "#2788c1", name: "Sky" },
-  { hex: "#2fac38", name: "Meadow" },
-  { hex: "#f2b544", name: "Sunbeam" },
-  { hex: "#164f73", name: "Deep navy" },
-] as const;
+const LAYER_DESCRIPTIONS = {
+  both: "Students block with editable content outlined and fixed waves and spacing marked.",
+  swappable: "Students block with the headline, icon, text, and links outlined.",
+  locked: "Students block with the wave dividers and the space before each list of links highlighted.",
+};
 
 export function LockedSwappableView() {
   const [focus, setFocus] = useState<LockSwapFocus>("both");
-  const [accent, setAccent] = useState<string>(LOCK_SWAP_ACCENTS[0].hex);
-  const reducedMotion = usePrefersReducedMotion();
   const base = UF_ASSETS.lockedSwappableBase;
-
-  const swapOpacity = focus === "locked" ? 0.12 : 1;
-  const lockOpacity = focus === "swappable" ? 0.12 : 1;
-  const layerTransition = reducedMotion ? undefined : "opacity 240ms ease";
-  const accentFill = `${accent}1a`; // ~10% alpha
-  const rectTransition = reducedMotion ? undefined : "fill 260ms ease, stroke 260ms ease";
-
-  const imageDescription = focus === "both"
-    ? "Students block with the locked structural frame and swappable content regions marked together."
-    : focus === "locked"
-      ? "Students block with the locked structural frame highlighted."
-      : "Students block with the swappable content regions highlighted.";
   const overlay = (
-    <span className="uf-annotations" aria-hidden="true">
+    <span className="uf-annotations" data-focus={focus} aria-hidden="true">
       <svg
         className="uf-lock-overlay"
         viewBox="0 0 600 955"
         preserveAspectRatio="none"
-        aria-hidden="true"
+        fill="none"
+        strokeWidth={3}
       >
-        <g style={{ opacity: lockOpacity, transition: layerTransition }}>
-          <rect
-            x={LOCK_SWAP_FRAME.x}
-            y={LOCK_SWAP_FRAME.y}
-            width={LOCK_SWAP_FRAME.w}
-            height={LOCK_SWAP_FRAME.h}
-            rx={10}
-            fill="none"
-            stroke="#164f73"
-            strokeWidth={3}
+        <g className="uf-fixed-guides" stroke="var(--uf-fixed)">
+          {/* Trace the waves, leaving room above the headline outline. */}
+          <path
+            d="M0 5 C195 5 213 88 350 88 C432 88 520 56 600 30
+               M2 857 C2 910 135 952 300 952 S598 910 598 857"
             strokeDasharray="10 7"
           />
+          {/* Mark the gaps before the two lists without assigning a pixel value. */}
+          {[341, 676].map((y) => (
+            <g key={y} transform={`translate(0 ${y})`}>
+              {focus === "locked" && (
+                <rect
+                  x={40}
+                  width={520}
+                  height={22}
+                  fill="var(--uf-fixed)"
+                  fillOpacity={0.15}
+                  stroke="none"
+                />
+              )}
+              <path d="M578 0 H594 M586 0 V22 M578 22 H594" />
+            </g>
+          ))}
         </g>
-        <g style={{ opacity: swapOpacity, transition: layerTransition }}>
-          {LOCK_SWAP_SWAPPABLE.map((r, i) => (
-            <rect
-              key={i}
-              x={r.x}
-              y={r.y}
-              width={r.w}
-              height={r.h}
-              rx={8}
-              fill={accentFill}
-              stroke={accent}
-              strokeWidth={3}
-              style={{ transition: rectTransition }}
-            />
+        <g className="uf-editable-guides" stroke="var(--uf-editable)">
+          {LOCK_SWAP_SWAPPABLE.map(({ x, y, w, h }) => (
+            <rect key={y} x={x} y={y} width={w} height={h} rx={8} />
           ))}
         </g>
       </svg>
-      <span className="uf-annotation-tag uf-annotation-tag--locked" style={{ opacity: lockOpacity }}>
-        Locked
-      </span>
-      <span
-        className="uf-annotation-tag uf-annotation-tag--swappable"
-        style={{ opacity: swapOpacity, backgroundColor: accent, color: accent === "#164f73" ? "white" : "#141414" }}
-      >
-        Swappable
-      </span>
+      <span className="uf-annotation-tag uf-fixed-guides">Locked</span>
+      <span className="uf-annotation-tag uf-editable-guides">Swappable</span>
     </span>
   );
 
   return (
-    <div className="uf-lock-toggle" aria-label="Locked structure and swappable content, shown together">
+    <section className="uf-lock-toggle" aria-labelledby="uf-student-title">
+      <h3 id="uf-student-title">The student section</h3>
       <div className="uf-segment-row" role="group" aria-label="Annotation focus">
         {(["both", "swappable", "locked"] as const).map((value) => (
           <button
@@ -893,36 +872,25 @@ export function LockedSwappableView() {
           </button>
         ))}
       </div>
-      <p className="uf-lock-hint">Pick a layer to isolate it. The other dims back.</p>
       <span className="sr-only" aria-live="polite">
-        {focus === "both"
-          ? "Showing both layers: swappable content and the locked frame."
-          : focus === "swappable"
-            ? "Showing swappable content regions only."
-            : "Showing the locked structural frame only."}
+        {LAYER_DESCRIPTIONS[focus]}
       </span>
 
       <ul className="uf-lock-legend" role="list">
         <li>
           <span className="uf-lock-key uf-lock-key--swap" aria-hidden="true" />
-          <span>
-            <strong>Swappable</strong>: editors change each send (headlines, body copy, emoji icons,
-            article links, and middle-module order).
-          </span>
+          <span><strong>Swappable</strong>Headline, icon, text, and links</span>
         </li>
         <li>
           <span className="uf-lock-key uf-lock-key--lock" aria-hidden="true" />
-          <span>
-            <strong>Locked</strong>: structure holds every send (wave dividers, padding rails,
-            section rhythm, footer skeleton).
-          </span>
+          <span><strong>Locked</strong>Wave dividers and the space before each list of links</span>
         </li>
       </ul>
 
       <div className="uf-lock-stage">
         <ExpandableImage
           src={base.src}
-          alt={imageDescription}
+          alt={LAYER_DESCRIPTIONS[focus]}
           overlay={overlay}
           width={base.width}
           height={base.height}
@@ -931,86 +899,80 @@ export function LockedSwappableView() {
         />
       </div>
 
-      <div
-        className="uf-lock-palette"
-        role="group"
-        aria-label="Recolor the swappable regions"
-      >
-        <p className="uf-lock-palette-caption">Try a swap. The palette re-tints the region markers.</p>
-        <ul role="list">
-          {LOCK_SWAP_ACCENTS.map((a) => (
-            <li key={a.hex}>
-              <button
-                type="button"
-                className={`uf-lock-palette-swatch${accent === a.hex ? " uf-lock-palette-swatch--active" : ""}`}
-                style={{ "--uf-swatch": a.hex } as React.CSSProperties}
-                onClick={() => setAccent(a.hex)}
-                aria-pressed={accent === a.hex}
-                aria-label={`Use ${a.name} (${a.hex}) as the swappable accent`}
-              >
-                <span aria-hidden="true" />
-                <span className="sr-only">{a.name}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
+      <p className="uf-lock-rationale">
+        I wanted the section to look familiar from week to week. Once I’d set
+        up the layout, Kim could swap in new stories herself.
+      </p>
+    </section>
   );
 }
 
+// Source pixel rectangles keep the same divider in view inline and on enlargement.
+// Both full originals remain available with Fit.
+const FOOTER_EXAMPLES = [
+  {
+    label: "Figma",
+    title: "Figma footer with a wave",
+    caption: "A wave separates the signup link from the footer.",
+    alt: "The signup prompt sits above a wave that forms the top of the orange footer.",
+    asset: UF_ASSETS.modular.closer,
+    crop: [0, 114, 2400, 1420],
+  },
+  {
+    label: "Mailchimp",
+    title: "Mailchimp footer with dots",
+    caption: "Dots separate Kim’s contact info from the footer.",
+    alt: "In the counselor invitation, a row of turquoise dots runs across the orange footer below Kim’s photo.",
+    asset: UF_ASSETS.templateEvent,
+    crop: [435, 2199, 1318, 780],
+  },
+] as const;
+
 export function FigmaMailchimpPair() {
-  const [view, setView] = useState<"Opening" | "Body" | "Full module">("Opening");
-  const figma = UF_ASSETS.figmaSection;
-  const mailchimp = UF_ASSETS.mailchimpSection;
+  const { openLightbox } = useLightbox();
 
   return (
-    <div className="uf-proof-bench" data-view={view}>
-      <div className="uf-proof-toolbar" role="group" aria-label="Compare the same part of both modules">
-        {(["Opening", "Body", "Full module"] as const).map(v =>
-          <button key={v} type="button" aria-pressed={v === view} onClick={() => setView(v)}>{v}</button>)}
-      </div>
+    <div className="uf-proof-bench">
       <div className="uf-figma-pair">
-      <figure className="uf-figma-figure">
-        <figcaption>
-          <div className="uf-figma-figure-heading" aria-hidden="true">
-            <span>01</span>
-            <strong>Design source</strong>
-          </div>
-          <strong>Structured in Figma</strong>
-          <span>Layout, spacing, and type hierarchy before the build.</span>
-        </figcaption>
-        <div className="uf-figma-image-frame">
-          <ExpandableImage
-            src={figma.src}
-            alt="Figma newsletter design with the headline Don’t worry. Many schools offer big discounts!"
-            width={figma.width}
-            height={figma.height}
-            sizes="(max-width: 768px) 92vw, 44vw"
-            style={{ width: "100%", height: "auto", display: "block" }}
-          />
-        </div>
-      </figure>
-      <figure className="uf-figma-figure">
-        <figcaption>
-          <div className="uf-figma-figure-heading" aria-hidden="true">
-            <span>02</span>
-            <strong>Shipped module</strong>
-          </div>
-          <strong>Translated into Mailchimp</strong>
-          <span>The same system, rebuilt as an editable production module.</span>
-        </figcaption>
-        <div className="uf-figma-image-frame">
-          <ExpandableImage
-            src={mailchimp.src}
-            alt="Mailchimp newsletter with the Smart Choices section and the headline Why College Grad Rates Matter."
-            width={mailchimp.width}
-            height={mailchimp.height}
-            sizes="(max-width: 768px) 92vw, 44vw"
-            style={{ width: "100%", height: "auto", display: "block" }}
-          />
-        </div>
-      </figure>
+        {FOOTER_EXAMPLES.map(({ label, title, caption, alt, asset, crop }) => {
+          const [x, y, w, h] = crop;
+          const { src, width, height } = asset;
+          return (
+            <figure className="uf-figma-figure" key={label}>
+              <figcaption>
+                <strong>{label}</strong>
+                <span>{caption}</span>
+              </figcaption>
+              <div className="uf-figma-image-frame" style={{ aspectRatio: `${w} / ${h}` }}>
+                <button
+                  type="button"
+                  className="expandable-trigger"
+                  aria-label={`Enlarge ${label} footer. ${alt}`}
+                  onClick={(event) => {
+                    event.currentTarget.focus({ preventScroll: true });
+                    openLightbox(src, title, width, height, {
+                      unoptimized: true,
+                      initialCrop: [x / width, y / height, w / width, h / height],
+                    });
+                  }}
+                >
+                  <Image
+                    src={src}
+                    alt={alt}
+                    width={width}
+                    height={height}
+                    unoptimized
+                    style={{
+                      width: `${100 * width / w}%`,
+                      left: `${-100 * x / w}%`,
+                      top: `${-100 * y / h}%`,
+                    }}
+                  />
+                </button>
+              </div>
+            </figure>
+          );
+        })}
       </div>
     </div>
   );

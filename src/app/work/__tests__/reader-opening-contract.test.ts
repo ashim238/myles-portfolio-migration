@@ -34,8 +34,8 @@ const routes: RouteOpening[] = [
   {
     route: "understandingfafsa",
     proofName: "understandingFafsaProof",
-    proofLabel: "Try the newsletter templates",
-    proofHref: "#uf-locked",
+    proofLabel: "Build a newsletter",
+    proofHref: "#uf-composer",
     opening: '<section className="hero project-hero uf-hero"',
     openingClose: "</section>",
     dominantMedia: "<LeadMedia",
