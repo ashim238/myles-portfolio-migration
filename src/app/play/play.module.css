@@ -1,3 +1,27 @@
+.interaction h3 {
+  margin: 0 0 0.25em;
+  color: var(--foreground);
+  font: inherit;
+  font-weight: 700;
+}
+
+.interaction ol {
+  display: grid;
+  gap: 0.35em;
+  margin: 0;
+  padding-inline-start: 1.5em;
+  list-style: decimal outside;
+}
+
+.interaction li {
+  padding-inline-start: 0.2em;
+}
+
+.interaction li::marker {
+  color: var(--foreground);
+  font-weight: 700;
+}
+
 .experimentNotes {
   margin: 1.25rem 0;
   border-top: 1px solid var(--line);

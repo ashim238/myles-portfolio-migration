@@ -58,6 +58,17 @@ export default function PlayPage() {
                   <p className="play-entry-exploration">{entry.exploration}</p>
                 ) : null}
 
+                {entry.interaction ? (
+                  <section className={`play-entry-exploration ${styles.interaction}`}>
+                    <h3>{entry.interaction.title}</h3>
+                    <ol>
+                      {entry.interaction.steps.map((step) => (
+                        <li key={step}>{step}</li>
+                      ))}
+                    </ol>
+                  </section>
+                ) : null}
+
                 {entry.embedPath ? (
                   <LoomEmbed src={entry.embedPath} title={entry.title} />
                 ) : null}

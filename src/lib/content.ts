@@ -244,6 +244,10 @@ export type PlayEntry = {
   hook: string;
   /** Optional longer paragraph. Some entries only need the hook. */
   exploration?: string;
+  interaction?: {
+    title: string;
+    steps: readonly string[];
+  };
   question: string;
   medium: string;
   state: PlayState;
@@ -332,8 +336,15 @@ export const playEntries: PlayEntry[] = [
     title: "Nom Noms",
     hook:
       "I wanted kids to learn about foods from different cultures by cooking with toys they could hold. Ghanaian red stew was the first dish I tried.",
-    exploration:
-      "A child would cut a toy tomato and see it split on screen. When the beef browned in the pan, they’d put down the raw beef toy and pick up the cooked one to add it to the stew.",
+    exploration: "A child would cut a toy tomato and see it split on screen.",
+    interaction: {
+      title: "Browning the beef",
+      steps: [
+        "The child would pick up the raw beef toy and put it in the toy pan.",
+        "The beef would brown on screen.",
+        "Then they’d swap the raw beef toy for the cooked one and add it to the stew.",
+      ],
+    },
     question:
       "How could play cooking help kids learn about foods from different cultures?",
     medium: "Cooking game with toy ingredients",
