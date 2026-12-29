@@ -102,16 +102,6 @@ html:has(.jw-board-spread label:target, .jw-handoff nav a:target, .jw-reader[dat
 .jw-after,.jw-handoff-summary p,.jw-film-note p,.jw-source-intro {
   color:var(--m97-reader-ink);font-family:var(--m97-reader-font);
 }
-.jw-reader .jw-chapter > .project-work-jump {
-  width:100%; margin:clamp(40px,4vw,60px) 0 0;
-  padding:clamp(12px,1.5vw,22px) 0 calc(28px + env(safe-area-inset-bottom,0px));
-}
-.reader-mode.jw-reader .project-work-jump > .project-work-jump-view-all {
-  display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:0;
-  font:600 1rem/1.4 var(--m97-ui-font);color:var(--jw-cloth);
-  text-decoration:underline;text-underline-offset:.18em;
-}
-.jw-reader .project-work-jump > a:focus-visible {outline:2px solid currentColor;outline-offset:3px}
 .jw-handoff-summary { max-width:40.3rem; margin-block:clamp(22px,3.5vw,48px); }
 .jw-handoff-summary h3,.jw-film-note h3,.jw-film-note h4 { margin:0 0 8px; color:var(--jw-heading);font:500 clamp(23px,2.2vw,32px)/1.1 var(--m97-reader-font);letter-spacing:-.03em; }
 .jw-handoff-summary p { margin:0;max-width:none; }

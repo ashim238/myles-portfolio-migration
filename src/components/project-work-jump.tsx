@@ -22,10 +22,14 @@ export function ProjectWorkJump({
   const nextPosition = next
     ? publishedProjects.findIndex((project) => project.slug === next.project.slug) + 1
     : 0;
+  const nextTitle =
+    next?.project.slug === "julius-design-system"
+      ? "Julius Design System"
+      : next?.project.title;
   const nextAppName = next
     ? PROJECT_PROGRAM_BLUEPRINTS.find(
         (program) => program.id === next.project.slug,
-      )?.appName ?? next.project.title
+      )?.appName ?? nextTitle
     : "";
 
   return (
@@ -37,7 +41,7 @@ export function ProjectWorkJump({
         <div
           className="project-work-jump-window"
           role="group"
-          aria-label={`Next project: ${next.project.title}`}
+          aria-label={`Next project: ${nextTitle}`}
           data-m98-next-project-window={next.project.slug}
         >
           <div className="project-work-jump-window-titlebar" aria-hidden="true">
@@ -58,7 +62,6 @@ export function ProjectWorkJump({
               data-next-project={next.project.slug}
             >
               <span className="project-work-jump-text">
-                <span className="project-work-jump-label">Next project</span>
                 <h2
                   id="project-work-jump-heading"
                   className="project-work-jump-title"
@@ -68,7 +71,7 @@ export function ProjectWorkJump({
                       Understanding<wbr />FAFSA
                     </>
                   ) : (
-                    next.project.title
+                    nextTitle
                   )}
                 </h2>
                 <span className="project-work-jump-bridge">{next.bridge}</span>
@@ -83,7 +86,7 @@ export function ProjectWorkJump({
                     alt=""
                     width={1400}
                     height={933}
-                    sizes="(max-width: 760px) 100vw, 52vw"
+                    sizes="(max-width: 767px) 100vw, (max-width: 1100px) 52vw, 540px"
                   />
                 ) : null}
               </span>
@@ -91,13 +94,8 @@ export function ProjectWorkJump({
           </div>
 
           <div className="project-work-jump-window-status">
-            <span className="project-work-jump-position" aria-hidden="true">
-              <span className="project-work-jump-position--full">
-                {nextPosition} of {publishedProjects.length} portfolio programs
-              </span>
-              <span className="project-work-jump-position--compact">
-                {nextPosition} / {publishedProjects.length}
-              </span>
+            <span className="project-work-jump-position">
+              Project {nextPosition} of {publishedProjects.length}
             </span>
             <TransitionLink className="project-work-jump-view-all" href="/#work">
               View all work <CommandIcon name="next" />

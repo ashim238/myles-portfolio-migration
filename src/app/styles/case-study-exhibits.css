@@ -518,13 +518,11 @@
 .reader-mode .uf-proof-bench .uf-figma-image-frame img {position:absolute;max-width:none;height:auto;}
 @media(max-width:580px) { .reader-mode .uf-proof-bench .uf-figma-pair {grid-template-columns:1fr;gap:18px;} .reader-mode .uf-proof-bench .uf-figma-figure {grid-template-rows:auto auto;grid-row:auto;} }
 
-/* The template inspector is a print light table. Its second window shows the selected pixels. */
+/* The template inspector uses a paper backing behind the original art. */
 .reader-mode .tt-template-selected {background:#e9e4da;color:#272825;border:1px solid #a39f95;align-items:center;padding:clamp(12px,2.5vw,28px);gap:clamp(16px,3.2vw,48px);}
 .reader-mode .tt-template-selected .tt-template-selected-caption {color:#282a27;}
 .reader-mode .tt-template-selected .tt-template-selected-caption strong {font:500 clamp(24px,3.2vw,42px)/1.08 Georgia,serif;letter-spacing:-.045em;}
 .reader-mode .tt-template-selected :is(.tt-template-selected-caption p,.tt-template-selected-caption span,.tt-template-region-heading) {color:#363730;}
-.tt-register-detail {display:grid;place-items:center;min-height:90px;padding:clamp(12px,2vw,24px);border:1px solid #a09c8f;background:repeating-linear-gradient(0deg,transparent 0 15px,#5e514319 15px 16px),repeating-linear-gradient(90deg,#faf8ee 0 15px,#dfdccf 15px 16px);}
-.tt-register-detail .artwork-crop {width:min(100%,calc(210px * var(--crop-ratio)));outline:1px solid #aba499;box-shadow:2px 2px 0 #3336;}
 @media(forced-colors:active) { .nv-response-units i[data-counted=true] {background:Highlight;} }
 
 .tt-cover--work .tt-original-plates {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:center;gap:clamp(6px,1.2vw,18px);padding:clamp(12px,2.2vw,34px);aspect-ratio:auto;background:#e5dfd2;}

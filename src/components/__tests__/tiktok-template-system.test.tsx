@@ -31,14 +31,14 @@ describe("TikTokTemplateSystem", () => {
 
   it("uses responsive Next Image delivery for chooser and selected templates", () => {
     const { container } = render(<TikTokTemplateSystem />);
-    const chooserImages = container.querySelectorAll(".tt-template-choice-image img");
+    const chooserImages = container.querySelectorAll(".tt-template-miniature > img");
     const selectedImage = screen.getByAltText(
-      "#DopamineDressing static Dynamic Showcase Ad template",
+      "#LightAcademia static Dynamic Showcase Ad template",
     );
 
     expect(chooserImages).toHaveLength(3);
     chooserImages.forEach((image) => {
-      expect(image).toHaveAttribute("sizes", "(max-width: 720px) 9rem, 20rem");
+      expect(image).toHaveAttribute("sizes", "6rem");
       expect(image).toHaveAttribute("srcset");
       expect(image.getAttribute("src")).toContain(".webp");
     });
@@ -82,23 +82,51 @@ describe("TikTokTemplateSystem", () => {
       name: "View #LightAcademia template, confirmed in the launch library",
     });
 
-    expect(dopamine).toHaveAttribute("aria-pressed", "true");
-    expect(academia).toHaveAttribute("aria-pressed", "false");
-    expect(
-      screen.getByRole("figure", {
-        name: "Selected template: #DopamineDressing",
-      }),
-    ).toBeInTheDocument();
-
-    fireEvent.click(academia);
-
-    expect(dopamine).toHaveAttribute("aria-pressed", "false");
     expect(academia).toHaveAttribute("aria-pressed", "true");
-    expect(
-      screen.getByRole("figure", {
-        name: "Selected template: #LightAcademia",
-      }),
-    ).toBeInTheDocument();
+    expect(dopamine).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByRole("figure", { name: "Selected template: #LightAcademia" })).toBeInTheDocument();
+
+    fireEvent.click(dopamine);
+
+    expect(academia).toHaveAttribute("aria-pressed", "false");
+    expect(dopamine).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("figure", { name: "Selected template: #DopamineDressing" })).toBeInTheDocument();
+  });
+
+  it("swaps sample products without changing the layout and keeps the choice across templates", async () => {
+    const { container } = render(<TikTokTemplateSystem />);
+    const samples = screen.getByRole("group", { name: "Swap the product" });
+    const stage = container.querySelector<HTMLElement>(".tt-template-selected-image")!;
+    expect(within(stage).getByAltText("Blue denim shirt")).toBeVisible();
+    expect(screen.getByText(/shirt is from my original mockups/)).toBeVisible();
+
+    const slot = stage.querySelector(".tt-product-slot");
+    for (const [label, alt] of [["Bag", "Burgundy handbag"], ["Sunglasses", "Black sunglasses"]]) {
+      const button = within(samples).getByRole("button", { name: label });
+      fireEvent.click(button);
+      expect(button).toHaveAttribute("aria-pressed", "true");
+      expect(within(stage).getByAltText(alt)).toBeVisible();
+      expect(slot).toHaveStyle({ left: "10.84%", top: "18.75%", width: "66.94%", height: "42.71%" });
+    }
+
+    fireEvent.click(screen.getByRole("button", { name: /View #e-Boy/ }));
+    await act(async () => { fireEvent.load(within(stage).getByRole("img", { name: /e-Boy.*static/ })); });
+    expect(within(stage).getByAltText("Black sunglasses")).toBeVisible();
+    expect(slot).toHaveAttribute("data-frame", "eboy");
+    expect(slot).toHaveStyle({ left: "11.11%", top: "13.33%" });
+  });
+
+  it("starts with a clear preview and reveals the fixed slot on request", () => {
+    const { container } = render(<TikTokTemplateSystem />);
+    const guides = screen.getByRole("checkbox", { name: "Show layout guides" });
+    expect(guides).not.toBeChecked();
+    expect(container.querySelector(".tt-layout-guides")).toBeNull();
+    fireEvent.click(guides);
+    expect(container.querySelector("[data-template-region='lightacademia-catalog']")).toBeVisible();
+    expect(screen.getByText(/canvas and product slot were fixed/)).toBeVisible();
+    fireEvent.click(guides);
+    expect(container.querySelector(".tt-layout-guides")).toBeNull();
+    expect(screen.queryByRole("group", { name: "Inspect template parts" })).toBeNull();
   });
 
   it.each(["180ms", ".18s"])("plays the artwork handoff for 180ms when CSS supplies %s", async value => {
@@ -108,7 +136,7 @@ describe("TikTokTemplateSystem", () => {
     const animate = vi.fn();
     stage.animate = animate;
     fireEvent.click(screen.getByRole("button", { name: /View #e-Boy/ }));
-    stage.querySelectorAll("img").forEach(layer => {
+    stage.querySelectorAll("img[data-art]").forEach(layer => {
       layer.getAnimations = () => [];
       layer.animate = animate;
     });
@@ -120,15 +148,16 @@ describe("TikTokTemplateSystem", () => {
     const { container } = render(<TikTokTemplateSystem />);
     const figure = container.querySelector(".tt-template-selected");
     const stage = container.querySelector<HTMLElement>(".tt-template-selected-image")!;
-    const first = within(stage).getByRole("img", { name: /DopamineDressing/ });
+    const first = within(stage).getByRole("img", { name: /LightAcademia/ });
     const choose = (name: RegExp) => fireEvent.click(screen.getByRole("button", { name }));
-    expect(stage.querySelectorAll("img")).toHaveLength(1);
+    expect(stage.querySelectorAll("img[data-art]")).toHaveLength(1);
     await act(async () => { fireEvent.load(first); });
 
     choose(/View #e-Boy/);
     const skipped = screen.getByRole("img", { name: /e-Boy.*static/ });
-    choose(/View #LightAcademia/);
-    const latest = screen.getByRole("img", { name: /LightAcademia.*static/ });
+    choose(/View #DopamineDressing/);
+    const latest = screen.getByRole("img", { name: /DopamineDressing.*static/ });
+    fireEvent.click(screen.getByRole("checkbox", { name: "Show layout guides" }));
     const title = screen.getByRole("button", { name: "Title" });
     title.focus();
     expect(first).toHaveAttribute("data-displayed", "true");
@@ -140,8 +169,8 @@ describe("TikTokTemplateSystem", () => {
     expect(first).toHaveAttribute("data-displayed", "false");
     expect(title).toHaveFocus();
     expect(stage).toHaveAttribute("aria-busy", "false");
-    expect(screen.getByRole("figure", { name: /Selected template: #LightAcademia/ })).toBe(figure);
-    expect(stage.querySelectorAll("img")).toHaveLength(2);
+    expect(screen.getByRole("figure", { name: /Selected template: #DopamineDressing/ })).toBe(figure);
+    expect(stage.querySelectorAll("img[data-art]")).toHaveLength(2);
   });
 
   it("offers the selected original artwork if its preview fails", () => {
@@ -157,6 +186,9 @@ describe("TikTokTemplateSystem", () => {
 
   it("shows only source-supported regions for each template", () => {
     render(<TikTokTemplateSystem />);
+
+    fireEvent.click(screen.getByRole("button", { name: /View #DopamineDressing/ }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Show layout guides" }));
 
     const controls = screen.getByRole("group", {
       name: "Inspect template parts",
@@ -188,7 +220,7 @@ describe("TikTokTemplateSystem", () => {
     );
 
     expect(screen.getByText("Catalog slot")).toBeVisible();
-    expect(screen.getByText(/gray panel is where the product photo goes/)).toBeVisible();
+    expect(screen.getByText(/product photo sits under the strip of tape/)).toBeVisible();
     expect(screen.queryByRole("button", { name: "Catalog slot" })).not.toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Title" }),
@@ -197,6 +229,9 @@ describe("TikTokTemplateSystem", () => {
 
   it("uses artifact-specific boxes and asset highlights", () => {
     const { container } = render(<TikTokTemplateSystem />);
+
+    fireEvent.click(screen.getByRole("button", { name: /View #DopamineDressing/ }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Show layout guides" }));
 
     const dopamineOverlay = container.querySelector(
       ".tt-template-region-overlay[data-template-region='dopamine-catalog']",
@@ -242,8 +277,8 @@ describe("TikTokTemplateSystem", () => {
     );
 
     expect(
-      container.querySelector(".tt-template-region-overlay"),
-    ).not.toBeInTheDocument();
+      container.querySelector("[data-template-region='lightacademia-supporting']"),
+    ).toBeInTheDocument();
     expect(screen.getByText("Original barcode asset")).toBeInTheDocument();
   });
 });

@@ -2407,8 +2407,6 @@ button:focus-visible,
 
 :where(
   .about-action,
-  .project-work-jump-cta,
-  .project-work-jump-view-all,
   .nv-system-cta-link,
   .uf-before-after-item a,
   .uf-switcher-preview a,
@@ -3839,6 +3837,7 @@ button:focus-visible,
 
 .project-work-jump {
   width: min(100%, 64rem);
+  max-width: calc(100vw - 2 * var(--page-shell-gutter, 1.4rem));
   margin-top: clamp(4rem, 9vw, 7rem);
   margin-inline: auto;
   padding-top: clamp(2rem, 5vw, 3.5rem);
@@ -3866,10 +3865,11 @@ button:focus-visible,
   min-height: 28px;
   align-items: center;
   gap: 6px;
-  padding: 3px 5px;
+  padding: 3px 8px;
   background: var(--m97-active);
   color: #fff;
   font-family: var(--m97-ui-font);
+  font-size: 0.75rem;
 }
 
 .project-work-jump-window-titlebar > svg {
@@ -3878,16 +3878,15 @@ button:focus-visible,
 
 .project-work-jump-window-titlebar strong {
   min-width: 0;
+  font-size: inherit;
   flex: 1 1 auto;
   overflow: hidden;
-  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .project-work-jump-window-titlebar > span {
   flex: 0 0 auto;
-  font-size: 10px;
 }
 
 .project-work-jump-window-content {
@@ -3913,7 +3912,7 @@ button:focus-visible,
   background: #d7d7d7;
   color: var(--m97-ink);
   font-family: var(--m97-ui-font);
-  font-size: 11px;
+  font-size: 0.75rem;
   box-shadow: var(--m97-bevel-recessed);
 }
 
@@ -3926,11 +3925,8 @@ button:focus-visible,
   font-weight: 700;
 }
 
-.project-work-jump-position--compact {
-  display: none;
-}
-
 .project-work-jump-card {
+  --cover-inset: clamp(0.75rem, 1.6vw, 1.25rem);
   display: grid;
   min-height: 44px;
   gap: 0;
@@ -3946,16 +3942,9 @@ button:focus-visible,
   padding: clamp(1.5rem, 3vw, 3rem);
 }
 
-.project-work-jump-label {
-  color: var(--muted);
-  font-size: 0.9rem;
-  line-height: 1.4;
-}
-
 .project-work-jump-title {
-  margin-top: 0.45rem;
-  max-width: 16ch;
-  font-size: clamp(1.9rem, 4vw, 3.25rem);
+  margin: 0;
+  font-size: clamp(1.9rem, 3.75vw, 3rem);
   font-weight: 500;
   line-height: 1;
   letter-spacing: var(--track-display);
@@ -3980,9 +3969,15 @@ button:focus-visible,
 
 .project-work-jump-cta,
 .project-work-jump-view-all {
+  gap: 8px;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+}
+
+.project-work-jump-cta > svg,
+.project-work-jump-view-all > svg {
+  flex: none;
 }
 
 .project-work-jump-cta {
@@ -3990,38 +3985,36 @@ button:focus-visible,
   font-weight: 500;
 }
 
+/* The frame follows the artwork. Reserve its proportions while it loads. */
 .project-work-jump-media {
   display: block;
-  position: relative;
-  width: 100%;
+  align-self: center;
   min-width: 0;
-  min-height: 10rem;
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
+  margin: 0 var(--cover-inset) var(--cover-inset);
   border: 1px solid var(--line);
-  border-radius: var(--rounded-md);
-  background: var(--surface);
 }
 
-.project-work-jump-window .project-work-jump-media {
-  border-radius: 0;
+.project-work-jump-media:empty {
+  aspect-ratio: var(--cover-ratio, 3 / 2);
 }
 
 .project-work-jump-media > img {
+  display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: auto var(--cover-ratio, 3 / 2);
   object-fit: contain;
-  object-position: center;
 }
 
-.project-work-jump-tiktok {
-  display: block;
-  position: absolute;
-  inset: 0;
-  background: #08080d;
+.project-work-jump-card:is(
+  [data-next-project="julius-design-system"],
+  [data-next-project="julius-website"]
+) {
+  --cover-ratio: 16 / 9;
 }
 
 .project-work-jump-card[data-next-project="fresh-greens"] .project-work-jump-media {
+  --cover-ratio: 11 / 8;
   background: #103c2b;
 }
 
@@ -4030,6 +4023,7 @@ button:focus-visible,
 }
 
 .project-work-jump-card[data-next-project="understandingfafsa"] .project-work-jump-media {
+  --cover-ratio: 4 / 3;
   background: #dfe3e4;
 }
 
@@ -4052,15 +4046,6 @@ button:focus-visible,
   box-shadow: inset 0 0 0 3px var(--focus-ring);
 }
 
-.project-work-jump-cta > span {
-  transition: transform 160ms ease-out;
-}
-
-.project-work-jump-card:hover .project-work-jump-cta > span,
-.project-work-jump-card:focus-visible .project-work-jump-cta > span {
-  transform: translateX(3px);
-}
-
 .project-work-jump-view-all {
   margin-top: 1rem;
   color: var(--muted);
@@ -4073,8 +4058,13 @@ button:focus-visible,
     gap: clamp(1rem, 2vw, 1.5rem);
   }
 
+  .project-work-jump-text {
+    padding-inline-end: 0;
+  }
+
   .project-work-jump-media {
-    border-width: 0 0 0 1px;
+    margin: var(--cover-inset);
+    margin-inline-start: 0;
   }
 }
 
@@ -4084,9 +4074,8 @@ button:focus-visible,
 }
 
 @media (max-width: 767px) {
-  .project-work-jump-media {
-    min-height: 0;
-    border-width: 1px 0 0;
+  .project-work-jump-text {
+    padding-bottom: var(--cover-inset);
   }
 
   .reading-top {
@@ -4163,16 +4152,6 @@ button:focus-visible,
      so we clip on body instead. */
   body {
     overflow-x: clip;
-  }
-}
-
-@media (max-width: 360px) {
-  .project-work-jump-position--full {
-    display: none;
-  }
-
-  .project-work-jump-position--compact {
-    display: inline;
   }
 }
 

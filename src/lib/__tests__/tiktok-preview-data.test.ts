@@ -84,6 +84,7 @@ describe("TikTok preview template data", () => {
     });
     expect(templates?.[2].regionOverlays).toEqual({
       title: { left: 60.19, top: 13.23, width: 28.7, height: 5.21 },
+      supporting: { left: 0, top: 13.54, width: 9.81, height: 9.9 },
       catalog: { left: 10.84, top: 18.75, width: 66.94, height: 42.71 },
     });
   });

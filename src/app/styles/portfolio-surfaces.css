@@ -1622,90 +1622,182 @@
 .tt-template-contact-sheet {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(0.9rem, 2.4vw, 1.6rem);
-  max-width: 760px;
-  margin: 0 auto;
+  gap: clamp(4px, 1vw, 12px);
 }
 
 .tt-template-choice {
-  display: grid;
-  grid-template-rows: 1fr auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1.2vw, 16px);
   min-width: 0;
   min-height: 44px;
-  padding: clamp(0.65rem, 1.6vw, 1rem);
-  border: 1px solid var(--line);
-  border-radius: 0.8rem;
-  background: var(--surface);
-  color: var(--foreground);
+  padding: 0.55rem;
   cursor: pointer;
   text-align: left;
-  transition:
-    border-color 180ms ease,
-    background 180ms ease,
-    transform 180ms ease;
-}
-
-.tt-template-choice:hover {
-  border-color: var(--line-hover);
-  transform: translateY(-2px);
-}
-
-.tt-template-choice:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 3px;
-}
-
-.tt-template-choice--selected {
-  border-color: var(--tt-cyan);
-  background: color-mix(in srgb, var(--tt-cyan) 7%, var(--surface));
 }
 
 .tt-template-choice-image {
-  display: grid;
-  place-items: center;
-  min-height: clamp(9rem, 20vw, 14rem);
+  flex: none;
+  width: clamp(3.25rem, 6vw, 5rem);
+  aspect-ratio: 1;
   overflow: hidden;
+  box-shadow: 0 0 0 1px #0002;
 }
 
-.tt-template-choice-image img {
+.tt-template-miniature {
   display: block;
-  width: auto;
-  max-width: 100%;
-  height: 100%;
-  max-height: 14rem;
-  object-fit: contain;
+  position: relative;
+  aspect-ratio: 9 / 16;
+  top: -16%;
+}
+
+.tt-template-miniature > img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .tt-template-choice-meta {
   display: grid;
-  grid-template-rows: auto minmax(1.4rem, auto);
-  align-content: start;
+  gap: 0.35rem;
   justify-items: start;
-  gap: 0.4rem;
-  min-width: 0;
+  text-wrap: balance;
   overflow-wrap: anywhere;
-  padding-top: 0.75rem;
-  font-size: clamp(0.72rem, 1.3vw, 0.86rem);
+  font-size: clamp(0.85rem, 1.3vw, 1rem);
   font-weight: 600;
+  line-height: 1.2;
 }
 
 .tt-template-shipped {
-  max-width: 100%;
-  padding: 0.2rem 0.45rem;
-  border-radius: 0;
-  background: var(--foreground);
-  color: var(--background);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.62rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  padding: 0.2rem 0.38rem;
+  font: 600 0.72rem/1.25 var(--m97-ui-font);
 }
 
 .tt-template-proof {
+  position: sticky;
+  top: 9rem;
   align-self: start;
-  width: min(100%, 360px);
+  width: min(100%, 360px, 38svh);
   margin-inline: auto;
 }
+
+.tt-product-slot {
+  background: #fff;
+  position: absolute;
+  pointer-events: none;
+}
+
+.tt-product-slot img {
+  position: absolute;
+  inset: 5%;
+  display: block;
+  width: 90%;
+  height: 90%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+/* Leave the tape on the original e-Boy/e-Girl artwork in front of the photo. */
+.tt-product-slot[data-frame="eboy"] {
+  clip-path: polygon(0 0, 93% 0, 93% 4.5%, 100% 4.5%, 100% 100%, 0 100%);
+}
+
+.tt-products {
+  min-width: 0;
+}
+
+.tt-template-selected-caption p {
+  margin: 0;
+  line-height: 1.5;
+  max-width: 46ch;
+}
+
+.tt-product-heading {
+  font-weight: 700;
+}
+
+.tt-product-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(4px, 0.7vw, 10px);
+  margin-block: 0.5rem 0.25rem;
+  max-width: 26rem;
+}
+
+.tt-product-options button {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  align-items: center;
+  padding: 7px;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.tt-product-options img {
+  display: block;
+  width: 100%;
+  height: clamp(3rem, 6vw, 5rem);
+  object-fit: contain;
+  background: white;
+}
+
+.tt-guides-toggle {
+  margin-top: -1.1rem;
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  gap: 0.6rem;
+  min-height: 44px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tt-guides-toggle input {
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: #18636a;
+  cursor: pointer;
+}
+
+.tt-product-source {
+  padding-top: 0.875rem;
+  border-top: 1px solid #aaa699;
+  font-size: 0.9rem;
+}
+
+.tt-layout-guides {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.tt-layout-guides::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px dashed white;
+  filter: drop-shadow(0 0 1px #000);
+}
+
+.tt-guide-label,
+.tt-guide-size {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90%;
+  padding: 0.25em 0.55em;
+  background: #172f35;
+  color: white;
+  text-align: center;
+  font: 600 0.875rem/1.25 var(--m97-ui-font);
+}
+
+.tt-guide-label { top: 65%; }
+.tt-guide-size { bottom: 4%; font: 0.75rem/1.3 var(--font-mono), monospace; }
 
 .tt-template-regions {
   display: grid;
@@ -1773,7 +1865,7 @@
 }
 
 .tt-template-selected-image > img[data-displayed="true"] { --tt-art-opacity: 1; }
-.tt-template-selected-image[aria-busy="true"] .tt-template-region-overlay { visibility: hidden; }
+.tt-template-selected-image[aria-busy="true"] .tt-layout-guides { visibility: hidden; }
 
 .tt-template-unavailable {
   position: absolute;
@@ -1794,11 +1886,14 @@
 }
 
 .tt-template-selected-caption {
+  align-self: start;
+  min-width: 0;
   display: grid;
-  gap: 1.5rem;
+  gap: 1.1rem;
 }
 
-.tt-template-selected-caption > div:first-child {
+.tt-template-intro {
+  overflow-wrap: anywhere;
   display: grid;
   gap: 0.45rem;
 }
@@ -1809,22 +1904,11 @@
   letter-spacing: var(--track-display);
 }
 
-.tt-template-selected-caption span {
-  line-height: 1.55;
-}
-
 .tt-template-region-copy {
   display: grid;
   gap: 0.55rem;
-  padding-top: 1.15rem;
-  border-top: 1px solid var(--line);
-}
-
-.tt-template-region-copy p {
-  margin: 0;
-  max-width: 52ch;
-  color: var(--muted);
-  line-height: 1.55;
+  min-width: 0;
+  font-size: 0.9375rem;
 }
 
 .tt-template-original-assets {
@@ -2096,43 +2180,103 @@
 }
 
 @media (max-width: 720px) {
-  .tt-template-contact-sheet {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: min(76vw, 16rem);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding: 0.25rem 0.2rem 0.7rem;
+  .tt-template-system {
+    margin-inline: min(0px, 6vw - 2.4rem);
   }
 
   .tt-template-choice {
-    scroll-snap-align: start;
+    padding: 0.45rem 0.2rem;
+    flex-direction: column;
+    justify-content: flex-start;
+    text-align: center;
   }
+
+  .tt-template-choice-meta {
+    font-size: 0.8125rem;
+    justify-items: center;
+  }
+
+  .tt-template-shipped {
+    padding: 0.15rem 0.2rem;
+    font-size: 0.6875rem;
+  }
+
+  .tt-template-choice-image { width: 2.9rem; }
 
   .tt-template-selected,
   .tt-preview-process-media {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .tt-template-proof {
-    max-width: 17rem;
-  }
-
-  /* Keep the original title detail and its controlling tabs in the same view. */
   .tt-template-selected-image {
     width: min(100%, clamp(10rem, 25svh, 17rem));
     margin-inline: auto;
   }
 
   .tt-template-selected {
-    gap: 1rem;
-    padding-block: 1rem;
+    margin-top: 0.5rem;
   }
 
-  .tt-template-region-copy {
-    grid-row: 1;
-    border: 0;
-    padding: 0;
+  .reader-mode .tt-template-selected {
+    grid-template-columns: minmax(0, 1fr) clamp(5.5rem, 25vw, 8rem);
+    gap: 0.75rem;
+  }
+
+  .tt-template-selected-caption { display: contents; }
+
+  .tt-template-proof {
+    position: static;
+    align-self: center;
+    width: 100%;
+  }
+
+  .tt-products {
+    grid-area: 1 / 2;
+    align-self: stretch;
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+
+  .tt-template-selected-caption .tt-product-heading {
+    font-size: 0.8125rem;
+    text-align: center;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .tt-product-options {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, 1fr);
+    margin: 0.5rem 0 0;
+    gap: 6px;
+  }
+
+  .tt-product-options img {
+    height: clamp(2.6rem, 7svh, 5rem);
+  }
+
+  .tt-guides-toggle,
+  .tt-template-intro,
+  .tt-template-region-copy,
+  .tt-product-source {
+    grid-column: 1 / -1;
+  }
+
+  .tt-guides-toggle {
+    grid-row: 2;
+    margin-top: 0;
+  }
+
+  .tt-template-region-copy { grid-row: 3; }
+
+  .tt-product-options button {
+    padding: 5px 2px;
+    font-size: clamp(0.75rem, 3.6vw, 0.875rem);
+  }
+
+  .tt-template-regions button {
+    font-size: 0.8125rem;
+    overflow-wrap: anywhere;
   }
 
   .tt-preview-final {
@@ -2225,10 +2369,6 @@
   .tt-template-selected {
     animation: none;
     transition: none;
-  }
-
-  .tt-template-choice:hover {
-    transform: none;
   }
 
   .tt-preview-final::after {
