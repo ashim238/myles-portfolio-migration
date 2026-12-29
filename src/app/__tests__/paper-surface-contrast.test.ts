@@ -157,7 +157,7 @@ describe("Myles 98 paper-surface contrast", () => {
 
   it("assigns paper copy by semantic role without remapping global theme aliases", () => {
     for (const selector of [
-      ".project-work-jump-label",
+      ".project-work-jump-bridge",
       ".fg-pulled-reconstruction-note",
       ".fg-reminder-copy p",
       ".nv-ring-caption",

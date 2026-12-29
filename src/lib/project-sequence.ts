@@ -1,35 +1,19 @@
 import type { Project } from "@/lib/content";
 
-const PROJECT_SEQUENCE = {
-  "julius-design-system": {
-    nextSlug: "julius-website",
-    bridge: "I designed the Julius website to show how a college could use local hiring data to decide which jobs to train people for.",
-  },
-  "julius-website": {
-    nextSlug: "fresh-greens",
-    bridge: "For Fresh Greens, I designed and built a navigation prototype around what six Black drivers told me about planning a trip.",
-  },
-  "fresh-greens": {
-    nextSlug: "navi",
-    bridge:
-      "I also explored routing through neighborhood discovery and local booking.",
-  },
-  navi: {
-    nextSlug: "understandingfafsa",
-    bridge:
-      "I turned an audit of 120 newsletter sends into a modular system a non-designer could run each week.",
-  },
-  understandingfafsa: {
-    nextSlug: "tiktok",
-    bridge:
-      "At TikTok, I designed static catalog templates for different product categories, keeping the product slots fixed while the visual systems changed.",
-  },
-  tiktok: {
-    nextSlug: "fresh-greens",
-    bridge:
-      "Fresh Greens is a route-planning prototype shaped by interviews with Black drivers.",
-  },
-} as const satisfies Record<string, { nextSlug: string; bridge: string }>;
+const PROJECT_INTROS: Record<string, string> = {
+  "julius-design-system":
+    "I designed and coded components for the Julius library. Our team published 22 components across two releases.",
+  "julius-website":
+    "I used demand for pipefitters to show how a college could decide whether to offer a new training program.",
+  "fresh-greens":
+    "After talking with six Black drivers, I built a prototype that lets you compare how much daylight you’d have on each route.",
+  navi:
+    "My team designed a way to find and book local activities in New York City. I built the demo in React.",
+  understandingfafsa:
+    "Another designer and I reviewed more than 120 newsletters. I built Mailchimp templates so Kim, the editor, could put each issue together herself.",
+  tiktok:
+    "I designed three catalog ad templates for fashion brands. TikTok included Light Academia in its launch library.",
+};
 
 export type ResolvedNextProject = {
   project: Project;
@@ -40,13 +24,15 @@ export function resolveNextProject(
   currentSlug: string,
   projects: readonly Project[],
 ): ResolvedNextProject | null {
-  const route = PROJECT_SEQUENCE[currentSlug as keyof typeof PROJECT_SEQUENCE];
-  if (!route) return null;
+  // Follow the order supplied by getPublishedProjects, including new studies.
+  const current = projects.findIndex((project) => project.slug === currentSlug);
+  if (current < 0 || projects.length < 2) return null;
 
-  const project = projects.find(
-    (candidate) =>
-      candidate.slug === route.nextSlug && candidate.status === "published",
-  );
+  const project = projects[(current + 1) % projects.length];
+  if (project.status !== "published") return null;
 
-  return project ? { project, bridge: route.bridge } : null;
+  return {
+    project,
+    bridge: PROJECT_INTROS[project.slug] ?? project.summary,
+  };
 }

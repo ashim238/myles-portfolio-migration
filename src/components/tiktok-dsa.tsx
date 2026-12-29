@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import { TikTokLogo } from "./tiktok-logo";
-import { ArtworkCrop, type CropBounds } from "@/components/artwork-crop";
 import { ExpandableImage } from "@/components/expandable-image";
 import {
+  Fragment,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -13,7 +13,9 @@ import {
   type CSSProperties,
 } from "react";
 import {
+  TIKTOK_PRODUCTS,
   TIKTOK_TEMPLATES,
+  type TikTokRegionBox,
   type TikTokTemplate,
   type TikTokTemplateRegion,
 } from "@/lib/tiktok-data";
@@ -29,13 +31,49 @@ const TEMPLATE_REGIONS = [
 type TemplateRegion = TikTokTemplateRegion;
 type TemplateKey = TikTokTemplate["key"];
 
+const inspectorTemplates = [...TIKTOK_TEMPLATES].sort(
+  (a, b) => Number(b.launchLibraryStatus === "confirmed") - Number(a.launchLibraryStatus === "confirmed"),
+);
+const initialTemplate = inspectorTemplates[0];
+type Product = (typeof TIKTOK_PRODUCTS)[number];
+
+function regionStyle(box: TikTokRegionBox): CSSProperties {
+  return {
+    left: `${box.left}%`,
+    top: `${box.top}%`,
+    width: `${box.width}%`,
+    height: `${box.height}%`,
+  };
+}
+
+function ProductPhoto({ product, template }: { product: Product; template: TikTokTemplate }) {
+  return (
+    <span className="tt-product-slot" data-frame={template.key} style={regionStyle(template.regionOverlays.catalog)}>
+      <Image
+        src={product.src}
+        alt={product.alt}
+        width={product.width}
+        height={product.height}
+        unoptimized
+      />
+    </span>
+  );
+}
+
 export function TikTokTemplateSystem() {
+  const [product, setProduct] = useState<Product>(TIKTOK_PRODUCTS[0]);
+  const [showGuides, setShowGuides] = useState(false);
   const [art, setArt] = useState<{
     requested: TemplateKey;
     displayed: TemplateKey;
     resolved: TemplateKey[];
     failed: TemplateKey[];
-  }>({ requested: TIKTOK_TEMPLATES[0].key, displayed: TIKTOK_TEMPLATES[0].key, resolved: [], failed: [] });
+  }>({
+    requested: initialTemplate.key,
+    displayed: initialTemplate.key,
+    resolved: [],
+    failed: [],
+  });
 
   const stage = useRef<HTMLDivElement>(null);
   const previousArtwork = useRef(art.displayed);
@@ -89,7 +127,9 @@ export function TikTokTemplateSystem() {
     useState<TemplateRegion>("catalog");
   const selected: TikTokTemplate =
     TIKTOK_TEMPLATES.find((template) => template.key === art.requested) ??
-    TIKTOK_TEMPLATES[0];
+    initialTemplate;
+  const displayedTemplate =
+    TIKTOK_TEMPLATES.find((template) => template.key === art.displayed) ?? initialTemplate;
   const availableRegions = TEMPLATE_REGIONS.filter(
     ({ key }) =>
       selected.regionOverlays[key] ||
@@ -106,11 +146,6 @@ export function TikTokTemplateSystem() {
     (asset) => asset.region === activeRegion,
   );
 
-  const detailBounds: CropBounds | undefined = regionOverlay && [
-    Math.max(0, regionOverlay.left / 100 - .026), Math.max(0, regionOverlay.top / 100 - .026),
-    Math.min(1 - Math.max(0, regionOverlay.left / 100 - .026), regionOverlay.width / 100 + .052),
-    Math.min(1 - Math.max(0, regionOverlay.top / 100 - .026), regionOverlay.height / 100 + .052),
-  ];
   return (
     <section id="tt-template-inspector" className="tt-template-system project-proof-target" aria-label="TikTok template system" tabIndex={-1}>
       <div
@@ -118,7 +153,7 @@ export function TikTokTemplateSystem() {
         role="group"
         aria-label="Choose a template"
       >
-        {TIKTOK_TEMPLATES.map((template) => (
+        {inspectorTemplates.map((template) => (
           <button
             key={template.key}
             type="button"
@@ -134,18 +169,23 @@ export function TikTokTemplateSystem() {
             onClick={() => chooseTemplate(template.key)}
           >
             <span className="tt-template-choice-image" aria-hidden="true">
-              <Image
-                src={template.fullTemplate}
-                alt=""
-                width={1080}
-                height={1920}
-                sizes="(max-width: 720px) 9rem, 20rem"
-                loading="lazy"
-                fetchPriority="low"
-              />
+              <span className="tt-template-miniature">
+                <Image
+                  src={template.fullTemplate}
+                  alt=""
+                  width={1080}
+                  height={1920}
+                  sizes="6rem"
+                  loading="lazy"
+                  fetchPriority="low"
+                />
+                <ProductPhoto product={product} template={template} />
+              </span>
             </span>
             <span className="tt-template-choice-meta">
-              <span>{template.name}</span>
+              <span>{template.name.split(/(?<=[a-z])(?=[A-Z])|(?<=\/)/).map((word, index) => (
+                <Fragment key={word}>{index > 0 && <wbr />}{word}</Fragment>
+              ))}</span>
               {template.launchLibraryStatus === "confirmed" ? (
                 <span className="tt-template-shipped">Launch library</span>
               ) : null}
@@ -160,23 +200,6 @@ export function TikTokTemplateSystem() {
         aria-label={`Selected template: ${selected.name}`}
       >
         <div className="tt-template-proof">
-          {availableRegions.length > 1 ? (
-            <div className="tt-template-regions" role="group" aria-label="Inspect template parts">
-              {availableRegions.map((item) => (
-                <button
-                  key={item.key}
-                  type="button"
-                  className="reader-control"
-                  aria-pressed={activeRegion === item.key}
-                  onClick={() => setSelectedRegion(item.key)}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-          ) : (
-            <div className="tt-template-region-heading">{region.label}</div>
-          )}
           <div ref={stage} className="tt-template-selected-image" aria-busy={art.requested !== art.displayed}>
             {TIKTOK_TEMPLATES.map(template => {
               const requested = template.key === art.requested;
@@ -204,56 +227,106 @@ export function TikTokTemplateSystem() {
                 <p>The {selected.name} preview couldn’t load.</p>
                 <a href={selected.fullTemplateSource}>Open original artwork</a>
               </div>
-            ) : regionOverlay ? (
-              <span
-                className="tt-template-region-overlay"
-                data-template-region={`${selected.key}-${activeRegion}`}
-                style={{
-                  left: `${regionOverlay.left}%`,
-                  top: `${regionOverlay.top}%`,
-                  width: `${regionOverlay.width}%`,
-                  height: `${regionOverlay.height}%`,
-                }}
-                aria-hidden="true"
-              />
-            ) : null}
+            ) : (
+              <>
+                <ProductPhoto product={product} template={displayedTemplate} />
+                {showGuides && regionOverlay && (
+                  <span className="tt-layout-guides" aria-hidden="true">
+                    <span className="tt-template-region-overlay"
+                      data-template-region={`${selected.key}-${activeRegion}`}
+                      style={regionStyle(regionOverlay)}
+                    />
+                    <span className="tt-guide-label">
+                      {activeRegion === "catalog" ? "Fixed product slot" : region.label}
+                    </span>
+                    <span className="tt-guide-size">1080 × 1920 px</span>
+                  </span>
+                )}
+              </>
+            )}
           </div>
         </div>
         <figcaption className="tt-template-selected-caption">
-          <div>
+          <div className="tt-template-intro">
             <strong>{selected.name}</strong>
-            <span>{selected.iterationNote}</span>
+            <p>{selected.designNote}</p>
           </div>
-          <div className="tt-template-region-copy" aria-live="polite">
-            {detailBounds && originalRegionAssets.length === 0 && <div className="tt-register-detail">
-              <ArtworkCrop src={selected.fullTemplate} width={1080} height={1920} bounds={detailBounds} sizes="(max-width: 700px) 100vw, 950px" />
-            </div>}
-            <p>{selected.regionNotes[activeRegion]}</p>
-            {originalRegionAssets.length > 0 ? (
-              <div className="tt-template-original-assets">
-                {originalRegionAssets.map((asset) => (
-                  <figure
-                    key={asset.src}
-                    className={asset.detail ? "tt-template-asset-detail" : undefined}
-                  >
-                    {asset.detail ? (
-                      <ExpandableImage src={asset.src} {...asset.detail} />
-                    ) : (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={asset.src}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                        fetchPriority="low"
-                      />
-                    )}
-                    <figcaption>{asset.label}</figcaption>
-                  </figure>
-                ))}
-              </div>
-            ) : null}
+          <div className="tt-products">
+            <p className="tt-product-heading">Swap the product</p>
+            <div role="group" aria-label="Swap the product" className="tt-product-options">
+              {TIKTOK_PRODUCTS.map((item) => (
+                <button
+                  className="reader-control"
+                  key={item.key}
+                  type="button"
+                  aria-pressed={product.key === item.key}
+                  onClick={() => setProduct(item)}
+                >
+                  <Image src={item.src} alt="" width={item.width} height={item.height} unoptimized />
+                  {item.label}
+                </button>
+              ))}
+            </div>
           </div>
+          <label className="tt-guides-toggle">
+            <input
+              type="checkbox"
+              checked={showGuides}
+              onChange={(event) => setShowGuides(event.target.checked)}
+            />
+            Show layout guides
+          </label>
+          {showGuides && (
+            <div className="tt-template-region-copy">
+              {availableRegions.length > 1 ? (
+                <div className="tt-template-regions" role="group" aria-label="Inspect template parts">
+                  {availableRegions.map((item) => (
+                    <button
+                      key={item.key}
+                      type="button"
+                      className="reader-control"
+                      aria-pressed={activeRegion === item.key}
+                      onClick={() => setSelectedRegion(item.key)}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <div className="tt-template-region-heading">{region.label}</div>
+              )}
+              <p>The canvas and product slot were fixed. I could change the type, colors, textures, and graphics.</p>
+              <p aria-live="polite">{selected.regionNotes[activeRegion]}</p>
+              {originalRegionAssets.length > 0 ? (
+                <div className="tt-template-original-assets">
+                  {originalRegionAssets.map((asset) => (
+                    <figure
+                      key={asset.src}
+                      className={asset.detail ? "tt-template-asset-detail" : undefined}
+                    >
+                      {asset.detail ? (
+                        <ExpandableImage src={asset.src} {...asset.detail} />
+                      ) : (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={asset.src}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          fetchPriority="low"
+                        />
+                      )}
+                      <figcaption>{asset.label}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          )}
+          <p className="tt-product-source">
+            <b>Portfolio demo.</b> The shirt is from my original mockups. I added
+            the bag and sunglasses here to show how different shapes fit.
+          </p>
         </figcaption>
       </figure>
     </section>

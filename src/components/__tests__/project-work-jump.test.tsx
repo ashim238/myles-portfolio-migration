@@ -54,10 +54,10 @@ describe("ProjectWorkJump", () => {
     const links = screen.getAllByRole("link");
     expect(links).toHaveLength(2);
     expect(links[0]).toHaveAttribute("href", "/work/navi");
-    expect(links[0]).toHaveTextContent("Next project");
+    expect(links[0]).not.toHaveTextContent("Next project");
     expect(links[0]).toHaveTextContent("Navi");
     expect(links[0]).toHaveTextContent(
-      "I also explored routing through neighborhood discovery and local booking.",
+      "I built the demo in React.",
     );
     expect(links[1]).toHaveAttribute("href", "/#work");
     expect(links[1]).toHaveTextContent("View all work");
@@ -68,7 +68,7 @@ describe("ProjectWorkJump", () => {
     expect(windowFrame).toHaveAttribute("data-m98-next-project-window", "navi");
     expect(windowFrame).toHaveTextContent("Navi Places.exe");
     expect(windowFrame).toHaveTextContent("Up next");
-    expect(windowFrame).toHaveTextContent("2 of 4 portfolio programs");
+    expect(windowFrame).toHaveTextContent("Project 2 of 4");
     expect(windowFrame).toContainElement(links[0]);
     expect(windowFrame).toContainElement(links[1]);
     expect(
@@ -81,6 +81,19 @@ describe("ProjectWorkJump", () => {
         '[data-m98-next-project-window="navi"] image[data-m98-icon-master]',
       ),
     ).toHaveAttribute("href", "/myles98-sprites/navi/navi-16.svg");
+  });
+
+  it("shows the first study and restarts the count after TikTok", () => {
+    const studies = [
+      project("julius-design-system", "Julius: Design system"),
+      project("julius-website", "Julius Website"),
+      ...projects,
+    ];
+    render(<ProjectWorkJump currentSlug="tiktok" projects={studies} />);
+
+    expect(screen.getByRole("link", { name: /Julius Design System/ }))
+      .toHaveAttribute("href", "/work/julius-design-system");
+    expect(screen.getByText("Project 1 of 6")).toBeVisible();
   });
 
   it("treats destination media as decorative inside the descriptive link", () => {
@@ -146,6 +159,6 @@ describe("ProjectWorkJump", () => {
       "href",
       "/#work",
     );
-    expect(screen.queryByText("Next project")).toBeNull();
+    expect(screen.queryByText("Up next")).toBeNull();
   });
 });

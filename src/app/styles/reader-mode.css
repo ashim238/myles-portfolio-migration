@@ -464,10 +464,7 @@
   color: var(--m97-reader-ink);
 }
 
-.reader-mode.reader-mode :is(
-  .project-work-jump-label,
-  .project-work-jump-bridge
-) {
+.reader-mode.reader-mode .project-work-jump-bridge {
   color: var(--m97-reader-muted);
 }
 

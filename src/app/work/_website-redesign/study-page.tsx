@@ -125,9 +125,9 @@ export default async function JuliusWebsitePage() {
             <p>On November 13, my last day, I handed off <strong>a working 15-page React site in light and dark modes.</strong> It included a demo request form, a page on Julius’s data sources, and a library with four customer stories.</p>
             <p id="handoff-launch">The co-CEOs still needed to review the site. Before launch, the team needed approval on the homepage copy, permission to publish the stories, and time to test on phones and with a screen reader. As of December 2026, Julius still uses its earlier site.</p>
           </section>
-          <ProjectWorkJump currentSlug={websiteMeta.slug} projects={projects} />
         </Chapter>
       </div>
     </div>
+    <ProjectWorkJump currentSlug={websiteMeta.slug} projects={projects} />
   </ReaderShell>;
 }

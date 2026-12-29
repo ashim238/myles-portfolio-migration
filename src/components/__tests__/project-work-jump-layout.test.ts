@@ -30,20 +30,6 @@ function block(selector: string, source: string): string {
   return "";
 }
 
-function atRuleBlockContaining(atRule: string, needle: string): string {
-  let cursor = 0;
-
-  while (cursor < baseStyles.length) {
-    const start = baseStyles.indexOf(`${atRule} {`, cursor);
-    if (start < 0) break;
-    const candidate = block(atRule, baseStyles.slice(start));
-    if (candidate.includes(needle)) return candidate;
-    cursor = start + atRule.length;
-  }
-
-  return "";
-}
-
 describe("ProjectWorkJump editorial endcap layout", () => {
   it("places the endcap inside a static Myles 98 program window", () => {
     expect(block(".project-work-jump", baseStyles)).toContain(
@@ -148,14 +134,12 @@ describe("ProjectWorkJump editorial endcap layout", () => {
     );
   });
 
-  it("lets endcard media shrink safely at mobile zoom levels", () => {
-    const mobile = atRuleBlockContaining(
-      "@media (max-width: 767px)",
-      ".mobile-nav",
-    );
-
-    expect(block(".project-work-jump-media", mobile)).toContain(
-      "min-height: 0",
+  it("keeps artwork at its natural size within an inset frame", () => {
+    const media = block(".project-work-jump-media", baseStyles);
+    expect(media).toContain("min-width: 0");
+    expect(media).toContain("var(--cover-inset)");
+    expect(block(".project-work-jump-media > img", baseStyles)).toContain(
+      "height: auto",
     );
   });
 });

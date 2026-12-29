@@ -28,6 +28,12 @@ export const AESTHETICS = [
   },
 ] as const;
 
+export const TIKTOK_PRODUCTS = [
+  { key: "shirt", label: "Shirt", alt: "Blue denim shirt", src: "/projects/tiktok/system/catalog-shirt.webp", width: 700, height: 700 },
+  { key: "bag", label: "Bag", alt: "Burgundy handbag", src: "/projects/tiktok/system/catalog-bag.jpg", width: 640, height: 905 },
+  { key: "sunglasses", label: "Sunglasses", alt: "Black sunglasses", src: "/projects/tiktok/system/catalog-sunglasses.jpg", width: 800, height: 533 },
+] as const;
+
 export type TikTokTemplate = {
   key: "dopamine" | "eboy" | "lightacademia";
   name: "#DopamineDressing" | "#e-Boy/#e-Girl" | "#LightAcademia";
@@ -39,7 +45,8 @@ export type TikTokTemplate = {
   launchLibraryStatus: "confirmed" | "unknown";
   palette: readonly { hex: string; label: string }[];
   iterationNote: string;
-  regionOverlays: Partial<Record<TikTokTemplateRegion, TikTokRegionBox>>;
+  designNote: string;
+  regionOverlays: { catalog: TikTokRegionBox } & Partial<Record<TikTokTemplateRegion, TikTokRegionBox>>;
   regionNotes: { catalog: string; title?: string; supporting?: string };
   componentAssets: readonly {
     src: string;
@@ -79,6 +86,8 @@ export const TIKTOK_TEMPLATES = [
     sketchHeight: 865,
     launchLibraryStatus: "unknown",
     palette: AESTHETICS[0].palette,
+    designNote:
+      "I borrowed the bright colors from outfit posts and used “FIT CHECK” to introduce the product.",
     iterationNote:
       "The sketch explores brand colors and copy such as #OOTD. I rejected the direction once the copy felt like it was trying too hard to belong and the visuals felt too TikTok-branded.",
     regionOverlays: {
@@ -108,13 +117,15 @@ export const TIKTOK_TEMPLATES = [
     sketchHeight: 865,
     launchLibraryStatus: "unknown",
     palette: AESTHETICS[1].palette,
+    designNote:
+      "I kept seeing dark colors and worn clothes. I brought that wear and tear into the edges of the frame and the strips of tape.",
     iterationNote:
       "The notes warned that the direction might stray too far from the guidelines. I was asked to build it out and find a way to make the nearly colorless treatment appealing.",
     regionOverlays: {
       catalog: { left: 11.11, top: 13.33, width: 66.67, height: 48.33 },
     },
     regionNotes: {
-      catalog: "The gray panel is where the product photo goes. A strip of tape overlaps its upper-right corner, and the space above it has no headline.",
+      catalog: "The product photo sits under the strip of tape in the upper right. I left the space above it free of type.",
     },
     componentAssets: [],
   },
@@ -128,16 +139,19 @@ export const TIKTOK_TEMPLATES = [
     sketchHeight: 2741,
     launchLibraryStatus: "confirmed",
     palette: AESTHETICS[2].palette,
+    designNote:
+      "I was trying to bring books and fashion together. A magazine cover felt like a natural fit, so I gave the template a masthead and a barcode.",
     iterationNote:
       "The sketch records the internal critique that shaped the final Light Academia direction.",
     regionOverlays: {
       // The four-line masthead occupies x660–949, y264–343 on the 1080 × 1920 export.
       title: { left: 60.19, top: 13.23, width: 28.7, height: 5.21 },
       catalog: { left: 10.84, top: 18.75, width: 66.94, height: 42.71 },
+      supporting: { left: 0, top: 13.54, width: 9.81, height: 9.9 },
     },
     regionNotes: {
       title: "The Style Zine masthead sits above the product photo. The season and two smaller lines of type align with its right edge.",
-      catalog: "The white rectangle holds the product photo. The masthead sits above it and the barcode runs along its left edge.",
+      catalog: "The brand’s photo sits below the masthead, with the barcode just outside the left edge.",
       supporting: "The barcode sits in the left margin, beside the product photo.",
     },
     componentAssets: [

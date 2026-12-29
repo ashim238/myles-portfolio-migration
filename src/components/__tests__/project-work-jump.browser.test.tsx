@@ -55,12 +55,16 @@ const phoneViewports = [
   { width: 320, height: 844 },
 ] as const;
 const projectRoutes = [
+  ["julius-design-system", "julius-website"],
+  ["julius-website", "fresh-greens"],
   ["fresh-greens", "navi"],
   ["navi", "understandingfafsa"],
   ["understandingfafsa", "tiktok"],
-  ["tiktok", "fresh-greens"],
+  ["tiktok", "julius-design-system"],
 ] as const;
 const coverImages: Record<string, string> = {
+  "julius-design-system": "/projects/preview-art/julius/system-cover.webp",
+  "julius-website": "/projects/preview-art/julius/website-cover.webp",
   "fresh-greens": "/projects/fresh-greens/cover.png",
   navi: "/projects/navi/cover.png",
   understandingfafsa: "/projects/understandingfafsa/cover.png",
@@ -86,6 +90,8 @@ function project(slug: string, title: string, order: number): Project {
 }
 
 const projects = [
+  project("julius-design-system", "Julius: Design system", 0.5),
+  project("julius-website", "Julius Website", 0.75),
   project("fresh-greens", "Fresh Greens", 1),
   project("navi", "Navi", 2),
   project("understandingfafsa", "UnderstandingFAFSA", 3),
@@ -186,6 +192,8 @@ async function endcapGeometry(page: Page) {
     const mediaBox = box(".project-work-jump-media");
     const image = element(".project-work-jump-media img") as HTMLImageElement;
     const imageStyle = getComputedStyle(image);
+    const cta = element(".project-work-jump-cta");
+    const viewAll = element(".project-work-jump-view-all");
 
     return {
       viewportWidth: document.documentElement.clientWidth,
@@ -211,6 +219,12 @@ async function endcapGeometry(page: Page) {
       imageNaturalWidth: image.naturalWidth,
       imageNaturalHeight: image.naturalHeight,
       imageObjectFit: imageStyle.objectFit,
+      imageHeightDelta: Math.abs(
+        image.clientHeight - image.clientWidth * image.naturalHeight / image.naturalWidth,
+      ),
+      gaps: [getComputedStyle(cta).columnGap, getComputedStyle(viewAll).columnGap],
+      headingSize: getComputedStyle(element(".project-work-jump-window-titlebar > span")).fontSize,
+      indexSize: getComputedStyle(viewAll).fontSize,
     };
   });
 }
@@ -224,6 +238,8 @@ describe("ProjectWorkJump rendered geometry", () => {
         currentSlug,
         "dark",
       );
+      expect(await page.locator(".project-work-jump-card").getAttribute("href"))
+        .toBe(`/work/${destination}`);
       const contrast = await page.locator(".project-work-jump-window-content").evaluate(
         (panel) => {
           const parse = (color: string) =>
@@ -244,7 +260,6 @@ describe("ProjectWorkJump rendered geometry", () => {
           };
           const background = getComputedStyle(panel).backgroundColor;
           const selectors = [
-            ".project-work-jump-label",
             ".project-work-jump-title",
             ".project-work-jump-bridge",
             ".project-work-jump-cta",
@@ -305,6 +320,10 @@ describe("ProjectWorkJump rendered geometry", () => {
       );
       expect(geometry.mediaWidth, destination).toBeGreaterThanOrEqual(440);
       expect(geometry.imageObjectFit, destination).toBe("contain");
+      expect(geometry.imageHeightDelta, destination).toBeLessThan(1.5);
+      expect(geometry.gaps).toEqual(["8px", "8px"]);
+      expect(geometry.indexSize).toBe(geometry.headingSize);
+      expect(geometry.wellRight - geometry.mediaRight).toBeGreaterThanOrEqual(12);
       expect(geometry.imageComplete, destination).toBe(true);
       expect(geometry.imageNaturalWidth, destination).toBeGreaterThan(0);
       expect(geometry.imageNaturalHeight, destination).toBeGreaterThan(0);
@@ -345,6 +364,10 @@ describe("ProjectWorkJump rendered geometry", () => {
         geometry.wellRight + 1,
       );
       expect(geometry.imageObjectFit, destination).toBe("contain");
+      expect(geometry.imageHeightDelta, destination).toBeLessThan(1.5);
+      expect(geometry.gaps).toEqual(["8px", "8px"]);
+      expect(geometry.indexSize).toBe(geometry.headingSize);
+      expect(geometry.wellRight - geometry.mediaRight).toBeGreaterThanOrEqual(12);
       expect(geometry.documentScrollWidth, destination).toBeLessThanOrEqual(
         geometry.viewportWidth,
       );

@@ -89,8 +89,10 @@
   background: #f5dfcd;
   box-shadow: var(--m97-bevel-recessed), inset 0 -3px #aa4012;
 }
-.reader-mode.reader-mode.tt-page .tt-template-choice--selected.reader-control {
-  box-shadow: var(--m97-bevel-recessed), inset 0 0 0 2px #18636a;
+.reader-mode.reader-mode.tt-page .tt-template-choice--selected.reader-control,
+.reader-mode.reader-mode.tt-page .tt-product-options .reader-control[aria-pressed="true"] {
+  background: #e1efed;
+  box-shadow: inset 0 0 0 2px #18636a, var(--m97-bevel-recessed);
 }
 
 

@@ -19,61 +19,49 @@ function project(slug: string, status: Project["status"] = "published"): Project
 }
 
 const projects = [
+  project("julius-design-system"),
+  project("julius-website"),
   project("fresh-greens"),
   project("navi"),
   project("understandingfafsa"),
   project("tiktok"),
-  project("julius-website"),
 ];
 
 describe("resolveNextProject", () => {
   it.each([
-    [
-      "julius-design-system",
-      "julius-website",
-      "I designed the Julius website to show how a college could use local hiring data to decide which jobs to train people for.",
-    ],
-    [
-      "julius-website",
-      "fresh-greens",
-      "For Fresh Greens, I designed and built a navigation prototype around what six Black drivers told me about planning a trip.",
-    ],
-    [
-      "fresh-greens",
-      "navi",
-      "I also explored routing through neighborhood discovery and local booking.",
-    ],
-    [
-      "navi",
-      "understandingfafsa",
-      "I turned an audit of 120 newsletter sends into a modular system a non-designer could run each week.",
-    ],
-    [
-      "understandingfafsa",
-      "tiktok",
-      "At TikTok, I designed static catalog templates for different product categories, keeping the product slots fixed while the visual systems changed.",
-    ],
-    [
-      "tiktok",
-      "fresh-greens",
-      "Fresh Greens is a route-planning prototype shaped by interviews with Black drivers.",
-    ],
-  ])("maps %s to %s", (currentSlug, nextSlug, bridge) => {
+    ["julius-design-system", "julius-website", "pipefitters"],
+    ["julius-website", "fresh-greens", "six Black drivers"],
+    ["fresh-greens", "navi", "demo in React"],
+    ["navi", "understandingfafsa", "Another designer and I reviewed more than 120 newsletters"],
+    ["understandingfafsa", "tiktok", "three catalog ad templates for fashion brands"],
+    ["tiktok", "julius-design-system", "22 components"],
+  ])("maps %s to %s", (currentSlug, nextSlug, detail) => {
     expect(resolveNextProject(currentSlug, projects)).toEqual({
       project: expect.objectContaining({ slug: nextSlug }),
-      bridge,
+      bridge: expect.stringContaining(detail),
     });
+  });
+
+  it("follows the portfolio order and uses the summary for new studies", () => {
+    const added = project("new-study");
+    const studies = [added, ...projects];
+    expect(resolveNextProject("tiktok", studies)).toEqual({
+      project: added,
+      bridge: added.summary,
+    });
+    expect(resolveNextProject(added.slug, studies)?.project.slug)
+      .toBe("julius-design-system");
   });
 
   it("returns null for an unknown current project", () => {
     expect(resolveNextProject("unknown", projects)).toBeNull();
   });
 
-  it("returns null when the mapped destination is missing", () => {
-    expect(resolveNextProject("fresh-greens", projects.slice(0, 1))).toBeNull();
+  it("never links a single project back to itself", () => {
+    expect(resolveNextProject("fresh-greens", [project("fresh-greens")])).toBeNull();
   });
 
-  it("returns null when the mapped destination is a draft", () => {
+  it("returns null when the next project is a draft", () => {
     const withDraftNavi = projects.map((item) =>
       item.slug === "navi" ? { ...item, status: "draft" as const } : item,
     );
